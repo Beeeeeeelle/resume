@@ -24,7 +24,7 @@ input[type=range]{accent-color:#EA580C}
 .proj-dim > :not(.proj-string){opacity:.38}.proj-kite > *{transition:opacity .2s}.proj-kite{background:none;border:none;font-family:Inter,sans-serif;text-align:left;cursor:pointer;transition:opacity .2s}.proj-sway{transform-box:view-box;transform-origin:30px 74px;animation:psway 3.2s ease-in-out infinite}.proj-kite:nth-child(2) .proj-sway{animation-delay:-0.8s}.proj-kite:nth-child(3) .proj-sway{animation-delay:-1.6s}.proj-kite:nth-child(4) .proj-sway{animation-delay:-2.4s}
 @keyframes psway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .spare-fly{transform-box:view-box;transform-origin:70px 196px;transition:transform .5s ease}.join-wrap:hover .spare-fly{transform:rotate(-7deg)}.spare-kite path:first-child{transition:fill .4s}.join-wrap:hover .spare-kite path:first-child{fill:#FED7AA}.spare-kite{transform-box:view-box;transform-origin:196px 96px;animation:psway 3.6s ease-in-out infinite}
-.news-item:hover .story-hint{text-decoration:underline}.ask-launcher{touch-action:none}.ask-launcher:hover .ask-kite{transform:rotate(-8deg)}.ask-kite{transition:transform .2s}
+.news-frame:hover img{transform:scale(1.03)}.news-row:hover{background:#F8FAFC !important}@keyframes kcap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.ask-launcher{touch-action:none}.ask-launcher:hover .ask-kite{transform:rotate(-8deg)}.ask-kite{transition:transform .2s}
 @media (prefers-reduced-motion: reduce){.spare-kite{animation:none}.proj-sway{animation:none}.kite-tail,.kite-wind,.kite-fan{animation:none}}
 </style>
 
@@ -247,23 +247,19 @@ input[type=range]{accent-color:#EA580C}
 </div>
 <div id="news" style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">News</h2>
-<div style="display: flex; flex-direction: column; gap: 16px; font-size: 15px; line-height: 1.5">
-<button type="button" class="news-item" data-b-onclick="storyP" data-b-aria-expanded="storyOpenP" style="display: flex; gap: 14px; align-items: flex-start; text-align: left; background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer"><img src="/assets/images/news/purdue-ai-p12-conference-2026/conference-logo.png" alt="Purdue AI in P–12 Education Conference logo" style="flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid #E2E8F0"><span style="display: block"><span style="display: block; font-weight: 600; color: #C2410C">Nov 2026</span><span style="display: block">Co-organized the third annual Purdue AI in P–12 Education Conference.</span><span class="story-hint" style="display: block; font-family: Caveat, cursive; font-size: 18px; font-weight: 700; color: #2563EB"><span data-t="storyHintP"></span></span></span></button>
-<button type="button" class="news-item" data-b-onclick="storyR" data-b-aria-expanded="storyOpenR" style="display: flex; gap: 14px; align-items: flex-start; text-align: left; background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer"><img src="/assets/images/news/aect-2026/rtd-awards-2026.png" alt="AECT Research and Theory Division 2026 award announcement" style="flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid #E2E8F0"><span style="display: block"><span style="display: block; font-weight: 600; color: #C2410C">Nov 2026</span><span style="display: block">AECT Research &amp; Theory Division Outstanding Accepted Proposal Award for “Learning in the Loop.”</span><span class="story-hint" style="display: block; font-family: Caveat, cursive; font-size: 18px; font-weight: 700; color: #2563EB"><span data-t="storyHintR"></span></span></span></button>
-<button type="button" class="news-item" data-b-onclick="storyC" data-b-aria-expanded="storyOpenC" style="display: flex; gap: 14px; align-items: flex-start; text-align: left; background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer"><img src="/assets/images/news/cscw-2026-family-ai/workshop-presentation.jpg" alt="Presenting at the CSCW 2026 workshop" style="flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid #E2E8F0"><span style="display: block"><span style="display: block; font-weight: 600; color: #C2410C">Oct 2026</span><span style="display: block">Family AI literacy paper presented at the CSCW 2026 Workshop on Family-Centered AI.</span><span class="story-hint" style="display: block; font-family: Caveat, cursive; font-size: 18px; font-weight: 700; color: #2563EB"><span data-t="storyHintC"></span></span></span></button>
-<button type="button" class="news-item" data-b-onclick="storyA" data-b-aria-expanded="storyOpenA" style="display: flex; gap: 14px; align-items: flex-start; text-align: left; background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer"><img src="/assets/Award/AECT%20CPS.jpeg" alt="AECT award plaque" style="flex: 0 0 64px; width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid #E2E8F0"><span style="display: block"><span style="display: block; font-weight: 600; color: #C2410C">Oct 2025</span><span style="display: block">AECT Systems Thinking &amp; Change Outstanding Journal Article Award for our Kid Space study with Intel Labs.</span><span class="story-hint" style="display: block; font-family: Caveat, cursive; font-size: 18px; font-weight: 700; color: #2563EB"><span data-t="storyHintA"></span></span></span></button>
-<div data-b-style="storyPanelStyle" role="region" aria-label="The story behind this photo">
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<img data-b-src="storyImg1" data-b-alt="storyAlt1" style="flex: 1 1 200px; min-width: 0; max-height: 260px; object-fit: cover; border-radius: 8px; border: 1px solid #E5E7EB">
-<img data-b-src="storyImg2" data-b-alt="storyAlt2" data-b-style="storyImg2Style">
-</div>
-<p style="margin: 0; font-family: Caveat, cursive; font-size: 22px; line-height: 1.3; color: #111111"><span data-t="storyNote"></span></p>
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #64748B"><span data-t="storyMeta"></span></p>
-<div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center">
-<a data-b-href="storyLink" data-b-style="storyLinkStyle"><span data-t="storyLinkLabel"></span></a>
-<button type="button" data-b-onclick="closeStory" style="background: none; border: none; padding: 8px 0; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; color: #475569; cursor: pointer">Close story ×</button>
-</div>
-</div>
+<button type="button" class="news-frame" data-b-onclick="toggleReveal" data-b-aria-pressed="revealPressed" data-b-aria-label="frameLabel" style="position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: none; border-radius: 18px; overflow: hidden; background: #F8FAFC; cursor: pointer">
+<img data-b-src="frontSrc" data-b-alt="frontAlt" data-b-style="frontStyle">
+<img data-b-src="backSrc" data-b-alt="backAlt" data-b-style="backStyle">
+<span data-b-style="stickerStyle"><span data-t="sticker"></span></span>
+<span data-b-style="hintStyle"><span data-t="hintText"></span></span>
+<span data-b-style="captionStyle"><span style="display: block; font-size: 14px; line-height: 1.5; color: #0F172A"><span data-t="storyNote"></span></span><span style="display: block; margin-top: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B"><span data-t="storyMeta"></span></span></span>
+</button>
+<a data-b-href="storyLink" data-b-style="storyLinkStyle"><span data-t="storyLinkLabel"></span> ↗</a>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5">
+<button type="button" class="news-row" data-b-onclick="pickP" data-b-aria-pressed="pressedP" data-b-style="rowStyleP"><span data-b-style="dotP" aria-hidden="true"></span><span style="display: block"><span style="display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Nov 2026</span><span style="display: block">Co-organized the third annual Purdue AI in P–12 Education Conference.</span></span></button>
+<button type="button" class="news-row" data-b-onclick="pickR" data-b-aria-pressed="pressedR" data-b-style="rowStyleR"><span data-b-style="dotR" aria-hidden="true"></span><span style="display: block"><span style="display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Nov 2026</span><span style="display: block">AECT Research &amp; Theory Division Outstanding Accepted Proposal Award for “Learning in the Loop.”</span></span></button>
+<button type="button" class="news-row" data-b-onclick="pickC" data-b-aria-pressed="pressedC" data-b-style="rowStyleC"><span data-b-style="dotC" aria-hidden="true"></span><span style="display: block"><span style="display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Oct 2026</span><span style="display: block">Family AI literacy paper presented at the CSCW 2026 Workshop on Family-Centered AI.</span></span></button>
+<button type="button" class="news-row" data-b-onclick="pickA" data-b-aria-pressed="pressedA" data-b-style="rowStyleA"><span data-b-style="dotA" aria-hidden="true"></span><span style="display: block"><span style="display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #C2410C">Oct 2025</span><span style="display: block">AECT Systems Thinking &amp; Change Outstanding Journal Article Award for our Kid Space study with Intel Labs.</span></span></button>
 </div>
 </div>
 </section>
@@ -390,7 +386,7 @@ input[type=range]{accent-color:#EA580C}
 <script>
 class DCLogic { constructor(p) { this.props = p || {}; this.state = {}; } setState(p) { Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); scheduleRender(); } forceUpdate() { scheduleRender(); } }
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { lift: 55, active: null, story: null, video: null, chatOpen: false, draft: '', msgs: [], busy: false, pos: null }; this.timers = []; this.drag = null; this.dragMoved = false; }
+  constructor(props) { super(props); this.state = { lift: 55, active: null, story: null, video: null, chatOpen: false, reveal: false, draft: '', msgs: [], busy: false, pos: null }; this.timers = []; this.drag = null; this.dragMoved = false; }
   componentDidMount() {
     if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     ['K', 'I', 'T', 'E', null].forEach((k, n) => { this.timers.push(setTimeout(() => this.setState({ active: k }), 900 + n * 1100)); });
@@ -478,24 +474,29 @@ class Component extends DCLogic {
       proj['projNote' + L] = 'font-size: 13px; font-weight: 600; color: #0F172A; display: ' + (on ? 'block' : 'none');
     });
     const STORIES = {
-      P: { img1: '/assets/images/ai-in-practice/p12-conference/keynote-dinner.webp', alt1: 'Belle with the keynote speaker and colleagues at dinner before the conference', img2: '/assets/images/news/purdue-ai-p12-conference-2026/conference-logo.png', alt2: 'Conference logo', note: 'Theme: Make AI in Education Coherent. I designed and built the conference website, and the night before, we had dinner with the keynote speaker.', meta: 'Purdue University · November 2, 2026', link: 'https://www.beeelle.com/ai-in-practice/#p12-conference', linkLabel: 'View the conference recap' },
-      R: { img1: '/assets/images/news/aect-2026/rtd-awards-2026.png', alt1: 'AECT Research and Theory Division 2026 award announcement', img2: '', alt2: '', note: 'My sole-authored proposal, “Learning in the Loop: Moments, Mindsets, and Meaning with Generative AI,” was recognized by the Research & Theory Division.', meta: 'AECT Research & Theory Division · 2026', link: 'https://www.beeelle.com/aect-2026/', linkLabel: 'More about AECT 2026' },
-      C: { img1: '/assets/images/news/cscw-2026-family-ai/workshop-presentation.jpg', alt1: 'Presenting at the CSCW 2026 workshop', img2: '/assets/images/news/cscw-2026-family-ai/workshop-group.jpg', alt2: 'Participants at the Growing Up (and Old) with AI workshop', note: 'At the “Growing Up (and Old) with AI” workshop, I shared our paper with Mohan Yang: families build AI literacy through joint interpretation, shared governance, and coordinated action.', meta: 'Salt Lake City · October 11, 2026', link: 'https://extendedhorizon.com/cscw2026ws-family-ai/files/accepted-papers/01-beyond-individual-ai-literacy.pdf', linkLabel: 'Read the paper' },
-      A: { img1: '/assets/Award/AECT%20CPS.jpeg', alt1: 'AECT award plaque', img2: '', alt2: '', note: 'Our Kid Space study with Intel Labs, on young children solving problems with a conversational AI peer, received the division’s outstanding journal article award.', meta: 'AECT Systems Thinking & Change Division · October 2025', link: '', linkLabel: '' }
+      P: { front: '/assets/images/news/purdue-ai-p12-conference-2026/conference-logo.png', frontAlt: 'Purdue AI in P–12 Education Conference logo', frontFit: 'contain', back: '/assets/images/ai-in-practice/p12-conference/keynote-dinner.webp', backAlt: 'Belle with the keynote speaker and colleagues at dinner before the conference', sticker: 'P–12 · 2026', note: 'Theme: Make AI in Education Coherent. I designed and built the conference website; the night before, we had dinner with the keynote speaker.', meta: 'Purdue University · November 2, 2026', link: 'https://www.beeelle.com/ai-in-practice/#p12-conference', linkLabel: 'Conference recap' },
+      R: { front: '/assets/images/news/aect-2026/rtd-awards-2026.png', frontAlt: 'AECT Research and Theory Division 2026 award announcement', frontFit: 'contain', back: '', backAlt: '', sticker: 'AECT · 2026', note: 'My sole-authored proposal, “Learning in the Loop: Moments, Mindsets, and Meaning with Generative AI,” was recognized by the Research & Theory Division.', meta: 'AECT Research & Theory Division', link: 'https://www.beeelle.com/aect-2026/', linkLabel: 'AECT 2026' },
+      C: { front: '/assets/images/news/cscw-2026-family-ai/workshop-presentation.jpg', frontAlt: 'Presenting at the CSCW 2026 workshop', frontFit: 'cover', back: '/assets/images/news/cscw-2026-family-ai/workshop-group.jpg', backAlt: 'Participants at the Growing Up (and Old) with AI workshop', sticker: 'CSCW · 2026', note: 'At “Growing Up (and Old) with AI,” I shared our paper with Mohan Yang: families build AI literacy through joint interpretation, shared governance, and coordinated action.', meta: 'Salt Lake City · October 11, 2026', link: 'https://extendedhorizon.com/cscw2026ws-family-ai/files/accepted-papers/01-beyond-individual-ai-literacy.pdf', linkLabel: 'Read the paper' },
+      A: { front: '/assets/Award/AECT%20CPS.jpeg', frontAlt: 'AECT award plaque', frontFit: 'cover', back: '', backAlt: '', sticker: 'AECT · 2025', note: 'Our Kid Space study with Intel Labs, on young children solving problems with a conversational AI peer, received the division’s outstanding journal article award.', meta: 'AECT Systems Thinking & Change Division · October 2025', link: '', linkLabel: '' }
     };
+    const selKey = this.state.story || 'P';
+    const st = STORIES[selKey];
+    const rev = !!this.state.reveal;
+    const showBack = rev && !!st.back;
+    const imgBase = 'position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .45s ease, transform .6s ease; ';
+    const extra = {};
+    Object.keys(STORIES).forEach((k) => {
+      const on = selKey === k;
+      extra['pick' + k] = () => this.setState({ story: k, reveal: false });
+      extra['pressed' + k] = on ? 'true' : 'false';
+      extra['rowStyle' + k] = 'display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; background: ' + (on ? '#F8FAFC' : 'transparent') + '; border: none; border-radius: 12px; padding: 10px 12px; font: inherit; color: ' + (on ? '#0F172A' : '#475569') + '; cursor: pointer; transition: background .2s, color .2s';
+      extra['dot' + k] = 'flex: 0 0 8px; width: 8px; height: 8px; margin-top: 7px; border-radius: 4px; background: ' + (on ? '#F97316' : '#CBD5E1');
+    });
     const VIDEOS = {
       Ctat: { src: '/assets/videos/database-normalization-tutor-walkthrough.mp4', title: 'Database Normalization Tutor walkthrough' },
       Review: { src: '/assets/videos/from-papers-to-decisions-belle-captioned.mp4', title: 'From papers to decisions: Review Evidence Workflow' }
     };
-    const st = this.state.story ? STORIES[this.state.story] : null;
     const vid = this.state.video ? VIDEOS[this.state.video] : null;
-    const extra = {};
-    Object.keys(STORIES).forEach((k) => {
-      const on = this.state.story === k;
-      extra['story' + k] = () => this.setState({ story: on ? null : k });
-      extra['storyOpen' + k] = on ? 'true' : 'false';
-      extra['storyHint' + k] = on ? 'the story is open below ↓' : 'the story behind this photo →';
-    });
     Object.keys(VIDEOS).forEach((k) => { extra['openVideo' + k] = () => this.setState({ video: k }); });
     const pos = this.state.pos;
     const chatOpen = this.state.chatOpen;
@@ -516,14 +517,21 @@ class Component extends DCLogic {
     const SUG = ['What is KITE Lab?', 'How can I join the lab?', 'What is PeteChat?'];
     return {
       ...extra,
-      storyPanelStyle: st ? 'margin-top: 6px; padding: 16px; border-radius: 14px; background: #FFFBEB; display: flex; flex-direction: column; gap: 12px' : 'display: none',
-      storyImg1: st ? st.img1 : '', storyAlt1: st ? st.alt1 : '',
-      storyImg2: st && st.img2 ? st.img2 : '', storyAlt2: st ? st.alt2 : '',
-      storyImg2Style: st && st.img2 ? 'flex: 1 1 200px; min-width: 0; max-height: 260px; object-fit: cover; border-radius: 8px; border: 1px solid #E5E7EB' : 'display: none',
-      storyNote: st ? st.note : '', storyMeta: st ? st.meta : '',
-      storyLink: st && st.link ? st.link : '#', storyLinkLabel: st ? st.linkLabel : '',
-      storyLinkStyle: st && st.link ? 'font-size: 15px; font-weight: 600' : 'display: none',
-      closeStory: () => this.setState({ story: null }),
+      toggleReveal: () => this.setState({ reveal: !rev }),
+      revealPressed: rev ? 'true' : 'false',
+      frameLabel: (rev ? 'Hide the story for ' : 'Show the story behind ') + st.frontAlt,
+      frontSrc: st.front, frontAlt: st.frontAlt,
+      frontStyle: imgBase + 'object-fit: ' + st.frontFit + '; background: #F8FAFC; opacity: ' + (showBack ? '0' : '1') + '; transform: scale(' + (rev && !showBack ? '1.04' : '1') + ')',
+      backSrc: st.back || st.front, backAlt: st.backAlt || '',
+      backStyle: imgBase + 'object-fit: cover; opacity: ' + (showBack ? '1' : '0') + '; transform: scale(' + (showBack ? '1' : '1.06') + ')',
+      sticker: st.sticker,
+      stickerStyle: 'position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 999px; background: #F97316; color: #111111; font-family: Space Grotesk, sans-serif; font-size: 13px; font-weight: 700; transform: rotate(-4deg); box-shadow: 0 4px 12px rgba(15,23,42,.15)',
+      hintText: 'Click to see the story behind it',
+      hintStyle: rev ? 'display: none' : 'position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: rgba(15,23,42,.72); color: #FFFFFF; font-size: 12px; font-weight: 500; backdrop-filter: blur(4px)',
+      captionStyle: rev ? 'position: absolute; left: 12px; right: 12px; bottom: 12px; display: block; text-align: left; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.94); box-shadow: 0 10px 30px rgba(15,23,42,.18); backdrop-filter: blur(6px); animation: kcap .35s ease' : 'display: none',
+      storyNote: st.note, storyMeta: st.meta,
+      storyLink: st.link || '#', storyLinkLabel: st.linkLabel,
+      storyLinkStyle: rev && st.link ? 'align-self: flex-start; font-size: 14px; font-weight: 600' : 'display: none',
       videoOverlayStyle: vid ? 'position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,.82); display: flex; align-items: center; justify-content: center; padding: 24px' : 'display: none',
       videoSrc: vid ? vid.src : '', videoTitle: vid ? vid.title : 'Video',
       closeVideo: () => this.setState({ video: null }),
