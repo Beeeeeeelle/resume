@@ -2903,9 +2903,10 @@ html.chatbot-lock {
   line-height: 1.5;
 }
 .greedy-nav { display: flex; align-items: center; gap: clamp(0.5rem, 1.5vw, 1rem); flex-wrap: nowrap; }
+.greedy-nav a.site-title { flex: 0 0 auto; white-space: nowrap; }
 .greedy-nav .visible-links { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: clamp(0.4rem, 1.2vw, 0.9rem); overflow: visible; }
 .greedy-nav .visible-links li { margin: 0; }
-.greedy-nav .visible-links a { font-size: 0.875em; white-space: nowrap; }
+.greedy-nav .visible-links a { margin-inline: 0.5rem; font-size: 0.875em; white-space: nowrap; }
 .greedy-nav__toggle { display: none !important; }
 /* Give the lab its own destination cue, echoing the KITE Lab's dark CTAs. */
 .greedy-nav .visible-links .masthead__menu-item--featured > a {
@@ -2962,7 +2963,7 @@ html.chatbot-lock {
 @media (min-width: 54.01em) and (max-width: 70em) {
   .greedy-nav { gap: 6px; }
   .greedy-nav .visible-links { gap: 3px; }
-  .greedy-nav .visible-links a { font-size: 0.78em; padding-left: 0.25em; padding-right: 0.25em; }
+  .greedy-nav .visible-links a { margin-inline: 0.2rem; font-size: 0.78em; padding-left: 0.25em; padding-right: 0.25em; }
 }
 .learning-feature {
   display: flex;
