@@ -146,6 +146,43 @@ permalink: /ai-in-practice/
   line-height: 1.45;
 }
 
+.aip-next-cohort {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--aip-rule);
+}
+
+.page__content .aip-next-cohort__kicker {
+  margin-bottom: 0.2rem;
+  color: var(--aip-blue);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.page__content .aip-next-cohort__title {
+  margin: 0 0 0.25rem;
+  color: var(--aip-ink);
+  font-size: clamp(17px, 1.7vw, 21px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.page__content .aip-next-cohort__copy {
+  margin-bottom: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.aip-next-cohort .aip-link {
+  white-space: nowrap;
+}
+
 .aip-entry {
   display: grid;
   grid-template-columns: minmax(118px, 0.32fr) minmax(0, 1.68fr);
@@ -695,6 +732,14 @@ permalink: /ai-in-practice/
 }
 
 @media (max-width: 600px) {
+  .aip-next-cohort {
+    grid-template-columns: 1fr;
+  }
+
+  .aip-next-cohort .aip-link {
+    justify-self: start;
+  }
+
   .aip-cover {
     aspect-ratio: 1.75 / 1;
   }
@@ -854,6 +899,15 @@ permalink: /ai-in-practice/
           <dd>Make &middot; test &middot; question &middot; refine</dd>
         </div>
       </dl>
+
+      <section class="aip-next-cohort" aria-labelledby="aip-next-cohort-title">
+        <div>
+          <p class="aip-next-cohort__kicker">Spring 2027</p>
+          <h2 class="aip-next-cohort__title" id="aip-next-cohort-title">Join the next AI Lunch &amp; Learn cohort</h2>
+          <p class="aip-next-cohort__copy">Five hands-on sessions and a Demo Day. Applications open the week of December 7; presenter proposals are open now.</p>
+        </div>
+        <a class="aip-link" href="/lunch-and-learn/">Explore Spring 2027</a>
+      </section>
     </div>
   </header>
 
