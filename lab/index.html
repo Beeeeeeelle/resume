@@ -24,6 +24,7 @@ input[type=range]{accent-color:#EA580C}
 .proj-dim > :not(.proj-string){opacity:.38}.proj-kite > *{transition:opacity .2s}.proj-kite{background:none;border:none;font-family:Inter,sans-serif;text-align:left;cursor:pointer;transition:opacity .2s}.proj-sway{transform-box:view-box;transform-origin:30px 74px;animation:psway 3.2s ease-in-out infinite}.proj-kite:nth-child(2) .proj-sway{animation-delay:-0.8s}.proj-kite:nth-child(3) .proj-sway{animation-delay:-1.6s}.proj-kite:nth-child(4) .proj-sway{animation-delay:-2.4s}
 @keyframes psway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .spare-fly{transform-box:view-box;transform-origin:70px 196px;transition:transform .5s ease}.join-wrap:hover .spare-fly{transform:rotate(-7deg)}.spare-kite path:first-child{transition:fill .4s}.join-wrap:hover .spare-kite path:first-child{fill:#FED7AA}.spare-kite{transform-box:view-box;transform-origin:196px 96px;animation:psway 3.6s ease-in-out infinite}
+#contact-fallback[hidden]{display:none}.contact-copy{border:1px solid #111;background:#fff;color:#111;border-radius:999px;padding:9px 14px;font:600 13px Inter,sans-serif;cursor:pointer}.contact-copy:hover{background:#f1f5f9}.contact-copy:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.spare-kite{animation:none}.proj-sway{animation:none}.kite-tail,.kite-wind,.kite-fan{animation:none}}
 </style>
 
@@ -319,7 +320,11 @@ input[type=range]{accent-color:#EA580C}
 <text x="104" y="232" font-family="Caveat, cursive" font-size="20" font-weight="700" fill="#2563EB">a spare string</text>
 <path d="M102 226 q-12 -4 -18 -14" stroke="#2563EB" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
 </svg>
-<a href="mailto:li4808@purdue.edu" style="background: #111111; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 26px; border-radius: 999px">Grab the string: get in touch</a>
+<a id="contact-email-link" href="mailto:li4808@purdue.edu" aria-controls="contact-fallback" aria-expanded="false" style="background: #111111; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 26px; border-radius: 999px">Grab the string: get in touch</a>
+<div id="contact-fallback" hidden style="width: 100%; max-width: 320px; box-sizing: border-box; padding: 16px; border: 1px solid #CBD5E1; border-radius: 14px; background: #F8FAFC; color: #334155; font-size: 14px; line-height: 1.5">
+<p id="contact-message" role="status" style="margin: 0 0 10px">If your email app did not open, copy the address below.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span id="contact-email-address" style="font-weight: 600; color: #0F172A; user-select: text">li4808@purdue.edu</span><button class="contact-copy" id="copy-contact-email" type="button">Copy email</button></div>
+</div>
 </div>
 </div>
 </section>
@@ -438,6 +443,22 @@ function render(){
 document.getElementById('lift').addEventListener('input',e=>comp.setState({lift:Number(e.target.value)}));
 render();
 if(comp.componentDidMount) comp.componentDidMount();
+const contactLink=document.getElementById('contact-email-link');
+const contactFallback=document.getElementById('contact-fallback');
+const contactMessage=document.getElementById('contact-message');
+contactLink.addEventListener('click',()=>{
+  contactFallback.hidden=false;
+  contactLink.setAttribute('aria-expanded','true');
+});
+document.getElementById('copy-contact-email').addEventListener('click',async()=>{
+  const email=document.getElementById('contact-email-address').textContent.trim();
+  try{
+    await navigator.clipboard.writeText(email);
+    contactMessage.textContent='Email copied. Paste it into your email app.';
+  }catch(_){
+    contactMessage.textContent='Select the address below to copy it.';
+  }
+});
 </script>
 </body>
 </html>
