@@ -23,7 +23,8 @@ input[type=range]{accent-color:#EA580C}
 .kite-card{transition:transform .15s,box-shadow .15s}.kite-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,23,42,.08)}
 .proj-dim > :not(.proj-string){opacity:.38}.proj-kite > *{transition:opacity .2s}.proj-kite{background:none;border:none;font-family:Inter,sans-serif;text-align:left;cursor:pointer;transition:opacity .2s}.proj-sway{transform-box:view-box;transform-origin:30px 74px;animation:psway 3.2s ease-in-out infinite}.proj-kite:nth-child(2) .proj-sway{animation-delay:-0.8s}.proj-kite:nth-child(3) .proj-sway{animation-delay:-1.6s}.proj-kite:nth-child(4) .proj-sway{animation-delay:-2.4s}
 @keyframes psway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-@media (prefers-reduced-motion: reduce){.proj-sway{animation:none}.kite-tail,.kite-wind,.kite-fan{animation:none}}
+.spare-fly{transform-box:view-box;transform-origin:70px 196px;transition:transform .5s ease}.join-wrap:hover .spare-fly{transform:rotate(-7deg)}.spare-kite path:first-child{transition:fill .4s}.join-wrap:hover .spare-kite path:first-child{fill:#FED7AA}.spare-kite{transform-box:view-box;transform-origin:196px 96px;animation:psway 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.spare-kite{animation:none}.proj-sway{animation:none}.kite-tail,.kite-wind,.kite-fan{animation:none}}
 </style>
 
 </head>
@@ -290,13 +291,36 @@ input[type=range]{accent-color:#EA580C}
 </section>
 
 <section id="join" style="max-width: 1200px; margin: 40px auto 80px; padding: 0 32px">
-<div style="border-top: 2px solid #111111; padding-top: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="join-wrap" style="border-top: 2px solid #111111; padding-top: 40px; display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px">Lab vision: fly with us</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #334155">KITE Lab is growing around three commitments: build AI tools with the instructors and learners who use them, measure learner agency with rigor, and prepare educators and families to work with AI on their own terms.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #334155">Every kite needs a tail to fly straight. KITE Lab's tail is three commitments:</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.55; color: #334155"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true" style="flex: 0 0 22px; margin-top: 5px"><path d="M11 7 L2 2 L2 12 Z M11 7 L20 2 L20 12 Z" fill="#F97316" stroke="#111111" stroke-width="1.3" stroke-linejoin="round"></path></svg><span>Build AI tools with the instructors and learners who use them.</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.55; color: #334155"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true" style="flex: 0 0 22px; margin-top: 5px"><path d="M11 7 L2 2 L2 12 Z M11 7 L20 2 L20 12 Z" fill="#2563EB" stroke="#111111" stroke-width="1.3" stroke-linejoin="round"></path></svg><span>Measure learner agency with rigor, not just engagement.</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 1.55; color: #334155"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true" style="flex: 0 0 22px; margin-top: 5px"><path d="M11 7 L2 2 L2 12 Z M11 7 L20 2 L20 12 Z" fill="#CA8A04" stroke="#111111" stroke-width="1.3" stroke-linejoin="round"></path></svg><span>Prepare educators and families to work with AI on their own terms.</span></li>
+</ul>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #334155">We welcome prospective graduate students, undergraduate researchers, and collaborators interested in AI literacy, self-directed learning, AI tutoring, and human-centered design.</p>
 </div>
-<a href="mailto:li4808@purdue.edu" style="background: #111111; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 26px; border-radius: 999px">Get in touch</a>
+<div style="flex: 0 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<svg viewBox="0 0 320 230" role="img" aria-label="An empty dashed kite on a spare string, waiting for a new lab member" style="width: 100%; max-width: 320px; height: auto; overflow: visible">
+<g class="spare-fly">
+<path d="M70 196 Q140 170 196 96" stroke="#111111" stroke-width="1.6" fill="none"></path>
+<g class="spare-kite">
+<path d="M214 34 L246 78 L214 122 L182 78 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"></path>
+<path d="M214 122 q-12 14 2 28 q14 14 0 28" stroke="#EA580C" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 5"></path>
+<text x="214" y="85" text-anchor="middle" font-family="Caveat, cursive" font-size="24" font-weight="700" fill="#DC2626">you?</text>
+</g>
+</g>
+<ellipse cx="66" cy="200" rx="18" ry="10" fill="#FFFFFF" stroke="#111111" stroke-width="2"></ellipse>
+<path d="M48 200 v10 q18 10 36 0 v-10" fill="#FFFFFF" stroke="#111111" stroke-width="2"></path>
+<ellipse cx="66" cy="200" rx="6" ry="3.4" fill="#F97316" stroke="#111111" stroke-width="1.5"></ellipse>
+<path d="M30 220 h4 M40 221 h6 M54 220 h3 M64 221 h5 M76 220 h4 M88 221 h6 M100 220 h3" stroke="#111111" stroke-width="1.6" stroke-linecap="round"></path>
+<text x="104" y="232" font-family="Caveat, cursive" font-size="20" font-weight="700" fill="#2563EB">a spare string</text>
+<path d="M102 226 q-12 -4 -18 -14" stroke="#2563EB" stroke-width="1.6" fill="none" stroke-linecap="round"></path>
+</svg>
+<a href="mailto:li4808@purdue.edu" style="background: #111111; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 26px; border-radius: 999px">Grab the string: get in touch</a>
+</div>
 </div>
 </section>
 
