@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-09-10",
+  "updatedAt": "2026-12-01",
   "siteTitle": "Belle Li",
   "documents": [
     {
@@ -193,6 +193,26 @@
         "integrity"
       ],
       "content": "The authenticity and assessment project focuses on how AI use changes what counts as authentic academic work and how assessment design should respond. It connects assessment design, human judgment, and the distinction between accepted, contested, and rejected AI use. The page presents a framework-oriented view of authenticity rather than a simple ban-versus-allow debate."
+    },
+    {
+      "id": "kite-lab",
+      "title": "KITE Lab",
+      "url": "https://www.beeelle.com/lab/",
+      "summary": "KITE Lab (Knowledge, Inquiry, Teaming, and Empowerment), founded by Belle Li at Purdue University College of Education, designs and studies human-centered AI that strengthens learner agency. Tagline: AI gives the lift. Learners hold the string.",
+      "tags": [
+        "kite",
+        "kite lab",
+        "lab",
+        "join",
+        "students",
+        "mentees",
+        "projects",
+        "funding",
+        "vision",
+        "prospective students",
+        "collaborators"
+      ],
+      "content": "KITE Lab stands for Knowledge, Inquiry, Teaming, and Empowerment. It is founded by Belle Li, Ross-Lynn Postdoctoral Research Scholar in AI in Education at Purdue University College of Education. Tagline: AI gives the lift. Learners hold the string. AI is the wind; the sail is Knowledge (AI literacy across the lifespan); the hand on the string is Inquiry (AI-mediated self-directed learning, including the PA-SDA Scale); the bridle is Teaming (guardrailed AI tutoring such as PeteChat and CTAT-based tutors); the tail is Empowerment (human-AI preferences and adoption, studied with discrete choice experiments). Funded and active projects: TRAIN-AI, a cascading train-the-trainer model for K-16 AI competency (Texas A&M CEHD Emerge: AI Grant, Belle as Co-PI, 2026-2027); NSF T3-CIDERS train-the-trainer program for cyberinfrastructure skills in cybersecurity (evaluation and instructional design, 2023-2027); Purdue VIP Seeding Solutions project on AI-powered personalized support for working adult online learners with Purdue Global (2026); and an AERA-NSF proposal under review on measuring tutor moves and mathematical reasoning in AI-supported tutoring. Mentee: Shuhao Hu, graduate student in Learning Design and Technology at Purdue, working on a systematic review of cognitive and metacognitive support in technology-assisted language learning. Research partners include Intel Labs, Carnegie Mellon University, Texas A&M University, Indiana University Bloomington, University of Arizona, Old Dominion University, University of Nebraska Omaha, Maastricht University, University of Calgary, Beijing Normal University, and Purdue University Global. Lab vision: build AI tools with the instructors and learners who use them, measure learner agency with rigor, and prepare educators and families to work with AI on their own terms. KITE Lab welcomes prospective graduate students, undergraduate researchers, and collaborators interested in AI literacy, self-directed learning, AI tutoring, and human-centered design. To join or collaborate, email Belle Li at li4808@purdue.edu."
     }
   ]
 }
