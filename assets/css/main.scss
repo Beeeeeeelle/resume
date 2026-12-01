@@ -2907,6 +2907,12 @@ html.chatbot-lock {
 .greedy-nav .visible-links li { margin: 0; }
 .greedy-nav .visible-links a { font-size: 0.875em; white-space: nowrap; }
 .greedy-nav__toggle { display: none !important; }
+/* Keep all six primary links within the masthead at intermediate widths. */
+@media (min-width: 54.01em) and (max-width: 70em) {
+  .greedy-nav { gap: 6px; }
+  .greedy-nav .visible-links { gap: 3px; }
+  .greedy-nav .visible-links a { font-size: 0.78em; padding-left: 0.25em; padding-right: 0.25em; }
+}
 .learning-feature {
   display: flex;
   flex-direction: column;
