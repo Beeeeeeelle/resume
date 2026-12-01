@@ -1,8 +1,6 @@
 main:
   - title: "Research"
     url: /research/
-  - title: "Lab"
-    url: /lab/
   - title: "Publications"
     url: /publications/
   - title: "Teaching"
@@ -11,6 +9,9 @@ main:
     url: /service/
   - title: "Design & Development"
     url: /learning/
+  - title: "Lab"
+    url: /lab/
+    featured: true
   # - title: "CV"
   #   url: /assets/Belle_Li_CV.pdf
   # - title: "Grants"

@@ -17,7 +17,7 @@
         <ul class="visible-links">
           {%- for link in site.data.navigation.main -%}
             {%- assign has_children = link.children and link.children.size > 0 -%}
-            <li class="masthead__menu-item{% if has_children %} has-submenu{% endif %}">
+            <li class="masthead__menu-item{% if has_children %} has-submenu{% endif %}{% if link.featured %} masthead__menu-item--featured{% endif %}">
               <a
                 {% if link.url %}
                   href="{{ link.url | relative_url }}"
@@ -89,7 +89,7 @@
           <ul class="mobile-nav__list">
             {%- for link in site.data.navigation.main -%}
               {%- assign has_children = link.children and link.children.size > 0 -%}
-              <li class="mobile-nav__item{% if has_children %} has-children{% endif %}">
+              <li class="mobile-nav__item{% if has_children %} has-children{% endif %}{% if link.featured %} mobile-nav__item--featured{% endif %}">
                 <a
                   class="mobile-nav__link"
                   {% if link.url %}
