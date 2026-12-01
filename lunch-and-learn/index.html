@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Lunch &amp; Learn Spring 2027</title>
+<meta name="description" content="Apply to the Spring 2027 AI Lunch &amp; Learn cohort at the Purdue College of Education: five hands-on Thursday lunch sessions and a Demo Day.">
+<link rel="icon" href="/assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday academic program page in the Purdue visual language: black, gold, clean white reading areas
+   IDEA a semester wall calendar plus a photo record of last semester's room
+   PICTURE real Fall 2026 workshop photos up top; a Boilermaker Gold band holding the January to April timeline
+   COLOUR Purdue palette: black #000, Boilermaker Gold #cfb991, Aged #8e6f3e, Rush #daaa00, Steel #555960, white ground
+   TYPE Oswald (stand-in for United Sans) headings, Source Sans 3 (stand-in for Acumin) text, Source Serif 4 for the lede
+   LAYOUT black top bar, title and key dates, photo strip, gold timeline band; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#000000,#f2efe8);--mute:light-dark(#555960,#b8b9bd);--gold:#cfb991;--goldink:#000000;--deep:light-dark(#8e6f3e,#daaa00);--rush:#daaa00;--line:light-dark(#e2e0da,#2c2c2c);--panel:light-dark(#f7f4ec,#1a1a1a);--shade:rgba(0,0,0,.12)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;letter-spacing:-.005em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px);font-weight:600;text-wrap:balance;max-width:18ch}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:600;text-wrap:balance;margin-bottom:14px}
+h3{font-family:"Source Sans 3",sans-serif;font-weight:700;font-size:18px;margin-bottom:6px;line-height:1.25}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.rule{border-top:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);background:#000;color:#fff;border-bottom:4px solid var(--gold)}
+nav .brand{font-family:Oswald,sans-serif;font-weight:500;font-size:19px}
+nav .brand span{color:var(--gold)}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav .links a{text-decoration:none;color:#d9d6cf}
+nav .links a:hover{color:var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lede{font:19px/1.5 "Source Serif 4",Georgia,serif;color:var(--mute);margin-top:16px}
+.keys{border-top:1px solid var(--line)}
+.keys div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.keys b{font-weight:600;white-space:nowrap;text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:4px;font:700 15px "Source Sans 3",sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.gold{background:var(--gold);color:#000;border-color:var(--gold)}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:8px;padding-inline:max(5vw,16px)}
+.strip img{width:100%;height:clamp(180px,24vw,320px);object-fit:cover;border-radius:4px}
+.cap{font-size:14px;color:var(--mute);margin:10px 0 0}
+.stripcap{padding-inline:max(5vw,16px);max-width:1240px}
+.cal{background:var(--gold);color:#000}
+.cal .sub{color:#2b2418;margin-bottom:8px}
+.track{position:relative;height:210px;margin-top:10px}
+.axis{position:absolute;left:0;right:0;top:104px;height:2px;background:#000}
+.mon{position:absolute;top:118px;font-size:13px;font-weight:600;color:#2b2418;border-left:1px solid rgba(0,0,0,.45);padding-left:6px;height:24px}
+.gap{position:absolute;top:34px;height:140px;background:var(--shade);border-radius:6px}
+.gap span{position:absolute;bottom:-28px;left:0;font-size:13px;white-space:nowrap;color:#2b2418}
+.pt{position:absolute;top:96px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#000;border:3px solid var(--gold)}
+.pt.demo{width:26px;height:26px;margin-left:-13px;top:92px;background:var(--rush);border:5px solid #000}
+.lab{position:absolute;transform:translateX(-50%);text-align:center;font-size:13px;line-height:1.25;white-space:nowrap}
+.lab b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:16px}
+.lab.up{top:44px}
+.lab.dn{top:146px}
+.list{display:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sched{width:100%;border-collapse:collapse}
+.sched td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.sched td.d{font-family:Oswald,sans-serif;font-weight:500;font-size:20px;white-space:nowrap;padding-right:18px;width:1%}
+.sched td.t{white-space:nowrap;color:var(--mute);text-align:right;font-size:15px;padding-left:12px}
+.sched tr.demo td.d{color:var(--deep)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px}
+.dots{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.dots button{width:56px;height:56px;border-radius:50%;border:2px dashed var(--mute);background:transparent;color:var(--mute);font:500 15px Oswald,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.dots button[aria-pressed=true]{background:var(--gold);border:2px solid #000;color:#000}
+.dots button.dd{width:auto;padding:0 18px;border-radius:999px}
+.dots button.dd[aria-pressed=true]{background:var(--rush)}
+.verdict{font-weight:600;min-height:3em}
+.verdict.ok{color:var(--deep)}
+.cert{display:flex;gap:14px;align-items:center;margin-top:6px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.cert svg{flex:none}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:20px 32px;margin-top:8px}
+.rules p{color:var(--mute);font-size:16px}
+.past{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.past article{display:flex;flex-direction:column}
+.past img{width:100%;aspect-ratio:1200/628;object-fit:cover;border-radius:4px;margin-bottom:12px;border:1px solid var(--line)}
+.past .when{font:500 14px Oswald,sans-serif;color:var(--deep);margin-bottom:4px}
+.past p{font-size:15px;color:var(--mute);margin:0}
+.more{margin-top:22px;font-weight:600}
+.present{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.present figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+.offer{list-style:none;padding:0;margin:6px 0 0}
+.offer li{padding:10px 0;border-bottom:1px solid var(--line)}
+.offer li b{display:block}
+.offer li span{color:var(--mute);font-size:16px}
+.upd{list-style:none;padding:0;margin:0}
+.upd li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.upd time{font-weight:600;white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin:8px 0 0;color:var(--mute)}
+.apply{background:#000;color:#fff;border-top:4px solid var(--gold)}
+.apply h2{color:var(--gold)}
+.apply p{color:#d9d6cf}
+.apply .btn.ghost{color:#fff;border-color:#fff}
+footer{font-size:15px;color:var(--mute)}
+footer p{max-width:none}
+@media(max-width:1000px){.past{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero,.split,.present{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.track{display:none}.list{display:grid;gap:0;margin:8px 0 0;padding:0;list-style:none}.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.3)}.list li.g{color:#2b2418;font-size:15px}.list b{white-space:nowrap}.upd li{grid-template-columns:minmax(0,1fr);gap:2px}.strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.strip img:first-child{display:none}.past{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">AI Lunch &amp; Learn <span>| Purdue College of Education</span></span>
+  <span class="links"><a href="#schedule">Schedule</a><a href="#how">Badges &amp; certificate</a><a href="#fall-2026">Fall 2026</a><a href="#present">Present a session</a><a href="#faq">FAQ</a><a href="#apply">Apply</a></span>
+</nav>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Join the Spring 2027 AI Lunch &amp; Learn cohort</h1>
+      <p class="lede">Five hands-on lunch-hour sessions on using AI in teaching, research, and everyday work, followed by a Demo Day where participants share what they built. Complete the cohort to earn a certificate from the Purdue College of Education.</p>
+      <div class="actions">
+        <a class="btn" href="#apply">How to apply</a>
+        <a class="btn ghost" href="#present">Propose a session</a>
+      </div>
+    </div>
+    <div class="keys" aria-label="Key dates">
+      <div><span>Applications open</span><b>Week of Dec 7, 2026</b></div>
+      <div><span>Acceptance notices</span><b>Jan 8, 2027</b></div>
+      <div><span>First session</span><b>Thu, Jan 21, 2027</b></div>
+      <div><span>Demo Day</span><b>Thu, Apr 29, 2027</b></div>
+      <div><span>Every session</span><b>12:00–1:00 p.m.</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-label="Photos from Fall 2026 sessions">
+  <img src="images/s1-groups.webp" alt="Participants working on laptops while the facilitator checks in with a small group" width="1000" height="750">
+  <img src="images/room-wide.webp" alt="A full room of participants building with AI during the first AI Lunch and Learn session" width="1400" height="1050">
+  <img src="images/s3-prototyping.webp" alt="Participants prototyping digital tools side by side on laptops" width="1000" height="751">
+</div>
+<p class="cap stripcap">Fall 2026 sessions at the College of Education.</p>
+
+<section class="band cal" id="schedule" style="margin-top:clamp(28px,4vw,48px)">
+  <div class="wrap">
+    <h2>Six Thursdays from January to April</h2>
+    <p class="sub">Dates avoid Purdue's spring break and the AERA Annual Meeting.</p>
+    <div class="track" id="track" aria-hidden="true"></div>
+    <ul class="list" id="list"></ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Spring 2027 schedule</h2>
+      <table class="sched"><tbody id="sched"></tbody></table>
+      <p style="margin-top:14px;color:var(--mute);font-size:16px">Session topics and presenters will be posted under Updates. Room details go to accepted participants.</p>
+    </div>
+    <div class="panel" id="how">
+      <h2>A badge for each session, a certificate at Demo Day</h2>
+      <p>You receive an attendance badge for each of the five sessions you attend. Attend at least three and take part in Demo Day to earn a completion certificate. Tap the sessions below to check a plan.</p>
+      <div class="dots" id="dots"></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <div class="cert">
+        <svg width="40" height="48" viewBox="0 0 40 48" aria-hidden="true"><path d="M12 30 8 47l7-4 5 5 3-17z" fill="#8e6f3e"/><path d="M28 30l4 17-7-4-5 5-3-17z" fill="#8e6f3e"/><circle cx="20" cy="18" r="16" fill="#cfb991" stroke="#000" stroke-width="2.5"/><circle cx="20" cy="18" r="10" fill="none" stroke="#000" stroke-width="1.5"/></svg>
+        <span>Completion certificates are issued by the Purdue College of Education.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" style="border:0;padding-top:0">
+  <div class="wrap">
+    <h2>How attendance works</h2>
+    <div class="rules">
+      <div><h3>Sign in on site</h3><p>Each session has a sign-in sheet. Badges and session materials go to everyone who signs in, so please sign in even if you registered.</p></div>
+      <div><h3>In person, all five sessions</h3><p>The five learning sessions meet in person. Materials are sent after each session to those who attended.</p></div>
+      <div><h3>Demo Day, in person or remote</h3><p>Demo Day is held in person. You can present in the room or join remotely to present.</p></div>
+      <div><h3>Certificates</h3><p>College of Education certificates are handed out on paper at Demo Day. Remote presenters can arrange a follow-up delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="fall-2026">
+  <div class="wrap">
+    <h2 style="margin-bottom:22px">What we built in Fall 2026</h2>
+    <div class="past" id="past"></div>
+    <p class="more"><a href="https://beeelle.com/ai-in-practice/#lunch-learn">See session materials and more photos</a></p>
+  </div>
+</section>
+
+<section class="band rule" id="present">
+  <div class="wrap present">
+    <figure>
+      <img src="images/collaborators-wanted.webp" alt="Illustration titled AI Lunch and Learn Collaborators Wanted, Purdue affiliation not required, showing AI ideas from inside and outside campus going into a workshop maker that produces 60-minute hands-on sessions" width="1400" height="788">
+    </figure>
+    <div>
+      <h2>Lead one of the five Spring 2027 sessions</h2>
+      <p>Do you use AI in your teaching, research, or daily work? Turn that workflow into a 60-minute, hands-on session. Last semester, guest speakers led sessions on interactive slides, vibe coding, AI-built worksheets, and game-based learning.</p>
+      <ul class="offer">
+        <li><b>Purdue affiliation not required</b><span>Fall 2026 speakers came from Purdue, Johns Hopkins, and Penn, presenting in person and remotely.</span></li>
+        <li><b>You bring the workflow</b><span>We can co-design the hour with you so attendees build something during the session.</span></li>
+        <li><b>Your session gets promoted</b><span>Each session gets its own branded graphic with your name and title, shared on College of Education screens and social media.</span></li>
+      </ul>
+      <div class="actions">
+        <a class="btn gold" href="https://purdue.yul1.qualtrics.com/jfe/form/SV_9NvaqUBRjdm4pCK">Propose or co-design a session</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="updates">
+  <div class="wrap split">
+    <div>
+      <h2>Updates</h2>
+      <ul class="upd" id="upd"></ul>
+    </div>
+    <div id="faq">
+      <h2>Questions</h2>
+      <details open><summary>Do I need to attend every session?</summary><p>No. Attend at least three of the five sessions and take part in Demo Day to earn the College of Education certificate. Every session you attend earns a badge.</p></details>
+      <details><summary>Can I join the sessions online?</summary><p>The five learning sessions are in person only. Demo Day allows remote presenting.</p></details>
+      <details><summary>I registered but cannot come. What happens?</summary><p>Attendance is recorded by the on-site sign-in sheet, so nothing is recorded for that session. You can still earn the certificate with three sessions.</p></details>
+      <details><summary>What do I present at Demo Day?</summary><p>Something you built or changed with AI during the semester, such as a tool, a course material, or a research workflow, and what you learned making it.</p></details>
+      <details><summary>When will I hear back?</summary><p>Acceptance notices go out on January 8, 2027.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band apply" id="apply">
+  <div class="wrap split">
+    <div>
+      <h2>Applications open the week of December 7</h2>
+      <p>The application form will be linked here when it opens. Accepted participants hear back on January 8, 2027, ahead of the first session on January 21.</p>
+    </div>
+    <div class="actions" style="align-content:center">
+      <a class="btn gold" id="applyBtn" href="#apply" aria-disabled="true">Application opens Dec 7</a>
+      <a class="btn ghost" href="#present">Propose a session</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>AI Lunch &amp; Learn, College of Education, Purdue University. Coordinated by Belle Li, Ross-Lynn Postdoctoral Research Scholar. <a href="https://beeelle.com">beeelle.com</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  // Set APPLY_URL to the application form link when applications open.
+  const APPLY_URL = "";
+  const S = [
+    {k:"S1",n:"Session 1",d:"2027-01-21"},
+    {k:"S2",n:"Session 2",d:"2027-02-04"},
+    {k:"S3",n:"Session 3",d:"2027-02-18"},
+    {k:"S4",n:"Session 4",d:"2027-03-04"},
+    {k:"S5",n:"Session 5",d:"2027-04-01"},
+    {k:"Demo",n:"Demo Day",d:"2027-04-29",demo:true}
+  ];
+  const G = [
+    {n:"Spring break, Mar 15–20",a:"2027-03-15",b:"2027-03-20"},
+    {n:"AERA, Apr 14–18",a:"2027-04-14",b:"2027-04-18"}
+  ];
+  const PAST = [
+    {w:"Session 01 · Sep 10",t:"Build Your First Personal Website with AI",by:"Belle Li, Ross-Lynn Postdoctoral Scholar, Purdue College of Education",img:"card-s1",alt:"Session 01 graphic: Build Your First Personal Website with AI, with Belle Li"},
+    {w:"Session 02 · Sep 24",t:"Beyond PowerPoint: Build Interactive Slides with AI",by:"Yi Wang, EdTech and AI Product Builder, Johns Hopkins University",img:"card-s2",alt:"Session 02 graphic: Beyond PowerPoint, Build Interactive Slides with AI, with Yi Wang"},
+    {w:"Session 03 · Oct 8",t:"Vibe Coding: Create Digital Tools for Your Specific Needs",by:"Dr. Isaiah Kent-Schneider, Clinical Assistant Professor, Science Education, Purdue",img:"card-s3",alt:"Session 03 graphic: Vibe Coding, Create Digital Tools for Your Specific Needs, with Isaiah Kent-Schneider"},
+    {w:"Session 04 · Oct 22",t:"From Teaching Idea to Interactive Assignment: Build a Worksheet with AI",by:"Dr. Wei Xu, Assistant Professor, Rhetoric and Writing Studies, Purdue",img:"card-s4",alt:"Session 04 graphic: From Teaching Idea to Interactive Assignment, with Wei Xu"},
+    {w:"Session 05 · Nov 19",t:"AI-Assisted Game Based Learning",by:"Luis Gaitan, Research Associate and Teaching Fellow, University of Pennsylvania",img:"card-s5",alt:"Session 05 graphic: AI-Assisted Game Based Learning, with Luis Gaitan"},
+    {w:"Showcase Day · Dec 3",t:"You built it. Now show it.",by:"Participants share a tool, worksheet, website, or game in 5-minute demos. Beering Hall, Room 3123, 12:00–1:00 p.m.",img:"card-showcase",alt:"Showcase Day graphic: Thursday, December 3, 2026, 12:00 to 1:00 p.m., Beering Hall room 3123"}
+  ];
+  const UPD = [
+    {d:"Dec 3, 2026",t:"Fall 2026 Showcase Day, 12:00–1:00 p.m., Beering Hall, Room 3123. Come see what this semester's participants built."},
+    {d:"Dec 1, 2026",t:"Spring 2027 schedule posted. Applications open the week of December 7. Presenter proposals are open now."}
+  ];
+  const day = s => new Date(s + "T12:00:00");
+  const fmt = (s,o) => day(s).toLocaleDateString("en-US", o);
+  const t0 = day("2027-01-08"), t1 = day("2027-05-08");
+  const pct = s => ((day(s) - t0) / (t1 - t0) * 100).toFixed(2) + "%";
+  const short = s => fmt(s,{month:"short",day:"numeric"});
+
+  let h = '<div class="axis"></div>';
+  ["2027-01-08","2027-02-01","2027-03-01","2027-04-01","2027-05-01"].forEach(m => {
+    h += `<div class="mon" style="left:${pct(m)}">${fmt(m,{month:"long"})}</div>`;
+  });
+  G.forEach(g => { h += `<div class="gap" style="left:${pct(g.a)};width:calc(${pct(g.b)} - ${pct(g.a)} + 4px)"><span>${g.n}</span></div>`; });
+  S.forEach((s,i) => {
+    h += `<div class="pt${s.demo ? " demo" : ""}" style="left:${pct(s.d)}"></div>`;
+    h += `<div class="lab ${i % 2 ? "dn" : "up"}" style="left:${pct(s.d)}"><b>${s.demo ? "Demo Day" : s.k}</b>${short(s.d)}</div>`;
+  });
+  document.getElementById("track").innerHTML = h;
+
+  const rows = S.map(s => ({d:s.d,html:`<li><span>${s.n}</span><b>Thu, ${short(s.d)}</b></li>`}))
+    .concat(G.map(g => ({d:g.a,html:`<li class="g"><span>${g.n}</span><span>no session</span></li>`})))
+    .sort((a,b) => day(a.d) - day(b.d));
+  document.getElementById("list").innerHTML = rows.map(r => r.html).join("");
+
+  document.getElementById("sched").innerHTML = S.map(s =>
+    `<tr class="${s.demo ? "demo" : ""}"><td class="d">${fmt(s.d,{weekday:"short"})}, ${short(s.d)}</td><td>${s.n}${s.demo ? " (in person, remote presenting available)" : ""}</td><td class="t">12:00–1:00 p.m.</td></tr>`
+  ).join("");
+
+  document.getElementById("past").innerHTML = PAST.map(p =>
+    `<article><img src="images/${p.img}.webp" alt="${p.alt}" width="1200" height="628" loading="lazy"><div class="when">${p.w}</div><h3>${p.t}</h3><p>${p.by}</p></article>`
+  ).join("");
+
+  document.getElementById("upd").innerHTML = UPD.map(u => `<li><time>${u.d}</time><span>${u.t}</span></li>`).join("");
+
+  const on = [true,true,false,true,false,true];
+  const dots = document.getElementById("dots");
+  const verdict = document.getElementById("verdict");
+  const render = () => {
+    dots.innerHTML = S.map((s,i) =>
+      `<button type="button" id="dot-${i}" class="${s.demo ? "dd" : ""}" aria-pressed="${on[i]}" aria-label="${s.n}, ${short(s.d)}">${s.demo ? "Demo Day" : s.k}</button>`
+    ).join("");
+    const n = on.slice(0,5).filter(Boolean).length, demo = on[5];
+    const badges = `${n} badge${n === 1 ? "" : "s"}`;
+    if (n >= 3 && demo) { verdict.className = "verdict ok"; verdict.textContent = `${badges} and Demo Day: completion certificate earned.`; }
+    else if (n >= 3) { verdict.className = "verdict"; verdict.textContent = `${badges}. Take part in Demo Day to earn the certificate.`; }
+    else { verdict.className = "verdict"; verdict.textContent = `${badges}. Attend ${3 - n} more session${3 - n === 1 ? "" : "s"}${demo ? "" : " and Demo Day"} for the certificate.`; }
+  };
+  dots.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const i = +b.id.split("-")[1]; on[i] = !on[i]; render();
+    document.getElementById(b.id).focus();
+  });
+  render();
+
+  const ab = document.getElementById("applyBtn");
+  if (APPLY_URL) { ab.href = APPLY_URL; ab.removeAttribute("aria-disabled"); ab.textContent = "Apply now"; }
+  else ab.addEventListener("click", e => e.preventDefault());
+}
+</script>
+</body>
+</html>
