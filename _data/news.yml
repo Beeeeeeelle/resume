@@ -1,6 +1,14 @@
 # News & Activity feed — newest first
 # Types: award | paper | talk | event | grant | media
 
+- id: paldt-career-pathways-2026
+  date: "Dec 2026"
+  type: talk
+  text: "Featured as a speaker alongside <strong>Dr. Tadd Farmer</strong> at PALDT's <em>Finding Your Path After Graduate School</em> on <strong>December 3, 2026</strong>, discussing academic and non-academic career pathways with Purdue graduate students."
+  image: /assets/images/news/paldt-career-pathways-2026/paldt-career-pathways-poster.jpg
+  image_alt: "PALDT event poster for Finding Your Path After Graduate School, featuring speakers Belle Li and Tadd Farmer on December 3, 2026"
+  image_poster: true
+
 - id: ai-lunch-learn-spring-2027
   date: "Dec 2026"
   type: event
