@@ -127,12 +127,12 @@ footer p{max-width:none}
       <h1>Join the Spring 2027 AI Lunch &amp; Learn cohort</h1>
       <p class="lede">Five hands-on lunch-hour sessions on using AI in teaching, research, and everyday work, followed by a Demo Day where participants share what they built. Complete the cohort to earn a certificate from the Purdue College of Education.</p>
       <div class="actions">
-        <a class="btn" href="#apply">How to apply</a>
+        <a class="btn" href="#apply">Apply now</a>
         <a class="btn ghost" href="#present">Propose a session</a>
       </div>
     </div>
     <div class="keys" aria-label="Key dates">
-      <div><span>Applications open</span><b>Week of Dec 7, 2026</b></div>
+      <div><span>Applications</span><b>Open now</b></div>
       <div><span>Acceptance notices</span><b>Jan 8, 2027</b></div>
       <div><span>First session</span><b>Thu, Jan 21, 2027</b></div>
       <div><span>Demo Day</span><b>Thu, Apr 29, 2027</b></div>
@@ -237,11 +237,11 @@ footer p{max-width:none}
 <section class="band apply" id="apply">
   <div class="wrap split">
     <div>
-      <h2>Applications open the week of December 7</h2>
-      <p>The application form will be linked here when it opens. Accepted participants hear back on January 8, 2027, ahead of the first session on January 21.</p>
+      <h2>Applications are open</h2>
+      <p>Apply to join the Spring 2027 cohort. Accepted participants hear back on January 8, 2027, ahead of the first session on January 21.</p>
     </div>
     <div class="actions" style="align-content:center">
-      <a class="btn gold" id="applyBtn" href="#apply" aria-disabled="true">Application opens Dec 7</a>
+      <a class="btn gold" id="applyBtn" href="https://purdue.ca1.qualtrics.com/jfe/form/SV_a9wwCDmwqphwTyK">Apply now</a>
       <a class="btn ghost" href="#present">Propose a session</a>
     </div>
   </div>
@@ -255,8 +255,6 @@ footer p{max-width:none}
 
 <script>
 {
-  // Set APPLY_URL to the application form link when applications open.
-  const APPLY_URL = "";
   const S = [
     {k:"S1",n:"Session 1",d:"2027-01-21"},
     {k:"S2",n:"Session 2",d:"2027-02-04"},
@@ -278,8 +276,9 @@ footer p{max-width:none}
     {w:"Showcase Day · Dec 3",t:"You built it. Now show it.",by:"Participants share a tool, worksheet, website, or game in 5-minute demos. Beering Hall, Room 3123, 12:00–1:00 p.m.",img:"card-showcase",alt:"Showcase Day graphic: Thursday, December 3, 2026, 12:00 to 1:00 p.m., Beering Hall room 3123"}
   ];
   const UPD = [
+    {d:"Dec 4, 2026",t:"Spring 2027 cohort applications are now open."},
     {d:"Dec 3, 2026",t:"Fall 2026 Showcase Day, 12:00–1:00 p.m., Beering Hall, Room 3123. Come see what this semester's participants built."},
-    {d:"Dec 1, 2026",t:"Spring 2027 schedule posted. Applications open the week of December 7. Presenter proposals are open now."}
+    {d:"Dec 1, 2026",t:"Spring 2027 schedule posted. Presenter proposals are open now."}
   ];
   const day = s => new Date(s + "T12:00:00");
   const fmt = (s,o) => day(s).toLocaleDateString("en-US", o);
@@ -332,10 +331,6 @@ footer p{max-width:none}
     document.getElementById(b.id).focus();
   });
   render();
-
-  const ab = document.getElementById("applyBtn");
-  if (APPLY_URL) { ab.href = APPLY_URL; ab.removeAttribute("aria-disabled"); ab.textContent = "Apply now"; }
-  else ab.addEventListener("click", e => e.preventDefault());
 }
 </script>
 </body>

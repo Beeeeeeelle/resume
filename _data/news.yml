@@ -15,9 +15,9 @@
 - id: ai-lunch-learn-spring-2027
   date: "Dec 2026"
   type: event
-  text: "Announced the <strong>Spring 2027 AI Lunch &amp; Learn cohort</strong> at Purdue: five hands-on sessions and a Demo Day. The schedule is live; applications open the week of December 7, and presenter proposals are open now."
-  cta_url: /lunch-and-learn/
-  cta_label: "Explore Spring 2027"
+  text: "Applications are now open for the <strong>Spring 2027 AI Lunch &amp; Learn cohort</strong> at Purdue: five hands-on sessions and a Demo Day. Presenter proposals are also open."
+  cta_url: /lunch-and-learn/#apply
+  cta_label: "Apply for Spring 2027"
 
 - id: aect-2026-rtd-accepted-proposal-award
   date: "Nov 2026"
