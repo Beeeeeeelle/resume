@@ -4,100 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>AI Lunch &amp; Learn | Spring 2027 Program Support</title>
-<meta name="description" content="Fall 2026 program record and a $2,000 request to support the Spring 2027 AI Lunch & Learn certificate cohort.">
+<title>AI Lunch &amp; Learn | Spring 2027 Program Brief</title>
+<meta name="description" content="A brief record of the Fall 2026 AI Lunch & Learn series and a $2,000 request to support the Spring 2027 certificate cohort.">
 <link rel="icon" href="/assets/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#000;--gold:#cfb991;--aged:#8e6f3e;--steel:#555960;--line:#e2e0da;--white:#fff}
-*{box-sizing:border-box;min-width:0}
+:root{--black:#0a0a0a;--gold:#cfb991;--ink:#171717;--muted:#555960;--line:#ddd9d0;--paper:#fff;--warm:#f7f4ec}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif}
-img{display:block;max-width:100%}
-h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08}
-h1{font-size:clamp(42px,6.2vw,82px)}
-h2{font-size:clamp(28px,3.6vw,43px)}
-h3{font-size:clamp(22px,2.4vw,30px)}
-p{max-width:66ch}
-.wrap{max-width:1240px;margin-inline:auto}
-.band{padding:clamp(36px,5.5vw,72px) max(5vw,18px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:Oswald,"Arial Narrow",sans-serif;line-height:1.06;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.5vw,72px);font-weight:600;max-width:11ch;margin-bottom:22px}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:600;margin-bottom:16px}
+h3{font-size:19px;line-height:1.22;margin-bottom:7px}
+p{max-width:66ch;margin-bottom:12px}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1180px;margin:auto}
+.pad{padding:clamp(50px,6vw,88px) max(5vw,20px)}
+.eyebrow{font:700 12px/1.4 "Source Sans 3",sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid currentColor;border-radius:3px;font-weight:700;text-decoration:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid #8e6f3e;outline-offset:3px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#000}
+.btn.light{color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
 .top{background:#000;color:#fff;border-bottom:4px solid var(--gold)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px max(5vw,18px)}
-.brand{font:500 20px/1.2 Oswald,sans-serif}
-.brand span{color:var(--gold)}
-.top .meta{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e6e2da}
-.eyebrow{font-weight:700;font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:var(--aged)}
-.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.6fr);gap:clamp(24px,4vw,60px);align-items:center}
-.hero h1{margin:14px 0 6px}
-.lede{font:clamp(19px,2vw,23px)/1.4 "Source Serif 4",Georgia,serif;color:var(--steel)}
-.intro{font:clamp(18px,1.9vw,21px)/1.48 "Source Serif 4",Georgia,serif;margin-top:28px;max-width:62ch}
-.ask{border-left:1px solid var(--line);padding-left:clamp(24px,4vw,56px);text-align:right}
-.ask .amount{font:600 clamp(64px,7vw,96px)/1 Oswald,sans-serif;white-space:nowrap}
-.ask .sub{color:var(--steel);font-size:14px;text-transform:uppercase;letter-spacing:.07em}
-.strip{display:grid;grid-template-columns:1fr 1.8fr 1fr;gap:8px;padding-inline:max(5vw,18px)}
-.strip img{height:clamp(180px,23vw,310px);width:100%;object-fit:cover}
-.cap{max-width:1240px;margin:10px auto 0;padding-inline:max(5vw,18px);color:var(--steel);font-size:14px}
-.progress{background:var(--gold)}
-.progress .wrap{display:grid;grid-template-columns:1fr 1fr}
-.progress article+article{border-left:1px solid rgba(0,0,0,.35);padding-left:clamp(25px,5vw,80px)}
-.progress article:first-child{padding-right:clamp(25px,5vw,80px)}
-.progress h2{margin-bottom:28px}
-.progress .stat{display:flex;align-items:baseline;gap:12px}
-.progress .stat strong{font:600 clamp(42px,5vw,62px)/1 Oswald,sans-serif}
-.progress .stat span{font-weight:700}
-.progress p{margin-top:12px}
-.progress .date{border-top:1px solid rgba(0,0,0,.35);padding:14px 0;margin:0}
-.progress .date b{display:inline-block;min-width:104px}
-.rule{border-bottom:1px solid var(--line)}
-.plain h2{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:18px}
-.plain p{font-size:18px;color:var(--steel)}
-.budget{margin-top:clamp(38px,5vw,65px)}
-.budget-row{display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.budget-row strong{font:600 clamp(31px,3.6vw,45px)/1 Oswald,sans-serif}
-.budget-row p{font-size:17px}
-.return{background:#000;color:#fff}
-.return h2{color:var(--gold);margin-bottom:14px}
-.return p{font-size:19px;color:#e0ddd7;max-width:72ch}
-.sources{font-size:13px;color:var(--steel);padding-top:22px;padding-bottom:30px}
-.sources p{max-width:none}
-.sources p+p{margin-top:5px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.ask{text-align:left;border-left:0;border-top:1px solid var(--line);padding:22px 0 0}.strip{grid-template-columns:1fr 1fr}.strip img:first-child{display:none}.progress .wrap{grid-template-columns:1fr;gap:24px}.progress article+article{border-left:0;border-top:1px solid rgba(0,0,0,.35);padding:24px 0 0}.progress article:first-child{padding:0}.budget-row{grid-template-columns:110px 1fr;gap:12px}}
-@media(max-width:520px){.top .wrap{align-items:flex-start;flex-direction:column;gap:4px}.strip{grid-template-columns:1fr}.strip img:first-child{display:block}.strip img{height:200px}.cap{font-size:12px}.budget-row{grid-template-columns:1fr;gap:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.top .wrap{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:13px max(5vw,20px)}
+.brand{font:500 20px/1.15 Oswald,sans-serif;text-decoration:none}
+.top-links{display:flex;gap:20px;font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:min(710px,calc(100svh - 60px));background:var(--black);color:#fff}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,90px) clamp(24px,5vw,80px)}
+.hero .eyebrow{color:var(--gold)}
+.hero .lead{font:clamp(19px,2vw,24px)/1.42 "Source Serif 4",Georgia,serif;max-width:30em;color:#e7e1d6}
+.hero .meta{margin:30px 0 0;color:#bdb9b3;font-size:14px}
+.hero-photo{position:relative;min-height:340px;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:52% center}
+.hero-photo::after{content:"";position:absolute;inset:0;border-left:1px solid rgba(255,255,255,.14);pointer-events:none}
+.proof{background:var(--warm)}
+.proof-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(25px,5vw,75px);align-items:end}
+.proof-head p{font:19px/1.5 "Source Serif 4",Georgia,serif;color:var(--muted);margin-bottom:0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-block:1px solid var(--line);margin-top:30px}
+.metrics div{padding:22px 0}
+.metrics strong{font:600 clamp(42px,5vw,64px)/1 Oswald,sans-serif;display:block}
+.metrics span{font-size:15px;color:var(--muted)}
+.photos{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:30px}
+.photos img{width:100%;height:250px;object-fit:cover;transition:transform .25s ease}
+.photos figure{margin:0;overflow:hidden}
+.photos figure:hover img{transform:scale(1.035)}
+.caption{font-size:13px;color:var(--muted);margin:8px 0 0}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(25px,5vw,75px);margin-top:30px}
+.story p{color:var(--muted);font-size:16px}
+.next{background:var(--gold);color:#000}
+.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,88px)}
+.next p{font-size:18px}
+.next .milestones{border-top:1px solid rgba(0,0,0,.38)}
+.milestones div{display:grid;grid-template-columns:7.5em 1fr;gap:15px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.38)}
+.milestones b{font-family:Oswald,sans-serif;font-size:20px}
+.milestones span{font-size:15px}
+.request-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px)}
+.request h2{max-width:16ch}
+.request .why{font:19px/1.5 "Source Serif 4",Georgia,serif;color:var(--muted)}
+.budget{border-top:2px solid var(--black)}
+.budget div{display:grid;grid-template-columns:7em 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.budget strong{font:600 31px/1 Oswald,sans-serif}
+.budget span{font-size:16px;color:var(--muted)}
+.budget .total{border-bottom:2px solid var(--black)}
+.budget .total span{color:var(--ink);font-weight:700}
+.delivery{background:#111;color:#fff}
+.delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.delivery p{color:#d4d0c9}
+.delivery ul{margin:0;padding:0;list-style:none;border-top:1px solid #5a5650}
+.delivery li{padding:12px 0;border-bottom:1px solid #5a5650}
+.delivery li::before{content:"✓";color:var(--gold);font-weight:700;margin-right:10px}
+footer{padding:26px max(5vw,20px);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.proof-head,.next-grid,.request-grid,.delivery-grid{grid-template-columns:1fr}.hero{min-height:0}.hero-photo{height:320px}.hero-copy{padding-block:52px}.photos{grid-template-columns:1fr 1fr}.photos figure:first-child{grid-column:1/-1}.photos img{height:240px}}
+@media(max-width:600px){.top .wrap{align-items:flex-start}.top-links{gap:10px;flex-direction:column}.hero-photo{height:245px}.metrics{gap:8px}.metrics strong{font-size:40px}.metrics span{font-size:13px}.photos{grid-template-columns:1fr}.photos figure:first-child{grid-column:auto}.photos img{height:220px}.story{grid-template-columns:1fr}.budget div{grid-template-columns:6em 1fr;gap:12px}.budget strong{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.photos img{transition:none}}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Program identity"><div class="wrap"><span class="brand">AI Lunch &amp; Learn <span>| Purdue College of Education</span></span><span class="meta">Program brief · December 2026</span></div></nav>
+<nav class="top" aria-label="Page links"><div class="wrap"><a class="brand" href="../">AI Lunch &amp; Learn <span style="color:var(--gold)">| Purdue College of Education</span></a><div class="top-links"><a href="../">Participant page</a></div></div></nav>
 
-<header class="band"><div class="wrap hero">
-  <div><p class="eyebrow">Spring 2027 program support</p><h1>AI Lunch &amp; Learn</h1><p class="lede">From a workshop series to a certificate cohort.</p><p class="intro">Bring two or three guest facilitators from outside Purdue and cover the basic costs of five in-person, hands-on workshops.</p></div>
-  <div class="ask"><p class="eyebrow">Decision requested</p><p class="amount">$2,000</p><p class="sub">Maximum support</p></div>
-</div></header>
+<header class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Spring 2027 program brief · December 2026</p>
+    <h1>From five workshops to a certificate cohort.</h1>
+    <p class="lead">Fall 2026 delivered practical AI learning and a community showcase. We request up to <strong>$2,000</strong> in College support for outside speakers and the basic costs of five Spring 2027 workshops.</p>
+    <div class="actions"><a class="btn gold" href="#request">Review the request</a><a class="btn light" href="#record">See the 2026 record</a></div>
+    <p class="meta">Prepared for Dean Phillip VanFossen by Belle Li, Ross-Lynn Postdoctoral Research Scholar</p>
+  </div>
+  <div class="hero-photo"><img src="../images/room-wide.webp" alt="Purdue AI Lunch and Learn participants working together on laptops in a workshop room" width="1400" height="1050"></div>
+</header>
 
-<div class="strip" aria-label="Photographs from Fall 2026 workshops">
-  <img src="../images/s1-groups.webp" alt="Participants work together on laptops during a Fall 2026 workshop" width="1000" height="750">
-  <img src="../images/s5-workshop-discussion.webp" alt="Guest facilitator and participants discuss AI-assisted game-based learning" width="1600" height="1200">
-  <img src="../images/s3-prototyping.webp" alt="Participants prototype digital tools side by side" width="1000" height="750">
-</div>
-<p class="cap">Fall 2026 workshops at the College of Education. Actual session photographs.</p>
-
-<section class="band progress" aria-label="Program record and next semester"><div class="wrap">
-  <article><h2>Fall 2026 / Delivered</h2><div class="stat"><strong>5</strong><span>hands-on workshops</span></div><p>December 3 Community Showcase · 8 presenters</p></article>
-  <article><h2>Spring 2027 / Launched</h2><p class="date"><b>Jan 21–Apr 1</b>Five Thursday noon workshops</p><p class="date"><b>Apr 29</b>Demo Day and certificates</p></article>
+<section class="pad proof" id="record"><div class="wrap">
+  <p class="eyebrow">Fall 2026 · Delivered</p>
+  <div class="proof-head"><h2>There is already a program behind this request.</h2><p>Between September and December, the series moved from practical workshops to a community showcase. Participants tried AI workflows in the room and shared what they made.</p></div>
+  <div class="metrics" aria-label="Fall 2026 outcomes"><div><strong>5</strong><span>hands-on workshops</span></div><div><strong>4</strong><span>speaker institutions</span></div><div><strong>8</strong><span>Showcase presenters</span></div></div>
+  <div class="photos"><figure><img src="../images/s5-workshop-discussion.webp" alt="Guest speaker and participants discuss AI-assisted game-based learning" width="1600" height="1200"></figure><figure><img src="../images/s1-groups.webp" alt="Small groups work on laptops during a workshop" width="1000" height="750"></figure><figure><img src="../images/s3-prototyping.webp" alt="Participants prototype digital tools side by side" width="1000" height="750"></figure></div>
+  <p class="caption">Fall 2026 AI Lunch &amp; Learn workshops at Purdue. The December 3 Showcase featured eight presenters.</p>
+  <div class="story"><div><h3>What participants worked on</h3><p>The five sessions covered AI-supported websites, interactive slides, custom digital tools, teaching assignments, and game-based learning. The format centered on making and adapting something useful within 60 minutes.</p></div><div><h3>What we learned</h3><p>Speakers represented Purdue, Johns Hopkins University, Northern Illinois University, and the University of Pennsylvania. Participant feedback repeatedly emphasized the appeal of outside perspectives and practical examples.</p></div></div>
 </div></section>
 
-<main class="band plain"><div class="wrap">
-  <section><h2>Why invite outside speakers?</h2><p>Informal participant feedback has highlighted interest in outside perspectives. Guest facilitators will co-design practical sessions that add expertise to the Purdue-led series.</p></section>
-  <section class="budget"><h2>Use of funds</h2>
-    <div class="budget-row"><strong>$1,500</strong><p>Travel for two or three external speakers; reimburse eligible actual costs up to $500 each.</p></div>
-    <div class="budget-row"><strong>$500</strong><p>Workshop materials and light refreshments across five sessions, subject to College rules.</p></div>
-  </section>
-</div></main>
+<section class="pad next" id="cohort"><div class="wrap next-grid"><div><p class="eyebrow">Spring 2027 · Launched</p><h2>From individual sessions to a certificate cohort.</h2><p>Applications are open for five in-person Thursday workshops and an April Demo Day. Members earn a badge for each workshop attended. Those who earn at least three badges and present a project at Demo Day can receive a College of Education certificate.</p></div><div class="milestones" aria-label="Spring 2027 milestones"><div><b>Jan 8</b><span>Acceptance notices</span></div><div><b>Jan 21–Apr 1</b><span>Five hands-on lunch workshops</span></div><div><b>Apr 29</b><span>Demo Day and completion certificates</span></div></div></div></section>
 
-<section class="band return"><div class="wrap"><h2>What the College will receive</h2><p>A short end-of-semester report on attendance, badges, participant feedback, Demo Day projects, reusable workshop materials, and actual spending.</p></div></section>
-<footer class="band sources"><div class="wrap"><p>Evidence: Fall 2026 workshop archive and photos; December 3 Showcase program; Spring 2027 participation guidelines.</p><p>Prepared by Belle Li for Dean Phillip VanFossen. Actual spending may be lower than the $2,000 cap.</p></div></footer>
+<section class="pad request" id="request"><div class="wrap request-grid"><div><p class="eyebrow">Decision requested</p><h2>A small investment in the next semester.</h2><p class="why">Two or three guest facilitators from outside Purdue would widen the expertise available to the cohort and bring the perspectives participants have asked to hear. Basic operating funds would help us deliver five in-person sessions well.</p></div><div class="budget" aria-label="Proposed funding budget"><div><strong>$1,500</strong><span>Travel for up to three external guest speakers. Reimburse actual eligible costs, capped at $500 per speaker.</span></div><div><strong>$500</strong><span>Workshop materials and light refreshments across five sessions.</span></div><div class="total"><strong>$2,000</strong><span>Maximum support requested. Spending may be lower.</span></div></div></div></section>
+
+<section class="pad delivery"><div class="wrap delivery-grid"><div><p class="eyebrow" style="color:var(--gold)">Delivery and accountability</p><h2>Each dollar supports work participants can use.</h2><p>Guest sessions will be co-designed as hands-on workshops with a concrete takeaway. Travel will be coordinated with the College business office under its reimbursement rules.</p></div><ul><li>Track attendance and session badges</li><li>Collect brief participant feedback</li><li>Retain reusable workshop materials</li><li>Report Demo Day projects and semester spending</li></ul></div></section>
+
+<footer><div class="wrap"><span>AI Lunch &amp; Learn · Purdue College of Education</span><span><a href="../">Full program and application</a> · <a href="mailto:li4808@purdue.edu?subject=AI%20Lunch%20%26%20Learn%20Spring%202027%20program%20support">Contact Belle Li</a></span></div></footer>
 </body>
 </html>
