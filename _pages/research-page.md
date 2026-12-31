@@ -6,1145 +6,200 @@ author_profile: true
 classes: wide
 ---
 
+{::nomarkdown}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=LXGW+WenKai+TC:wght@700&family=Lora:wght@400..700&display=swap">
 <style>
-.rp-statement {
-  max-width: 760px;
-  margin: 0 0 24px;
-  color: #4f5964;
-  font-size: 17px;
-  line-height: 1.7;
-}
-.rp-overview-art {
-  position: relative;
-  margin: 0 0 22px;
-}
-.rp-overview-map {
-  position: relative;
-}
-.rp-overview-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.rp-map-hit {
-  position: absolute;
-  border: 0;
-  border-radius: 22px;
-  background: transparent;
-  cursor: pointer;
-  transition: background 0.16s ease;
-}
-.rp-map-hit span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-.rp-map-hit:hover,
-.rp-map-hit:focus-visible,
-.rp-map-hit--active {
-  background: transparent;
-  outline: none;
-}
-.rp-map-hit--a { left: 10%; top: 7%; width: 32%; height: 43%; }
-.rp-map-hit--b { left: 65%; top: 8%; width: 28%; height: 40%; }
-.rp-map-hit--c { left: 8%; top: 53%; width: 35%; height: 39%; }
-.rp-map-hit--d { left: 63%; top: 53%; width: 30%; height: 38%; }
-.rp-intro { font-size: 14px; line-height: 1.75; color: #666; margin: 0 0 20px; }
-/* ── Strand tabs: quiet text tabs, active strand gets its color dot ── */
-.rp-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 28px;
-  margin: 8px 0 0;
-  padding: 0 0 14px;
-  border-bottom: 1px solid #e6ebf1;
-}
-.rp-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  color: #8a94a0;
-  cursor: pointer;
-  transition: color 0.15s;
-}
-.rp-tab::before {
-  content: '';
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  transition: background 0.15s, border-color 0.15s;
-}
-.rp-tab:hover { color: #172033; }
-.rp-tab--active-a, .rp-tab--active-b, .rp-tab--active-c, .rp-tab--active-d { color: #172033; }
-.rp-tab--active-a::before { background: #7b9cc8; border-color: #7b9cc8; }
-.rp-tab--active-b::before { background: #c8868e; border-color: #c8868e; }
-.rp-tab--active-c::before { background: #82b896; border-color: #82b896; }
-.rp-tab--active-d::before { background: #d1a760; border-color: #d1a760; }
-
-/* ── Strand panel: open editorial layout, no box ── */
-.sp-wrap { padding: 34px 0 0; }
-.sp-head { margin-bottom: 30px; }
-.sp-head__eyebrow {
-  margin: 0 0 10px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--sp-accent, #4a6e9a);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.sp-head__dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--sp-dot, #7b9cc8);
-  display: inline-block;
-  flex-shrink: 0;
-}
-.sp-head__title {
-  margin: 0 0 14px !important;
-  font-family: Lora, Georgia, serif;
-  font-size: clamp(24px, 2.6vw, 32px) !important;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
-  color: #172033;
-}
-.sp-head__desc {
-  max-width: 68ch;
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.72;
-  color: #4f5964;
-}
-
-.sp-section-label {
-  margin: 0 0 4px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #9aa3ad;
-}
-
-/* ── Papers: ruled list, year column ── */
-.sp-papers {
-  list-style: none;
-  margin: 0 0 36px !important;
-  padding: 0 !important;
-}
-.sp-paper {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 18px;
-  margin: 0 !important;
-  padding: 16px 0;
-  border-bottom: 1px solid #edf1f5;
-}
-.sp-paper:last-child { border-bottom: 0; }
-.sp-paper__meta {
-  padding-top: 2px;
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: #9aa3ad;
-  line-height: 1.5;
-}
-.sp-paper__meta--pending { color: var(--sp-accent, #4a6e9a); }
-.sp-paper__title {
-  display: inline;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: #172033 !important;
-  text-decoration: none !important;
-}
-a.sp-paper__title:hover { color: var(--sp-accent, #4a6e9a) !important; }
-.sp-paper__arrow {
-  margin-left: 4px;
-  font-size: 13px;
-  color: #9aa3ad;
-  transition: color 0.15s;
-}
-a.sp-paper__title:hover .sp-paper__arrow { color: var(--sp-accent, #4a6e9a); }
-.sp-paper__venue {
-  display: block;
-  margin-top: 3px;
-  font-family: Lora, Georgia, serif;
-  font-style: italic;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #6f7b87;
-}
-@media (max-width: 640px) {
-  .sp-paper { grid-template-columns: 1fr; gap: 2px; }
-}
-
-/* ── Related projects ── */
-.sp-projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 14px;
-  margin-top: 12px;
-}
-.sp-project {
-  display: flex;
-  align-items: stretch;
-  text-decoration: none !important;
-  border: 1px solid #e6ebf1;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #fff;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-.sp-project:hover {
-  border-color: #d3dce7;
-  box-shadow: 0 6px 18px rgba(23, 32, 51, 0.06);
-}
-.sp-project__thumb {
-  width: 112px;
-  flex-shrink: 0;
-  background: #f1f4f8;
-  overflow: hidden;
-}
-.sp-project__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sp-project__thumb--empty { background: var(--sp-badge-bg, #eef3f9); }
-.sp-project__body {
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  flex: 1;
-}
-.sp-project__title {
-  font-family: Lora, Georgia, serif;
-  font-size: 16px;
-  font-weight: 600;
-  color: #172033;
-  line-height: 1.35;
-}
-.sp-project__arrow {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--sp-accent, #4a6e9a);
-}
-
-#sp-content { transition: opacity 0.18s ease; }
-#sp-content.sp-fading { opacity: 0; }
-
-/* ── Citation reach ── */
-.citation-reach {
-  margin: 72px 0 0;
-  padding: 44px 0 0;
-  border-top: 1px solid #e6ebf1;
-}
-.citation-reach__head { max-width: 720px; margin-bottom: 26px; }
-.citation-reach__eyebrow {
-  margin: 0 0 10px;
-  color: #4a6e9a;
-  font-size: 11px !important;
-  line-height: 1.2 !important;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.page__content .citation-reach .citation-reach__title {
-  margin: 0 0 12px;
-  padding: 0;
-  font-family: Lora, Georgia, serif;
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.005em;
-  text-transform: none;
-  color: #172033;
-  border: 0;
-}
-.citation-reach__copy {
-  margin: 0;
-  color: #4f5964;
-  font-size: 16px !important;
-  line-height: 1.7 !important;
-}
-.citation-reach__stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 56px;
-  margin: 0 0 8px;
-}
-.citation-stat { display: flex; flex-direction: column; gap: 2px; }
-.citation-stat__num {
-  font-family: Lora, Georgia, serif;
-  font-size: 44px;
-  font-weight: 500;
-  line-height: 1.05;
-  color: #172033;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-.citation-stat__label { font-size: 13px; color: #6f7b87; }
-
-.citation-map { position: relative; margin: 0 -8px; }
-.citation-map svg { width: 100%; height: auto; display: block; }
-.citation-map__empty { padding: 34px 8px; color: #788391; font-size: 14px; line-height: 1.7; }
-.citation-land-dot { fill: #d4dce6; }
-.citation-dot {
-  fill: #7b9cc8;
-  fill-opacity: 0.16;
-  stroke: #4a6e9a;
-  stroke-opacity: 0.55;
-  stroke-width: 1;
-  transition: fill-opacity 0.15s;
-}
-.citation-dot:hover { fill-opacity: 0.32; }
-.citation-dot-core { fill: #2f5683; }
-.citation-country-label {
-  fill: #172033;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  paint-order: stroke;
-  stroke: #fff;
-  stroke-width: 4px;
-  stroke-linejoin: round;
-}
-.citation-country-count { fill: #6f7b87; font-weight: 500; }
-
-.citation-side { margin-top: 18px; }
-.citation-list h3 {
-  margin: 0 0 14px !important;
-  font-size: 11px !important;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #9aa3ad;
-}
-.citation-side .citation-list ol {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(4, auto);
-  grid-auto-flow: column;
-  column-gap: 48px;
-  list-style: none;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-@media (max-width: 640px) { .citation-side .citation-list ol { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; } }
-.citation-side .citation-list li {
-  margin: 0 !important;
-  padding: 10px 0;
-  border-bottom: 1px solid #edf1f5;
-  display: grid;
-  grid-template-columns: 26px 9em minmax(0, 1fr) 2.2em;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  color: #172033;
-}
-.citation-rank { font-size: 12px; font-weight: 600; color: #9aa3ad; font-variant-numeric: tabular-nums; }
-.citation-bar { height: 3px; border-radius: 99px; background: #edf1f5; overflow: hidden; }
-.citation-bar span { display: block; height: 100%; background: #7b9cc8; }
-.citation-count { text-align: right; font-variant-numeric: tabular-nums; color: #4f5964; font-weight: 600; }
-.citation-reach__footer {
-  margin: 22px 0 0;
-  max-width: 760px;
-  color: #8a94a0;
-  font-size: 12px !important;
-  line-height: 1.6 !important;
-}
-
-/* ── HCI/CSCW pass: sans system type, keyword pill, venue badges, figure captions ── */
-.hl {
-  background: var(--sp-badge-bg, rgba(123,156,200,0.16));
-  color: inherit;
-  padding: 0.02em 0.32em 0.06em;
-  border-radius: 0.32em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-.citation-reach .hl { background: rgba(123,156,200,0.18); }
-.sp-head__title, .page__content .citation-reach .citation-reach__title {
-  font-family: inherit !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.015em !important;
-}
-.sp-paper { grid-template-columns: 116px minmax(0, 1fr); align-items: start; }
-.sp-venue-badge {
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--sp-badge-bg, rgba(123,156,200,0.14));
-  color: var(--sp-accent, #4a6e9a);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-.sp-venue-badge--pending {
-  background: #fff;
-  color: #6f7b87;
-  box-shadow: inset 0 0 0 1px #d8e0ea;
-}
-.sp-paper__year {
-  display: block;
-  margin-top: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #9aa3ad;
-  font-variant-numeric: tabular-nums;
-}
-.sp-paper__venue {
-  font-family: inherit !important;
-  font-style: normal !important;
-  font-size: 13.5px !important;
-}
-.sp-paper__line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 4px; }
-.sp-paper__line .sp-paper__venue { display: inline; margin: 0; }
-.sp-paper__tags { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-.sp-paper { padding: 14px 0 !important; }
-.rp-fig-caption { margin-bottom: 30px !important; }
-.sp-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 1px #d8e0ea;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #4f5964 !important;
-  text-decoration: none !important;
-  line-height: 1.5;
-}
-a.sp-tag:hover { box-shadow: inset 0 0 0 1px var(--sp-accent, #4a6e9a); color: var(--sp-accent, #4a6e9a) !important; }
-.sp-tag--status { color: #6f7b87 !important; background: #f6f8fb; box-shadow: none; }
-@media (max-width: 640px) { .sp-paper { grid-template-columns: 1fr; gap: 6px; } }
-
-/* Projects as teaser figures */
-.sp-projects { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-.sp-project { flex-direction: column; border-radius: 12px; }
-.sp-project__thumb { width: 100%; aspect-ratio: 16 / 9; border-bottom: 1px solid #e6ebf1; }
-.sp-project__thumb img { object-position: top center; }
-.sp-project__body { padding: 12px 14px 14px; justify-content: flex-start; }
-.sp-project__kind {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9aa3ad;
-}
-.sp-project__title { font-family: inherit !important; font-size: 15px !important; font-weight: 700 !important; }
-
-/* Figures */
-.rp-fig-caption, .citation-fig-caption {
-  margin: 10px 0 0;
-  max-width: 820px;
-  font-size: 13px !important;
-  line-height: 1.6 !important;
-  color: #6f7b87;
-}
-.rp-fig-caption b, .citation-fig-caption b { color: #172033; font-weight: 700; }
-.citation-stat__num { font-family: inherit !important; font-weight: 700 !important; letter-spacing: -0.02em; font-size: 40px !important; }
-.citation-reach__footer { display: none; }
-
-/* Paper rows with teaser figures and author lists */
-.sp-paper { grid-template-columns: 148px minmax(0, 1fr) !important; gap: 20px !important; padding: 18px 0 !important; }
-.sp-paper__fig {
-  width: 148px;
-  aspect-ratio: 3 / 2;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #f4f7fa;
-  box-shadow: inset 0 0 0 1px #e6ebf1;
-}
-.sp-paper__fig:not(.sp-paper__fig--empty) { background: #fff; }
-.sp-paper__fig img { width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block; }
-.sp-paper__fig--empty {
-  background-color: var(--sp-badge-bg, rgba(123,156,200,0.13));
-  background-image: radial-gradient(circle, rgba(23,32,51,0.13) 1px, transparent 1.4px);
-  background-size: 10px 10px;
-  box-shadow: none;
-}
-.sp-paper__body { min-width: 0; }
-.sp-paper__authors {
-  display: block;
-  margin-top: 3px;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: #6f7b87;
-}
-.sp-paper__authors strong { color: #172033; font-weight: 700; }
-.sp-paper__line { margin-top: 8px !important; }
-.sp-paper__line .sp-paper__venue { font-size: 13px !important; color: #8a94a0; }
-@media (max-width: 640px) {
-  .sp-paper { grid-template-columns: 96px minmax(0, 1fr) !important; gap: 14px !important; }
-  .sp-paper__fig { width: 96px; }
-}
-@media (min-width: 72em) {
-  .page-with-rail-nav__main { padding-right: 9.4rem; }
-}
-#citation-reach { scroll-margin-top: 8rem; }
+/* Research page: one string from the first question to the next one. Orange is the learner, blue is AI, dashed is not done yet. */
+.ra{--o:#ea580c;--ol:#ffedd5;--om:#fdba74;--b:#2563eb;--bl:#e6eeff;--k:#111;--s:#4f5964;--hand:Caveat,"LXGW WenKai","Kaiti SC",KaiTi,cursive;position:relative;color:#172033;font-size:17px;line-height:1.65}
+.ra *{box-sizing:border-box}.ra [hidden]{display:none!important}.ra p{margin:0;font-size:1em;text-wrap:pretty}
+.ra h2,.ra h3{font-family:Lora,Georgia,"Songti SC",serif;margin:0!important;padding:0!important;border:0!important;color:#172033!important;text-transform:none!important;line-height:1.16;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.ra h2{font-size:clamp(30px,4.1vw,50px)}.ra h3{font-size:clamp(25px,2.6vw,34px)}
+.ra .ra-hand{font:700 28px/1.12 var(--hand);color:#c2410c}.ra-sm{font-size:14px!important;line-height:1.5;color:var(--s)}
+.ra a{color:#1d4ed8;text-underline-offset:.18em}.ra button{font:600 15px/1.3 inherit;font-family:inherit;min-height:44px;padding:.5em 1.1em;border:1.8px solid var(--k);border-radius:99px;background:#fff;color:var(--k);cursor:pointer}
+.ra button:hover{background:#f8fafc}.ra button[aria-pressed=true]{background:var(--k);color:#fff}.ra :focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.ra svg{display:block;width:100%;height:auto;overflow:visible}.ra svg text{font-family:var(--hand);font-weight:700}
+.ra-hero{display:grid;gap:14px;padding-top:8px}.ra-hero>p{max-width:60ch;font-size:19px;color:var(--s)}.ra-sky{margin-top:-6px}
+.ra-fan{transform-origin:112px 116px;animation:ra-fan 1.6s linear infinite}.ra-wind path{animation:ra-wind 1.1s linear infinite}.ra-wind{transition:opacity .5s}.ra-calm .ra-wind{opacity:0}.ra-calm .ra-fan{animation-play-state:paused}
+@keyframes ra-fan{to{transform:rotate(360deg)}}@keyframes ra-wind{to{stroke-dashoffset:-32}}
+.ra-wbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.ra-wbar p{flex:1 1 16em;font-weight:600}
+.ra-path{position:relative}.ra-line{position:absolute!important;inset:0;width:100%!important;height:100%!important;pointer-events:none;z-index:0}
+.ra-stop{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:center;padding:clamp(44px,6vw,84px) 0}
+.ra-stop>.t{display:grid;gap:14px;grid-column:1;grid-row:1}.ra-stop>.f{grid-column:3;grid-row:1}.ra-stop.r>.t{grid-column:3}.ra-stop.r>.f{grid-column:1}
+.ra-pin{grid-column:2;grid-row:1;justify-self:center;width:26px;height:34px;transform:translateX(-20px)}.ra-stop.r .ra-pin{transform:translateX(20px)}
+.ra-papers{list-style:none;margin:0!important;padding:0!important;font-size:15px;display:grid;gap:5px;line-height:1.4}.ra-papers li{margin:0!important;font-size:1em}.ra-papers span{color:var(--s)}
+.ra-f{display:grid;gap:12px}.ra-b{border-radius:16px;padding:11px 15px;max-width:90%;line-height:1.42;font-size:16px}.ra-b.u{justify-self:end;background:var(--om)}.ra-b.a{background:var(--bl)}
+.ra-dots{display:grid;gap:14px}.ra-dots div{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}.ra-dots i{width:25px;height:25px;border-radius:50%;border:1.8px solid var(--k);background:#e8ebf0;transition:.45s}.ra-told .ra-dots i.r{background:var(--o);transform:scale(1.18)}
+.ra .ra-q{background:var(--om);border-radius:10px;padding:12px 16px;font:700 29px/1.1 var(--hand)}.ra-rate{display:flex;flex-wrap:wrap;gap:8px;min-height:46px}.ra-rate b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bl);font-size:19px}.ra-rate b.d{background:var(--b);color:#fff}
+.ra-photo{margin:0!important;transform:rotate(-1.4deg);display:block!important}.ra-photo img{width:100%;border-radius:6px;border:9px solid #fff;box-shadow:0 5px 22px rgba(15,23,42,.18);display:block}.ra-photo figcaption{font:700 23px/1.15 var(--hand)!important;color:var(--k);text-align:center;margin-top:8px}
+.ra-next{position:relative;z-index:1;text-align:center;display:grid;gap:14px;justify-items:center;padding:10px 0 24px}.ra-next>p{max-width:58ch}.ra-end{height:64px;width:2px}
+.ra-kites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:10px;text-align:left}.ra-kites svg{width:84px;margin:0 0 10px}.ra-kites p{font:600 clamp(18px,1.7vw,22px)/1.32 Lora,Georgia,"Songti SC",serif}
+.ra-all{padding-top:clamp(48px,6vw,80px);display:grid;gap:20px}.ra-fil{display:flex;flex-wrap:wrap;gap:8px}.ra-list{list-style:none;margin:0!important;padding:0!important}.ra-list li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 14px;padding:12px 0;margin:0!important;border-top:1px solid #e2e8f0;font-size:16px;line-height:1.42}.ra-list li>span:first-child{color:var(--s);font-size:14.5px;padding-top:1px}.ra-list em{color:var(--s);font-size:14.5px}
+@media(max-width:760px){.ra-stop{grid-template-columns:34px minmax(0,1fr);row-gap:24px;padding:38px 0;align-items:start}.ra-stop>.t,.ra-stop.r>.t{grid-column:2;grid-row:1}.ra-stop>.f,.ra-stop.r>.f{grid-column:2;grid-row:2}.ra-pin,.ra-stop.r .ra-pin{grid-column:1;transform:none;justify-self:start}#loop{padding-top:84px}.ra-end{height:74px}.ra-kites{grid-template-columns:minmax(0,1fr)}.ra-kites div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center}.ra-kites svg{width:56px;margin:0}.ra-list li{grid-template-columns:minmax(0,1fr)}.ra-sky svg text{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.ra *{animation:none!important;transition:none!important}}
 </style>
-
-<div class="page-with-rail-nav">
-<nav class="page-section-nav" data-page-nav aria-label="Research page sections">
-  <div class="page-section-nav__list">
-    <a class="page-section-nav__link" href="#strand-a"><span class="lang-en">Agency &amp; SDL</span><span class="lang-zh" hidden>能动性与自主学习</span></a>
-    <a class="page-section-nav__link" href="#strand-b"><span class="lang-en">Authenticity &amp; Assessment</span><span class="lang-zh" hidden>真实性与评估</span></a>
-    <a class="page-section-nav__link" href="#strand-c"><span class="lang-en">Equity &amp; Heterogeneity</span><span class="lang-zh" hidden>公平性与学习者异质性</span></a>
-    <a class="page-section-nav__link" href="#strand-d"><span class="lang-en">Literacy &amp; Design</span><span class="lang-zh" hidden>AI素养与学习设计</span></a>
-    <a class="page-section-nav__link" href="#citation-reach"><span class="lang-en">Citation Reach</span><span class="lang-zh" hidden>引用地图</span></a>
-  </div>
-</nav>
-
-<div class="page-with-rail-nav__main">
-
-<p class="rp-statement"><span class="lang-en">My research examines how generative AI can support learning without displacing human agency. I study learner differences, authentic assessment, equity, and AI literacy, translating empirical evidence into learning designs that help people remain in charge of their learning.</span><span class="lang-zh" hidden>我的研究关注生成式人工智能如何支持学习，而不削弱人的主体能动性。我研究学习者差异、真实评价、教育公平与AI素养，并将实证发现转化为帮助学习者持续掌握主动权的学习设计。</span></p>
-
-<figure class="rp-overview-art" data-reveal>
-  <div class="rp-overview-map" aria-label="Clickable research strand map">
-    <img src="/assets/images/research/human-centered-ai-learning-strands.png?v=20260824" alt="Illustrated map of four human-centered AI learning research strands" data-no-lightbox="true">
-    <button class="rp-map-hit rp-map-hit--a" type="button" data-zone="a" onclick="showPanel('a', true)"><span>AI-mediated self-directed learning</span></button>
-    <button class="rp-map-hit rp-map-hit--b" type="button" data-zone="b" onclick="showPanel('b', true)"><span>Authenticity and assessment</span></button>
-    <button class="rp-map-hit rp-map-hit--c" type="button" data-zone="c" onclick="showPanel('c', true)"><span>Learner heterogeneity and equity</span></button>
-    <button class="rp-map-hit rp-map-hit--d" type="button" data-zone="d" onclick="showPanel('d', true)"><span>AI literacy and design translation</span></button>
-  </div>
-</figure>
-
-<p class="rp-fig-caption"><span class="lang-en"><b>Figure 1.</b> Four research strands in human-centered AI for learning. Click a region to open that strand.</span><span class="lang-zh" hidden><b>图 1.</b> 以人为本的AI学习研究的四个方向。点击图中区域查看对应方向。</span></p>
-
-<div class="rp-tabs">
-  <button id="strand-a" class="rp-tab" data-zone="a" onclick="showPanel('a')"><span class="lang-en">Agency &amp; SDL</span><span class="lang-zh" hidden>能动性与自主学习</span></button>
-  <button id="strand-b" class="rp-tab" data-zone="b" onclick="showPanel('b')"><span class="lang-en">Authenticity &amp; Assessment</span><span class="lang-zh" hidden>真实性与评估</span></button>
-  <button id="strand-c" class="rp-tab" data-zone="c" onclick="showPanel('c')"><span class="lang-en">Equity &amp; Heterogeneity</span><span class="lang-zh" hidden>公平性与学习者异质性</span></button>
-  <button id="strand-d" class="rp-tab" data-zone="d" onclick="showPanel('d')"><span class="lang-en">Literacy &amp; Design</span><span class="lang-zh" hidden>AI素养与学习设计</span></button>
-</div>
-
-<div class="sp-wrap" id="strand-panel">
-  <div class="sp-head">
-    <p class="sp-head__eyebrow" id="sp-eyebrow"></p>
-    <h3 class="sp-head__title" id="sp-title"></h3>
-    <p class="sp-head__desc" id="sp-desc"></p>
-  </div>
-  <div id="sp-content"></div>
-</div>
-
-<section class="citation-reach" id="citation-reach" data-citation-map data-reveal>
-  <div class="citation-reach__head">
-    <div class="citation-reach__eyebrow">Research reach</div>
-    <h2 class="citation-reach__title">Where my work <span class="hl">travels</span></h2>
-    <div class="citation-reach__copy">Who builds on this research, located by the institutions of citing authors.</div>
-  </div>
-  <div class="citation-reach__stats" aria-label="Citation reach summary">
-    <div class="citation-stat">
-      <span class="citation-stat__num" data-citation-count>...</span>
-      <span class="citation-stat__label">citing works mapped in OpenAlex</span>
-    </div>
-    <div class="citation-stat">
-      <span class="citation-stat__num" data-citation-country-count>...</span>
-      <span class="citation-stat__label">countries and regions</span>
-    </div>
-  </div>
-  <div class="citation-reach__grid">
-    <div class="citation-map" data-citation-map-canvas>
-      <div class="citation-map__empty">Citation geography data will appear here after the OpenAlex update script runs.</div>
-    </div>
-    <p class="citation-fig-caption" data-citation-caption><b>Figure 2.</b> Citing works by the country of citing authors' institutions. Circle area is proportional to the number of citing works.</p>
-    <div class="citation-side">
-      <div class="citation-list">
-        <h3>Top citing regions</h3>
-        <ol data-citation-countries>
-          <li>Waiting for citation data.</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-  <div class="citation-reach__footer" data-citation-generated>Source: OpenAlex. This map is based on DOI-linked records and does not represent total Google Scholar citations. Up to 200 citing works are sampled per source publication. Country counts use citing authors' institutional country metadata and exclude works without usable country information.</div>
+<div class="ra">
+<section class="ra-hero">
+<h2><span class="lang-en">How can AI help people make their own decisions, even after the support is gone?</span><span class="lang-zh" hidden>支持撤走以后，人还能自己做决定吗？</span></h2>
+<p><span class="lang-en">I think of learning with AI as flying a kite. AI gives the lift. Learners hold the string. My research asks what happens to the kite when the wind stops.</span><span class="lang-zh" hidden>我把与 AI 一起学习想成放风筝。AI 是风，提供升力；线在学习者手里。我的研究问的是：风停了，风筝会怎样？</span></p>
+<div class="ra-wbar"><button type="button" id="ra-stop" aria-pressed="false"><span class="lang-en">Stop the wind</span><span class="lang-zh" hidden>让风停下</span></button><p id="ra-say" aria-live="polite"><span class="lang-en">Follow the string down to see how one question led to the next.</span><span class="lang-zh" hidden>顺着线往下看，一个问题怎样引出下一个。</span></p></div>
+<div class="ra-sky" id="ra-sky"><svg viewBox="0 0 1000 400" role="img" aria-label="Hand-drawn sketch: a small AI fan blows wind toward a kite. A learner in the middle holds the string, which runs on down the page.">
+<defs><filter id="ra-w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter></defs>
+<g class="ra-wind" stroke="#2563eb" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="7 9"><path d="M190 88q140-46 280-4q150 40 300-14"/><path d="M192 114q130-22 270 12q150 30 270-14"/><path d="M190 140q90 34 210 24"/></g>
+<text id="ra-wl" x="62" y="50" font-size="29" fill="#2563eb">AI = the wind</text>
+<g filter="url(#ra-w)" fill="#fff" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M64 80q0-12 12-12h76q12 0 12 12v70q0 12-12 12h-76q-12 0-12-12z"/><circle cx="112" cy="116" r="29"/><path d="M90 162L85 192L77 194M138 162L143 192L151 194M172 104h12M172 122h15" fill="none"/>
+<path d="M20 386Q140 366 270 376T520 372T800 380T984 370" fill="none"/><path d="M150 372l5-12l5 12M168 372l4-9M812 378l5-13l6 13M832 378l4-8M690 376l4-10l5 10" fill="none" stroke-width="1.8"/></g>
+<path class="ra-fan" d="M112 116V92M112 116L133 128M112 116L91 128" stroke="#111" stroke-width="2.6" stroke-linecap="round"/><circle cx="146" cy="82" r="2.8"/><circle cx="156" cy="82" r="2.8"/>
+<path id="ra-str" stroke="#ea580c" stroke-width="2.6" fill="none"/>
+<g id="ra-k"><path d="M0 62q-20 22 3 46q22 22 0 46q-17 17 3 34" stroke="#ea580c" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M-10 102l10 6l-10 6zM10 102l-10 6l10 6zM-7 148l10 6l-10 6zM13 148l-10 6l10 6z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><g filter="url(#ra-w)"><path d="M0-62L43 0L0 62L-43 0Z" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M0-62L43 0L0 0Z" fill="#f97316"/><path d="M0-62V62M-43 0H43" stroke="#111" stroke-width="1.8"/></g><path d="M-3 12L-17 26L-3 40" stroke="#111" stroke-width="1.8" fill="none"/><circle cx="-17" cy="26" r="3.4"/></g>
+<g filter="url(#ra-w)" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M424 330V232Q424 184 456 184Q488 184 488 232V330Z"/><path d="M441 330V374L432 376M471 330V374L480 376M446 184q3-14 11-5q5-14 11 0" fill="none"/></g>
+<path id="ra-arm" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="474" cy="216" r="3"/>
+<path id="ra-tailstr" stroke="#ea580c" stroke-width="2.6" fill="none"/><text x="236" y="318" font-size="29" fill="#c2410c">learners hold</text><text x="236" y="346" font-size="29" fill="#c2410c">the string</text>
+</svg></div>
 </section>
 
-</div>
+<div class="ra-path" id="ra-path"><svg class="ra-line" aria-hidden="true"><path id="ra-l0" fill="none" stroke="#fed7aa" stroke-width="2.6"/><path id="ra-l1" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round"/></svg>
+
+<section class="ra-stop" id="loop"><div class="t"><p class="ra-hand"><span class="lang-en">What changes when AI joins in?</span><span class="lang-zh" hidden>AI 加入后，什么变了？</span></p><h3><span class="lang-en">AI is now inside the learning loop</span><span class="lang-zh" hidden>AI 进入了学习循环</span></h3>
+<p><span class="lang-en">I interviewed 19 YouTube creators who used ChatGPT to learn languages, and reviewed the research as it came out. Earlier models kept technology in the background. I reworked the model of self-directed learning with AI as an active partner.</span><span class="lang-zh" hidden>我访谈了 19 位用 ChatGPT 学语言的 YouTube 创作者，并持续综述新出现的研究。以往的模型把技术放在背景里，我重新构建了自主学习模型，把 AI 作为主动的伙伴。</span></p>
+<ul class="ra-papers"><li><a href="https://doi.org/10.1109/TLT.2024.3386098">Reconceptualizing self-directed learning</a> <span>IEEE TLT, 2024</span></li><li><a href="https://doi.org/10.1016/j.caeai.2024.100266">First year of ChatGPT research</a> <span>CAEAI, 2024</span></li><li><a href="https://doi.org/10.1016/j.caeai.2025.100445">Two years of innovation</a> <span>CAEAI, 2025</span></li></ul></div><span class="ra-pin"></span>
+<div class="f"><svg viewBox="0 0 440 380" role="img" aria-label="Planning, monitoring, evaluating, and adapting form a loop around the learner and AI"><defs><marker id="ra-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="2"/></marker></defs><g filter="url(#ra-w)" fill="none" stroke="#111" stroke-width="2.6"><g marker-end="url(#ra-a)"><path d="M280 50Q366 74 384 146"/><path d="M384 238Q362 312 284 332"/><path d="M158 332Q78 312 56 238"/><path d="M56 146Q76 74 158 50"/></g></g><g font-size="31" text-anchor="middle"><text x="220" y="54">plan</text><text x="384" y="200">monitor</text><text x="220" y="346">evaluate</text><text x="56" y="200">adapt</text></g><g filter="url(#ra-w)" stroke="#111" stroke-width="2.6"><circle cx="184" cy="190" r="56" fill="#fdba74"/><circle cx="268" cy="190" r="42" fill="#2563eb"/></g><g text-anchor="middle" font-size="29"><text x="180" y="199">learner</text><text x="272" y="200" fill="#fff">AI</text></g></svg></div></section>
+
+<section class="ra-stop r" id="differ"><div class="t"><p class="ra-hand"><span class="lang-en">What does each person bring to it?</span><span class="lang-zh" hidden>每个人带来了什么？</span></p><h3><span class="lang-en">Most learners are in the middle</span><span class="lang-zh" hidden>大多数学习者处在中间</span></h3>
+<p><span class="lang-en">I developed and validated the PA-SDA Scale with 699 learners. It covers self-efficacy, attitude, motivation, resource use, and strategy use. Three profiles appeared among 693 complete responses. Each dot is one person.</span><span class="lang-zh" hidden>我开发并用 699 名学习者验证了 PA-SDA 量表，涵盖自我效能、态度、动机、资源使用和策略使用。693 份完整答卷中出现了三类学习者。每个点代表一个人。</span></p>
+<ul class="ra-papers"><li><a href="https://doi.org/10.1016/j.system.2025.103793">PA-SDA Scale</a> <span>System, 2025</span></li><li><a href="https://doi.org/10.1111/bjet.13588">Nontraditional students and ChatGPT</a> <span>BJET, 2025</span></li><li><a href="/projects/global-learners-genai/">Dissertation: AI in Learning, Humans in Charge</a></li></ul></div><span class="ra-pin"></span><div class="f"><svg id="ra-crowd" viewBox="0 0 440 436" role="img" aria-label="693 dots in three groups: 33 lower, 495 middle, and 165 higher"></svg></div></section>
+
+<section class="ra-stop" id="decision"><div class="t"><p class="ra-hand"><span class="lang-en">If someone changes, does the score show it?</span><span class="lang-zh" hidden>人变了，分数看得出来吗？</span></p><h3><span class="lang-en">The score missed the decision</span><span class="lang-zh" hidden>分数没有看到背后的决定</span></h3>
+<p><span class="lang-en">About 15 months later I followed up with 29 learners. Five had deliberately changed when or how they asked AI for help. One now drafts before asking. Another tries the exam paper before checking. Three of the five had not changed profile at all.</span><span class="lang-zh" hidden>大约 15 个月后，我追踪了 29 名学习者。其中 5 人有意改变了向 AI 求助的时机或方式：有人先写草稿再问，有人先做完试卷再核对。这 5 人里有 3 人的类型完全没变。</span></p>
+<ul class="ra-papers"><li>Profiles and recalibration <span>In revision</span></li><li>Learning in the Loop <span>Under review, AECT 2026</span></li></ul></div><span class="ra-pin"></span>
+<div class="f ra-f" id="ra-29"><div class="ra-dots"><div><b><span class="lang-en">Same profile</span><span class="lang-zh" hidden>类型没变</span></b><div id="ra-d1"></div></div><div><b><span class="lang-en">Changed profile</span><span class="lang-zh" hidden>类型变了</span></b><div id="ra-d2"></div></div></div><button type="button" id="ra-ask" aria-pressed="false" style="justify-self:start"><span class="lang-en">Show who changed on purpose</span><span class="lang-zh" hidden>看看谁是有意改变</span></button><p class="ra-sm"><span class="lang-en">11 of 29 changed profile in this solution. A better-fitting one found four.</span><span class="lang-zh" hidden>在这个分类方案里，29 人中有 11 人类型改变；拟合更好的另一方案为 4 人。</span></p></div></section>
+
+<section class="ra-stop r" id="tutor"><div class="t"><p class="ra-hand"><span class="lang-en">So how should AI respond?</span><span class="lang-zh" hidden>那么 AI 应该怎样回应？</span></p><h3><span class="lang-en">A tutor should leave the thinking to the learner</span><span class="lang-zh" hidden>导师应当把思考留给学习者</span></h3>
+<p><span class="lang-en">PeteChat gives a hint first, then asks for an explanation. Our team shaped it through four rounds of design-based research at Purdue, including a live engineering course. Its effect on learning is still to be tested.</span><span class="lang-zh" hidden>PeteChat 先给提示，再请学习者自己解释。我们团队在普渡经过四轮设计研究打磨它，并在一门工程课程中实际使用。它对学习的效果还有待检验。</span></p>
+<ul class="ra-papers"><li><a href="https://arxiv.org/abs/2606.09845">Tutor, Not Solver</a> <span>Under review, arXiv 2026</span></li><li><a href="/projects/petechat/">PeteChat project</a></li><li><a href="https://doi.org/10.1016/j.caeai.2025.100393">Children and an AI peer, with Intel Labs</a> <span>CAEAI, 2025</span></li></ul></div><span class="ra-pin"></span>
+<div class="f ra-f"><div class="ra-b u">My loop never stops. Can you fix it?</div><div class="ra-b a">Look at the line that changes your counter. How often does it run?</div><div class="ra-b u">Oh. It is outside the loop.</div><div class="ra-b a">So which line makes it stop? How sure are you, from 1 to 5?</div><p class="ra-sm"><span class="lang-en">Sample wording based on the dialogue design.</span><span class="lang-zh" hidden>示例对话，依据 PeteChat 的对话设计改写。</span></p></div></section>
+
+<section class="ra-stop" id="judge"><div class="t"><p class="ra-hand"><span class="lang-en">And who judges the AI?</span><span class="lang-zh" hidden>又由谁来判断 AI？</span></p><h3><span class="lang-en">A higher rating is not always a better answer</span><span class="lang-zh" hidden>评分更高，不一定答得更好</span></h3>
+<p><span class="lang-en">Preservice teachers used an AI coach that rated their questions. When the same question went in again, the rating changed about four times in ten. Some noticed, and began to test the system. That is a habit worth teaching.</span><span class="lang-zh" hidden>职前教师使用一个 AI 教练为自己写的问题评分。同一个问题再提交一次，大约十次里有四次评分会变。有些人发现了，开始检验系统。这种习惯值得教。</span></p>
+<ul class="ra-papers"><li>What does a higher rating mean? <span>In revision</span></li><li>What makes student and AI writing authentic? <span>Submitted</span></li><li><a href="https://doi.org/10.1007/978-3-031-51447-0_260-1">AI-generation literacy</a> <span>Palgrave, 2026</span></li></ul></div><span class="ra-pin"></span>
+<div class="f ra-f"><p class="ra-q">Why do shadows get shorter at noon?</p><div class="ra-rate" id="ra-rate" aria-live="polite"></div><button type="button" id="ra-again" style="justify-self:start"><span class="lang-en">Send the same question again</span><span class="lang-zh" hidden>把同一个问题再发一次</span></button><p class="ra-sm"><span class="lang-en">A sample question. Ratings here are simulated at the rate our logs showed.</span><span class="lang-zh" hidden>示例问题。这里的评分按我们日志中的比例模拟。</span></p></div></section>
+
+<section class="ra-stop r" id="settings"><div class="t"><p class="ra-hand"><span class="lang-en">What makes room for good decisions?</span><span class="lang-zh" hidden>什么样的环境让人能好好决定？</span></p><h3><span class="lang-en">Learners do not decide alone</span><span class="lang-zh" hidden>学习者不是独自做决定</span></h3>
+<p><span class="lang-en">Employees preferred AI rules with shared responsibility, systematic training, and no mandatory use. Families work AI out by talking, setting rules, and coordinating. At AI Lunch &amp; Learn, educators practice these choices by building something of their own.</span><span class="lang-zh" hidden>员工更喜欢责任共担、有系统培训、不强制使用的 AI 规则。家庭通过讨论、定规则和相互配合来应对 AI。在 AI Lunch &amp; Learn，教育者通过亲手做东西来练习这些选择。</span></p>
+<ul class="ra-papers"><li><a href="https://doi.org/10.1080/10447318.2026.2705085">Employees and AI guidelines</a> <span>IJHCI, 2026</span></li><li><a href="https://extendedhorizon.com/cscw2026ws-family-ai/files/accepted-papers/01-beyond-individual-ai-literacy.pdf">Family AI literacy</a> <span>CSCW workshop, 2026</span></li><li><a href="https://doi.org/10.1016/j.ijaied.2026.100010">Language educators and GenAI</a> <span>IJAIED, 2026</span></li><li><a href="/lunch-and-learn/">AI Lunch &amp; Learn</a> <span>Practice</span></li></ul></div><span class="ra-pin"></span>
+<div class="f"><figure class="ra-photo"><img src="/lunch-and-learn/images/s1-groups.webp" width="1000" height="750" alt="Belle Li helping participants around a table of laptops at AI Lunch and Learn"><figcaption>AI Lunch &amp; Learn, Purdue</figcaption></figure></div></section>
+
+<section class="ra-next" id="next"><span class="ra-end" id="ra-end"></span><h2><span class="lang-en">Can the kite stay up without the wind?</span><span class="lang-zh" hidden>没有风，风筝还能飞吗？</span></h2>
+<p><span class="lang-en">Across 34 studies, AI-based support improved self-regulated learning on average (<a href="https://doi.org/10.24059/olj.v30iSI2.5691">Online Learning, 2026</a>). What I want to know next is what stays once the support ends. These three questions are open.</span><span class="lang-zh" hidden>综合 34 项研究，基于 AI 的支持平均而言提升了自我调节学习（<a href="https://doi.org/10.24059/olj.v30iSI2.5691">Online Learning, 2026</a>）。我接下来想知道的是，支持结束后还留下什么。下面三个问题还没有答案。</span></p>
+<div class="ra-kites" id="ra-kites"><div><p><span class="lang-en">Can learners solve a new problem on their own?</span><span class="lang-zh" hidden>学习者能独立解决新问题吗？</span></p></div><div><p><span class="lang-en">Do people still check what AI tells them?</span><span class="lang-zh" hidden>人们还会核对 AI 说的话吗？</span></p></div><div><p><span class="lang-en">Do teachers keep changing how they teach?</span><span class="lang-zh" hidden>教师会持续改变教学吗？</span></p></div></div></section>
 </div>
 
+<section class="ra-all" id="work"><h3><span class="lang-en">The work, by strand</span><span class="lang-zh" hidden>按方向查看研究</span></h3><div class="ra-fil" id="ra-fil"></div><ul class="ra-list" id="ra-list"></ul><p class="ra-sm"><a href="/publications/"><span class="lang-en">All publications</span><span class="lang-zh" hidden>全部发表</span></a></p></section>
+</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},two=function(e,z){var h=document.querySelector('.lang-zh:not([hidden])');return '<span class="lang-en"'+(h?' hidden':'')+'>'+e+'</span><span class="lang-zh"'+(h?'':' hidden')+'>'+z+'</span>'},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* kite */
+var y0=0,raf,put=function(y){y0=y;var kx=800-y*.5,ky=104+y,r=8+y*.16,a=r*Math.PI/180,bx=kx-17*Math.cos(a)-26*Math.sin(a),by=ky-17*Math.sin(a)+26*Math.cos(a),hx=520,hy=252-Math.max(0,60-y)*.2;$('#ra-k').setAttribute('transform','translate('+kx+' '+ky+') rotate('+r+')');$('#ra-str').setAttribute('d','M'+hx+' '+hy+'Q'+(hx+bx)/2+' '+((hy+by)/2+34+y*.2)+' '+bx+' '+by);$('#ra-arm').setAttribute('d','M486 262Q506 '+(hy+12)+' '+hx+' '+hy);$('#ra-tailstr').setAttribute('d','M'+hx+' '+hy+'C560 300 552 344 520 350S470 380 500 402')};put(0);
+var calm=false;$('#ra-stop').onclick=function(){calm=!calm;$('#ra-sky').classList.toggle('ra-calm',calm);this.setAttribute('aria-pressed',calm);this.innerHTML=calm?two('Bring the wind back','让风回来'):two('Stop the wind','让风停下');$('#ra-wl').textContent=calm?'no wind':'AI = the wind';$('#ra-say').innerHTML=calm?two('Now it depends on what the learner can do.','现在，要看学习者自己能做什么。'):two('Follow the string down to see how one question led to the next.','顺着线往下看，一个问题怎样引出下一个。');
+var to=calm?92:0;cancelAnimationFrame(raf);if(still)return put(to);var f=y0,t0=performance.now();raf=requestAnimationFrame(function s(t){var p=Math.max(0,Math.min(1,(t-t0)/1100)),e=p<.5?2*p*p:1-Math.pow(2-2*p,2)/2;put(f+(to-f)*e);if(p<1)raf=requestAnimationFrame(s)})};
+/* pins and the string */
+document.querySelectorAll('.ra-pin').forEach(function(p){p.innerHTML='<svg viewBox="0 0 26 34" aria-hidden="true"><path d="M13 20V33" stroke="#111" stroke-width="2.4" stroke-linecap="round"/><path d="M4 20Q13 14 22 20Q13 26 4 20ZM8 18L9 9H17L18 18M6 7Q13 1 20 7Q13 12 6 7Z" fill="#f97316" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg>'});
+var P=$('#ra-path'),L0=$('#ra-l0'),L1=$('#ra-l1'),len=0,pts=[];
+function draw(){var b=P.getBoundingClientRect(),n=b.width<=720;pts=[[b.width*.5,-2]];if(n)pts.push([13,46]);document.querySelectorAll('.ra-pin').forEach(function(p){var r=p.getBoundingClientRect();pts.push([r.left-b.left+r.width/2,r.top-b.top+r.height])});if(n)pts.push([13,$('#next').offsetTop-24]);var e=$('#ra-end').getBoundingClientRect();pts.push([e.left-b.left,e.top-b.top+44]);
+var d='M'+pts[0];for(var i=1;i<pts.length;i++){var a=pts[i-1],c=pts[i],h=(c[1]-a[1])*.42,w=n?(i===1||i===pts.length-1?0:4):16,s=i%2?1:-1;d+='C'+(a[0]+w*s)+' '+(a[1]+h)+' '+(c[0]-w*s)+' '+(c[1]-h)+' '+c[0]+' '+c[1]}
+L0.setAttribute('d',d);L1.setAttribute('d',d);len=L1.getTotalLength();L1.style.strokeDasharray=len;go()}
+function go(){var b=P.getBoundingClientRect(),q=still?1:Math.max(0,Math.min(1,(innerHeight*.62-b.top)/b.height*1.06));L1.style.strokeDashoffset=len*(1-q)}
+new ResizeObserver(draw).observe(P);addEventListener('scroll',go,{passive:true});draw();
+/* people */
+var s='';[[33,372,52,'#ffedd5'],[495,290,252,'#fdba74'],[165,98,96,'#c2410c']].forEach(function(g){for(var i=0;i<g[0];i++){var r=6.49*Math.sqrt(i+.5),t=i*2.39996;s+='<circle cx="'+(g[1]+r*Math.cos(t)).toFixed(1)+'" cy="'+(g[2]+r*Math.sin(t)).toFixed(1)+'" r="4.9" fill="'+g[3]+'" stroke="#111" stroke-width=".9"/>'}});
+$('#ra-crowd').innerHTML=s+'<g font-size="28"><text x="324" y="50" text-anchor="end">lower, 33</text><text x="290" y="428" text-anchor="middle">middle, 495</text><text x="80" y="212" text-anchor="middle">higher, 165</text></g>';
+var D=function(n,r){for(var h='',i=0;i<n;i++)h+='<i'+(r.indexOf(i)<0?'':' class="r"')+'></i>';return h};$('#ra-d1').innerHTML=D(18,[3,9,14]);$('#ra-d2').innerHTML=D(11,[2,7]);
+$('#ra-ask').onclick=function(){var o=$('#ra-29').classList.toggle('ra-told');this.setAttribute('aria-pressed',o)};
+/* ratings */
+var R=[3],rr=function(){$('#ra-rate').innerHTML=R.map(function(r,i){return '<b'+(i&&r!==R[i-1]?' class="d"':'')+'>'+r+'</b>'}).join('')};$('#ra-again').onclick=function(){var l=R[R.length-1],x=Math.random();if(x>.6)l+=l===5?-1:l===1?1:x>.8?1:-1;R=R.length>8?[l]:R.concat(l);rr()};rr();
+/* open questions */
+document.querySelectorAll('#ra-kites>div').forEach(function(d){d.insertAdjacentHTML('afterbegin','<svg viewBox="-40 -50 80 150" aria-hidden="true"><path d="M0-44L30 0L0 44L-30 0ZM0-44V44M-30 0H30" fill="#fff" stroke="#111" stroke-width="2.4" stroke-dasharray="6 6" stroke-linejoin="round"/><path d="M0 44q-14 14 2 28q14 14 0 26" stroke="#ea580c" stroke-width="2.6" fill="none" stroke-dasharray="6 6"/></svg>')});
+/* list: year, title, venue, link, strands */
+var W=[
+['2026','A meta-analysis of AI-assisted self-regulated learning','Online Learning','https://doi.org/10.24059/olj.v30iSI2.5691','a'],
+['2026','Language educators and generative AI: a systematic review','International Journal of AI in Education','https://doi.org/10.1016/j.ijaied.2026.100010','d'],
+['2026','Between the lines: employee preferences for AI guidelines','International Journal of Human-Computer Interaction','https://doi.org/10.1080/10447318.2026.2705085','d'],
+['2026','AI-generation literacy','Palgrave Encyclopedia of CALL','https://doi.org/10.1007/978-3-031-51447-0_260-1','d'],
+['2026','Beyond individual AI literacy: family AI literacy as cooperative accomplishment','CSCW 2026 workshop','https://extendedhorizon.com/cscw2026ws-family-ai/files/accepted-papers/01-beyond-individual-ai-literacy.pdf','d'],
+['2026','Infusing authenticity into a service-learning program','Education + Training','https://doi.org/10.1108/ET-08-2025-0597','b'],
+['2026','AI-assisted learning acceptance among vocational students','IJIET','https://doi.org/10.18178/ijiet.2026.16.4.2557','c'],
+['2025','Development and validation of the PA-SDA Scale','System','https://doi.org/10.1016/j.system.2025.103793','a'],
+['2025','Two years of innovation: GenAI research in language learning','Computers and Education: AI','https://doi.org/10.1016/j.caeai.2025.100445','ad'],
+['2025','Collaborative problem solving in conversational AI-mediated learning','Computers and Education: AI','https://doi.org/10.1016/j.caeai.2025.100393','d'],
+['2025','Nontraditional students’ ChatGPT interaction, engagement, and performance','British Journal of Educational Technology','https://doi.org/10.1111/bjet.13588','bc'],
+['2025','Non-traditional online learners’ ownership of learning','Journal of Computing in Higher Education','https://doi.org/10.1007/s12528-025-09476-y','bc'],
+['2025','Dynamic learner state modeling via MCP','Education Sciences','https://doi.org/10.3390/educsci15081004','d'],
+['2024','Reconceptualizing self-directed learning in the era of generative AI','IEEE Transactions on Learning Technologies','https://doi.org/10.1109/TLT.2024.3386098','a'],
+['2024','Inventions in self-directed language learning with GenAI','TechTrends','https://doi.org/10.1007/s11528-024-00960-3','a'],
+['2024','The first year of ChatGPT and language education research','Computers and Education: AI','https://doi.org/10.1016/j.caeai.2024.100266','ad'],
+['2024','TicApp: a design case for heritage Chinese learners','Springer','https://doi.org/10.1007/978-3-031-76293-2_12','cd'],
+['2023','ChatGPT-supported Chinese writing for learners from low-income families','Languages','https://doi.org/10.3390/languages8040238','c'],
+['2023','Culturally and linguistically responsive online teacher learning','Online Learning','https://doi.org/10.24059/olj.v27i4.4003','c'],
+['Under way','Profiles and recalibration in self-directed learning with AI','In revision','','a'],
+['Under way','Learning in the Loop','Under review','','a'],
+['Under way','Tutor, Not Solver: PeteChat','Under review','https://arxiv.org/abs/2606.09845','bd'],
+['Under way','What does a higher rating mean? AI feedback and preservice teachers','In revision','','bd'],
+['Under way','What makes student and AI writing authentic?','Submitted','','b'],
+['Under way','What employees want from AI training','In revision','','d']];
+var F=[['','All','全部'],['a','Agency and self-directed learning','能动性与自主学习'],['b','Authenticity and assessment','真实性与评估'],['c','Equity and learner differences','公平与学习者差异'],['d','AI literacy and design','AI 素养与设计']];
+$('#ra-fil').innerHTML=F.map(function(f){return '<button type="button" data-f="'+f[0]+'">'+two(f[1],f[2])+'</button>'}).join('');
+var show=function(k){document.querySelectorAll('#ra-fil button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===k)});$('#ra-list').innerHTML=W.filter(function(w){return !k||w[4].indexOf(k)>=0}).map(function(w){return '<li><span>'+(w[0]==='Under way'?two('Under way','进行中'):w[0])+'</span><span>'+(w[3]?'<a href="'+w[3]+'">'+w[1]+'</a>':w[1])+' <em>'+w[2]+'</em></span></li>'}).join('')};
+document.querySelectorAll('#ra-fil button').forEach(function(b){b.onclick=function(){show(b.dataset.f)}});show('');
+})();
+</script>
+<style>
+.ra-map{padding-top:clamp(56px,7vw,92px);display:grid;gap:14px}.ra-map>p{max-width:60ch}.ra-world{position:relative;margin:4px 0 0}
+.ra-land{fill:#fafafa;stroke:#94a3b8;stroke-width:1.2;stroke-linejoin:round}.ra-cord{fill:none;stroke:#ea580c;stroke-width:1.1;opacity:.42;transition:opacity .4s}
+.ra-kt{cursor:pointer;outline:none}.ra-kt .s{transition:transform .5s;transform-box:fill-box;transform-origin:center}.ra-kt path{vector-effect:non-scaling-stroke}.ra-kt text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;fill:#111}
+.ra-map .off{opacity:0;pointer-events:none}.ra-map .hot .ra-cord{opacity:.14}.ra-map .hot .ra-cord.on{opacity:1;stroke-width:2.4}.ra-kt.on .s{transform:scale(1.22)}
+.ra .ra-tell{min-height:2.6em;font-weight:600}.ra-map details{font-size:15px}.ra-map summary{cursor:pointer;font-weight:600;padding:10px 0}.ra-map details p{line-height:1.8}
+@media(max-width:760px){.ra-tell{min-height:4.6em}}
+</style>
+<div class="ra"><section class="ra-map" id="citation-reach">
+<p class="ra-hand"><span class="lang-en">How far does the string reach?</span><span class="lang-zh" hidden>这根线能到多远？</span></p>
+<h3><span class="lang-en">Where my work travels</span><span class="lang-zh" hidden>我的研究去了哪里</span></h3>
+<p><span class="lang-en">Every kite is a place where researchers have cited this work. A larger kite means more citing works. Choose a paper to see where it is cited most.</span><span class="lang-zh" hidden>每只风筝代表一个有人引用这些研究的地方，风筝越大，引用越多。选一篇论文，看看它在哪里被引用得最多。</span></p>
+<div class="ra-fil" id="ra-mf"></div>
+<div class="ra-world"><svg id="ra-mapsvg" viewBox="112 203 832 444" role="group" aria-label="Hand-drawn world map. Orange strings run from Purdue to a kite in each place that cites this work."><path class="ra-land" filter="url(#ra-w)" d="M330,636L333,637L337,638L337,639L333,638L331,640L324,639L318,636L313,633L323,636L323,633L326,632ZM828,597L829,598L835,597L832,601L828,605L823,606L825,598ZM894,597L896,597L895,600L887,605L887,606L882,608L875,613L870,615L865,614L869,610L875,607L883,604L895,596ZM910,582L909,585L912,588L916,587L911,592L909,592L907,594L901,598L898,600L897,598L901,596L900,593L903,591L907,586L908,583L908,577L911,579ZM608,503L609,509L606,519L597,544L593,546L589,544L588,533L592,526L592,524L591,517L593,513L598,511L602,507L605,501L606,497ZM862,504L862,506L864,505L865,508L865,515L865,522L870,528L870,535L872,535L871,538L874,545L872,552L872,555L864,567L859,572L848,583L846,586L841,587L834,591L831,589L833,588L827,591L822,588L821,586L822,582L820,580L822,576L820,578L817,579L823,574L824,571L818,575L816,578L814,571L815,570L809,566L805,567L797,569L795,569L789,571L786,574L777,575L770,578L767,578L764,575L769,569L769,563L770,559L770,555L770,546L772,547L772,542L776,532L777,533L784,529L786,529L796,525L801,520L802,516L804,513L805,516L806,512L813,505L817,504L820,508L823,508L823,506L827,499L833,498L833,494L836,496L840,498L844,497L845,498L839,507L847,517L849,518L851,517L856,508L857,499L861,492L862,500ZM770,478L775,478L776,477L781,479L781,481L785,482L789,484L785,485L783,484L777,484L772,482L769,482L761,478L763,475L766,475ZM841,457L841,463L844,465L846,462L850,459L852,459L869,467L872,471L872,473L877,475L877,477L875,478L878,487L883,491L876,490L873,486L872,483L868,481L864,483L864,486L862,487L857,487L855,484L848,484L852,480L850,473L845,470L843,469L839,466L837,468L835,463L839,461L835,461L834,459L831,456L836,454L840,456ZM816,448L814,451L802,452L802,455L804,458L806,457L811,455L806,460L808,465L808,466L810,470L810,473L807,473L809,469L806,471L804,466L804,463L803,464L802,473L800,473L800,466L798,463L802,451L804,448L806,449L813,450ZM762,475L759,475L754,469L751,463L747,455L745,452L743,446L734,435L734,433L740,434L749,445L751,445L755,451L758,453L756,456L759,457L760,462L764,464ZM796,446L799,450L796,450L795,456L792,458L791,468L787,468L786,466L783,465L780,466L779,464L775,464L775,459L772,455L772,448L773,446L778,446L778,443L782,442L786,436L793,427L795,431L799,433L797,435L794,441L796,445ZM818,422L819,426L818,430L817,426L816,428L816,432L813,430L812,426L810,424L807,428L807,423L810,421L811,423L815,420L815,417L817,419ZM695,430L693,431L691,428L690,423L691,417L693,419L696,425ZM798,385L800,386L802,390L801,394L802,400L805,400L808,402L810,407L806,403L799,402L797,398L796,385ZM280,380L285,380L288,382L290,385L289,386L286,385L281,387L276,386L274,385L280,385ZM263,370L266,371L270,376L276,379L272,380L266,380L268,378L266,377L265,374L257,372L255,370L251,373L248,373L251,371L257,368ZM824,321L826,325L826,327L824,329L819,329L818,333L814,329L810,330L808,332L805,332L808,334L809,340L807,340L806,337L802,334L806,326L811,325L814,326L813,320L816,322L818,317L817,313L815,310L815,308L817,307L822,314L822,317ZM817,299L820,298L823,301L820,302L820,305L815,303L816,307L813,307L811,304L810,301L813,301L809,294ZM351,279L350,282L355,283L355,288L353,291L351,291L352,288L349,289L347,288L340,288L341,285L344,284L351,277L354,277ZM801,279L807,284L803,283L805,287L810,290L811,293L808,291L809,293L801,284L797,278L793,276L790,272L791,271L795,273ZM463,275L459,276L455,276L458,273L457,270L462,267L464,267L466,268L465,272ZM473,258L470,261L475,260L474,262L472,265L474,265L476,268L477,269L479,273L482,273L480,276L481,277L479,279L476,279L469,280L464,281L468,278L466,275L468,275L468,271L471,272L470,268L468,268L468,265L466,266L466,263L467,260L469,258ZM453,240L452,241L454,242L451,244L443,246L435,245L437,244L433,243L437,243L437,242L433,241L435,240L438,240L440,241L444,240L446,241L449,239ZM594,308L596,310L595,315L597,319L601,322L605,322L609,321L607,315L604,312L604,309L606,310L608,309L605,305L603,306L602,303L599,302L595,297L597,297L597,295L601,295L600,290L595,290L591,292L588,294L587,297L589,300L589,302ZM150,241L150,241L150,241L150,241ZM850,241L850,242L847,242L850,244L848,244L842,243L840,242L836,242L833,240L831,241L834,243L834,243L833,244L830,244L840,247L842,249L837,248L833,250L831,254L832,255L827,253L824,255L822,254L821,255L818,255L820,259L824,260L828,264L826,264L828,266L830,268L828,269L831,272L828,273L830,276L830,278L827,276L814,266L811,263L810,260L813,259L813,254L814,252L811,248L809,248L810,250L809,253L803,250L799,251L799,255L802,256L796,257L794,256L790,255L789,256L782,256L776,257L772,268L776,268L781,271L781,269L784,269L790,272L792,275L793,278L798,286L798,290L799,292L797,301L795,303L791,301L789,304L788,307L790,309L786,312L787,314L790,316L796,322L798,328L793,330L791,326L788,322L790,322L786,319L782,318L782,314L778,312L775,313L772,315L772,310L770,309L767,312L766,314L764,316L771,321L773,318L778,320L779,322L776,322L773,328L777,330L779,333L785,339L785,342L788,345L789,351L788,351L785,364L780,370L774,371L773,373L767,375L767,379L766,379L765,375L761,374L757,377L756,383L762,392L767,397L769,404L770,410L765,415L760,421L759,416L754,414L751,408L746,407L746,404L744,404L744,408L743,416L745,419L747,426L751,428L756,435L756,443L759,448L757,448L751,443L747,433L747,431L745,426L741,422L741,411L740,405L739,403L736,394L734,391L730,395L727,394L727,390L726,386L718,376L715,370L713,370L713,373L704,375L704,379L700,382L698,386L694,391L694,392L689,395L689,397L691,405L690,409L690,415L685,424L682,420L679,411L676,406L674,399L671,394L668,383L666,375L663,377L661,377L657,372L658,371L653,367L651,366L648,361L635,362L624,360L622,355L621,355L617,357L613,356L608,352L603,344L600,344L597,345L601,353L605,356L607,360L609,359L609,363L610,366L616,365L621,357L622,362L625,366L628,367L632,372L629,378L628,378L628,383L625,385L622,390L614,393L614,396L607,399L605,401L597,404L595,406L591,406L589,399L588,391L585,388L583,382L579,379L577,375L577,371L575,367L572,365L571,362L565,351L564,351L564,347L562,353L559,349L563,358L568,366L567,369L571,373L574,385L576,387L579,395L584,400L590,407L589,410L593,414L600,413L612,409L612,414L608,428L606,433L600,442L591,452L587,459L583,463L580,470L579,477L581,478L580,484L583,493L583,505L583,507L579,514L574,517L566,525L566,528L568,534L567,539L566,542L560,545L558,555L555,559L551,565L546,571L540,575L532,574L524,577L521,574L520,570L521,567L516,556L514,551L512,540L511,534L509,529L507,523L505,519L504,514L506,506L507,501L510,497L510,493L508,487L509,485L505,472L498,461L497,457L499,449L499,442L496,435L489,437L484,430L480,430L476,431L467,436L462,434L457,435L452,437L448,435L437,424L437,420L433,415L432,413L428,408L428,403L425,399L429,394L430,387L430,380L428,376L429,373L431,370L432,367L434,364L436,358L438,356L441,352L444,351L450,345L449,341L451,336L453,334L457,331L460,325L464,327L470,327L479,323L491,321L496,322L499,320L501,323L502,328L500,330L503,334L513,337L515,340L523,344L526,341L525,339L528,336L533,336L534,337L542,339L548,342L551,340L555,340L561,341L562,341L565,329L565,325L561,322L560,324L556,324L554,322L551,322L549,324L546,322L544,322L540,317L541,315L539,313L542,310L546,310L546,308L551,308L556,305L560,305L569,309L573,308L576,307L575,303L572,302L568,298L563,295L566,292L564,291L567,289L560,291L558,292L559,294L562,295L556,298L555,296L553,295L555,293L548,291L546,295L544,296L544,300L542,303L545,308L543,308L540,311L539,309L533,309L535,311L532,312L531,310L532,315L534,317L535,319L532,318L532,320L533,323L529,322L527,317L523,311L523,306L521,304L514,301L512,296L507,294L505,295L506,299L508,300L510,303L514,307L520,310L520,312L517,310L516,312L518,313L515,318L515,315L513,311L509,308L507,308L501,302L500,299L497,298L492,302L487,301L484,302L483,306L481,308L478,308L475,314L476,316L474,319L470,322L464,322L462,325L459,322L453,322L454,317L452,316L455,309L455,303L454,302L457,300L466,301L472,301L473,299L474,293L470,288L467,287L467,285L470,284L473,285L473,282L475,283L480,281L481,278L486,277L488,272L497,270L496,266L497,262L501,260L501,263L502,263L499,266L500,268L502,270L505,269L509,271L517,268L521,269L521,268L524,267L524,263L526,260L528,262L530,262L530,258L528,258L528,256L533,255L537,256L540,254L537,253L533,253L527,255L523,253L523,250L522,248L525,245L530,243L530,242L527,241L524,241L522,243L522,244L516,248L515,251L518,254L516,257L514,258L514,262L513,264L510,264L509,266L506,266L506,264L502,257L501,256L497,259L494,259L491,258L490,250L492,248L497,246L501,244L509,237L517,233L521,232L524,232L527,231L533,230L539,232L537,232L539,233L541,233L545,234L550,234L558,237L560,239L558,240L555,241L546,239L545,239L548,241L549,244L554,245L552,243L553,242L558,244L560,243L558,242L562,240L566,240L567,239L565,238L565,237L563,235L569,236L570,237L568,237L570,239L573,239L573,237L582,235L584,235L583,236L590,236L592,235L595,236L596,235L594,234L594,233L600,233L611,236L612,235L609,234L607,234L607,233L604,231L607,229L607,228L608,227L613,228L614,229L613,230L616,232L618,234L621,236L621,237L619,240L621,240L623,239L624,237L622,236L622,235L620,234L619,233L619,231L616,230L618,229L617,228L619,229L620,230L622,231L620,229L623,229L627,228L631,229L628,228L626,226L629,226L637,226L635,225L636,224L638,224L641,223L646,223L646,223L650,223L652,223L655,222L658,222L659,221L663,221L666,221L664,221L668,221L670,222L671,222L676,222L683,223L683,224L677,225L683,226L684,226L686,227L689,226L695,226L697,227L704,227L703,226L710,226L714,227L716,228L716,229L720,230L724,231L723,229L727,230L730,230L734,230L735,230L738,230L735,228L736,228L754,229L757,230L764,231L771,231L775,231L778,232L780,233L783,234L788,233L792,234L795,233L801,235L803,234L799,233L799,232L805,233L809,233L816,234L820,235L820,235L827,236L837,238L843,239L850,241L850,241ZM312,234L310,236L314,234L315,235L313,237L313,238L320,235L322,233L327,233L328,234L325,236L324,238L319,240L316,240L315,239L308,243L305,245L302,245L298,247L295,248L286,252L281,257L284,257L282,262L286,261L289,262L291,265L295,266L300,267L298,269L297,275L298,278L301,277L304,274L305,270L305,268L309,267L315,263L316,259L315,257L319,255L322,249L324,248L329,249L331,249L334,251L334,252L337,252L334,257L337,259L341,257L346,254L348,262L346,264L349,267L353,268L353,271L355,272L354,275L350,277L346,278L342,280L338,281L333,280L327,280L324,283L321,284L312,290L314,290L320,286L325,284L329,283L330,285L327,287L326,292L329,294L333,293L337,290L337,293L333,295L327,297L321,300L319,300L320,298L325,295L319,296L319,297L310,300L307,303L306,306L308,306L300,308L302,309L297,310L295,313L289,318L288,316L286,321L286,326L284,329L277,332L267,340L266,342L266,356L263,361L261,361L259,352L261,350L259,345L255,346L253,343L245,344L244,348L240,348L239,346L235,346L231,347L224,351L221,354L220,359L217,365L215,371L215,378L217,384L220,387L229,384L231,382L234,376L239,375L243,374L238,386L237,385L235,392L233,395L246,395L249,398L245,411L246,415L250,421L256,418L263,421L266,418L267,414L271,411L273,412L278,407L280,408L277,411L278,414L276,417L277,420L279,417L279,413L286,411L287,414L293,414L296,416L298,414L304,413L302,415L303,416L307,418L307,421L311,423L316,431L322,431L328,433L332,437L334,446L335,449L334,453L339,454L339,458L341,455L349,459L350,463L353,462L359,464L363,464L367,467L371,471L376,473L378,480L377,486L372,494L368,504L368,511L367,525L365,529L365,533L363,537L356,538L352,541L347,547L348,551L348,557L346,559L345,565L342,569L340,576L337,578L328,576L332,579L332,581L335,584L333,589L330,590L323,591L325,597L322,598L319,598L320,601L324,602L321,605L322,610L320,610L319,614L323,616L325,617L325,619L323,621L324,624L322,627L324,630L327,632L324,631L321,633L322,636L319,635L311,631L309,628L307,626L304,621L304,618L305,616L301,615L302,612L300,607L303,608L302,602L300,601L301,605L299,605L296,594L297,592L293,585L294,585L294,574L293,569L291,564L290,557L290,553L287,531L285,520L281,517L275,513L268,507L266,503L264,498L255,480L250,476L251,474L250,471L250,468L254,463L250,461L253,450L256,448L257,443L259,443L261,439L260,432L261,428L259,425L259,422L257,420L253,423L254,425L252,426L251,424L246,423L245,420L239,416L240,412L235,405L226,402L221,396L218,394L213,396L202,390L200,387L196,386L193,382L192,378L194,375L193,370L190,362L188,359L189,357L187,355L185,348L186,341L182,339L180,344L182,350L182,352L183,356L183,363L185,368L183,370L183,368L179,363L181,359L177,355L179,350L177,346L177,339L178,334L177,331L173,330L173,320L173,315L174,311L178,305L179,303L186,294L191,286L194,287L193,290L196,286L197,284L194,280L191,279L194,275L192,273L194,271L193,269L195,268L194,266L195,264L195,261L197,259L191,259L190,258L189,256L185,254L182,254L178,252L175,253L173,254L163,256L169,253L159,256L159,257L154,259L147,261L145,262L140,263L138,265L133,266L124,268L119,268L130,265L134,265L145,260L151,257L145,258L145,257L140,258L143,255L143,254L140,255L139,253L141,251L150,247L153,247L156,246L160,245L161,244L164,243L154,244L152,243L153,241L163,239L163,240L167,240L166,236L165,236L168,235L171,235L175,234L181,232L188,231L190,231L194,230L200,232L204,232L211,233L214,232L221,234L224,235L230,233L232,234L240,232L240,233L244,232L246,234L250,232L248,234L253,233L262,235L264,235L265,236L261,237L264,237L272,237L272,238L276,237L275,236L277,235L281,235L283,236L285,236L287,237L293,237L294,236L296,235L299,236L297,238L300,236L301,236L304,234L302,232L304,230L308,229L311,230L311,232L309,233ZM276,227L274,228L279,227L280,228L283,227L284,228L284,230L286,229L286,227L288,227L291,228L289,231L293,233L292,233L289,234L288,235L282,234L275,235L267,235L267,234L263,234L263,233L273,232L270,232L263,232L263,231L268,230L263,230L268,228L275,227ZM326,227L326,228L329,227L335,226L336,228L335,229L339,228L341,228L346,229L346,230L349,230L350,231L354,232L355,234L351,235L355,236L357,237L359,239L362,239L360,240L355,243L353,242L352,240L349,240L348,241L351,244L351,246L349,248L343,246L346,249L346,250L341,249L336,246L337,246L333,243L332,244L326,244L325,244L328,242L336,242L337,240L342,238L342,236L336,235L338,234L337,233L335,232L329,233L323,233L317,232L316,231L319,230L316,230L318,229L321,227L323,226L328,226ZM261,230L254,231L255,230L252,229L260,226L260,225L266,225L272,225L275,227L266,228L262,229ZM588,231L581,231L580,230L576,230L576,229L577,229L577,228L580,226L578,226L582,225L581,224L589,222L595,222L598,222L601,222L602,222L591,224L586,225L583,228L584,230ZM318,221L320,222L323,222L323,223L326,223L330,224L333,223L340,223L341,224L336,225L334,225L325,225L318,224L319,223L318,222L314,222L315,221ZM370,215L378,215L380,216L370,216L374,216L366,217L362,218L357,218L352,219L354,220L349,220L344,221L347,222L342,223L337,222L332,222L326,222L327,221L330,221L331,220L336,221L334,220L332,220L337,219L338,219L336,218L336,218L342,218L345,217L341,217L335,217L333,217L330,216L330,216L338,216L341,215L345,216L346,215L352,215L358,215L363,215ZM439,215L449,215L446,216L430,216L431,216L437,216L442,216L445,216L446,216L444,217L449,216L457,216L462,216L463,217L456,217L455,218L449,218L453,218L449,219L449,221L451,221L445,222L448,223L448,224L446,224L448,225L444,225L446,226L445,227L440,227L441,228L441,229L438,228L441,230L441,231L438,232L435,230L435,231L432,232L440,232L429,236L421,236L418,237L415,239L410,241L403,242L400,243L398,246L394,248L394,250L390,254L387,254L385,252L381,252L379,251L379,249L377,246L378,242L376,240L378,239L377,238L381,236L384,235L387,233L381,234L379,233L381,231L386,232L383,230L380,230L383,228L381,225L379,224L379,223L375,223L372,223L362,223L359,221L367,221L360,221L357,220L357,220L371,219L372,218L368,218L370,217L376,217L379,217L378,216L388,216L393,216L395,216L399,216L409,216L405,216L406,215L411,215L417,215L420,215L425,215Z"/><g id="ra-cords"></g><g id="ra-me"></g><g id="ra-kts"></g></svg></div>
+<p class="ra-tell" id="ra-tell" aria-live="polite"></p>
+<details><summary><span class="lang-en">See every place</span><span class="lang-zh" hidden>查看所有地方</span></summary><p id="ra-places"></p></details>
+<p class="ra-sm" id="ra-src"></p>
+</section></div>
 <script type="application/json" id="citation-map-data">{{ site.data.citation_map | jsonify }}</script>
-
 <script>
-(function () {
-
-// Accent = readable text version; bg = soft wash matching venn blob
-var COLORS = {
-  a:  { accent: '#4a6e9a', bg: 'rgba(123,156,200,0.13)' },
-  b:  { accent: '#9a5560', bg: 'rgba(200,134,142,0.13)' },
-  c:  { accent: '#4a8060', bg: 'rgba(130,184,150,0.13)' },
-  d:  { accent: '#8a6a28', bg: 'rgba(209,167, 96,0.13)' },
-  ab: { accent: '#7a6088', bg: 'rgba(164,145,171,0.13)' },
-  ac: { accent: '#3a7878', bg: 'rgba(124,176,176,0.13)' },
-  bd: { accent: '#8a5840', bg: 'rgba(204,151,119,0.13)' },
-  cd: { accent: '#607040', bg: 'rgba(169,187,120,0.13)' }
-};
-
-var STRANDS = {
-  a: {
-    meta: 'Agency & SDL', title: 'AI-Mediated Self-Directed Learning', hl: 'Self-Directed',
-    meta_zh: '能动性与自主学习',
-    desc: 'I study how learners plan, prompt, verify, and make meaning with AI in self-directed learning environments. This strand brings together conceptual, measurement, and empirical work on how agency is distributed across personal attributes, learning processes, and contexts when AI becomes part of the workflow.',
-    desc_zh: '我研究学习者在自主学习情境中如何规划、提示、验证，并借助AI建构意义。这一方向整合概念性、测量性与实证性研究，聚焦AI融入学习流程时能动性如何在个人特质、学习过程与情境之间分布。',
-    papers: [
-      { title: 'A Meta-Analysis of AI-Assisted Self-Regulated Learning', venue: 'Online Learning', year: '2026', href: 'https://doi.org/10.24059/olj.v30iSI2.5691', status: 'published' },
-      { title: 'Development and Validation of the PA-SDA Scale', venue: 'System', year: '2025', href: 'https://doi.org/10.1016/j.system.2025.103793', status: 'published' },
-      { title: 'Reconceptualizing Self-Directed Learning in the Era of Generative AI', venue: 'IEEE TLT', year: '2024', href: 'https://doi.org/10.1109/TLT.2024.3386098', status: 'published' },
-      { title: 'SDL with GenAI: Insights from YouTube Creators', venue: 'TechTrends', year: '2024', href: 'https://doi.org/10.1007/s11528-024-00960-3', status: 'published' },
-      { title: 'Multilingual ChatGPT Applications in Language Learning', venue: 'IJCALLT', year: '2023', href: 'https://doi.org/10.4018/IJCALLT.326135', status: 'published' },
-      { title: 'Pathways to Proficiency: Mapping Personal Attributes in AI-Integrated SDL', venue: 'Language Learning & Technology', year: '', href: null, status: 'review' }
-    ],
-    projects: [
-      { title: 'Dissertation: AI in Learning, Humans in Charge', href: '/projects/global-learners-genai/', thumb: '/assets/images/dissertation/progressive-narrowing-2026.png' }
-    ]
-  },
-  b: {
-    meta: 'Authenticity & Assessment', title: 'Authenticity, Assessment & Judgment', hl: 'Authenticity',
-    meta_zh: '真实性与评估',
-    desc: 'I investigate how AI changes what counts as authentic work, authorship, and good evaluative judgment in educational settings. This strand connects instructor-facing questions about assessment and writing with learner-side questions about ownership, reflection, and responsible AI-supported performance.',
-    desc_zh: '我探究AI如何改变教育情境中对"真实作品"、"作者身份"与"良好评估判断"的认定，连接教师侧的评估与写作问题，以及学生侧的所有权与负责任使用AI的问题。',
-    papers: [
-      { title: "Analysing Nontraditional Students' ChatGPT Interaction, Engagement, Self-Efficacy and Performance", venue: 'British Journal of Educational Technology', year: '2025', href: 'https://doi.org/10.1111/bjet.13588', status: 'published' },
-      { title: "Non-Traditional Online Learners' Ownership in ChatGPT-Facilitated Design", venue: 'Journal of Computing in Higher Education', year: '2025', href: 'https://doi.org/10.1007/s12528-025-09476-y', status: 'published' },
-      { title: 'Tutor, Not Solver: Designing a Guardrailed AI Assistant for Learning', venue: 'IEEE TLT', year: '', href: null, status: 'review' },
-      { title: 'What Makes Student-AI Collaborative Writing Authentic?', venue: 'International Journal for Educational Integrity', year: '', href: null, status: 'review' },
-      { title: 'Prompt Literacy as AI-Mediated Feedback Literacy', venue: 'International Journal of Educational Technology in Higher Education', year: '', href: null, status: 'review' },
-      { title: 'The Emotional Equation: Affective Factors Shaping AI-Assisted ESL Writing', venue: 'Education and Information Technologies', year: '', href: null, status: 'review' },
-      { title: 'Design Precedents to Design Innovation: AI Monitoring System for Writing Assessment', venue: 'Journal of Computing in Higher Education', year: '', href: null, status: 'accepted' },
-      { title: 'Infusing Authenticity into a Service-Learning Program', venue: 'Education + Training', year: '2026', href: 'https://doi.org/10.1108/ET-08-2025-0597', status: 'published' }
-    ],
-    projects: [{ title: 'Authenticity & Assessment in the Age of GenAI', href: '/projects/authenticity-assessment/', thumb: null }]
-  },
-  c: {
-    meta: 'Equity & Heterogeneity', title: 'Learner Heterogeneity & Equity', hl: 'Equity',
-    meta_zh: '公平性与学习者异质性',
-    desc: 'I examine how AI-mediated learning varies across multilingual, global, and nontraditional learners rather than assuming one uniform experience. These studies trace where language background, prior preparation, and institutional context shape who benefits from AI support, how, and at what cost.',
-    desc_zh: '我考察AI辅助学习在多语言、全球化与非传统学习者群体中的差异性，而非预设一种统一的经验。这些研究追踪语言背景、前期准备与机构情境如何影响谁受益、如何受益。',
-    papers: [
-      { title: "Analysing Nontraditional Students' ChatGPT Interaction, Engagement, Self-Efficacy and Performance", venue: 'British Journal of Educational Technology', year: '2025', href: 'https://doi.org/10.1111/bjet.13588', status: 'published' },
-      { title: "Non-Traditional Online Learners' Ownership in ChatGPT-Facilitated Design", venue: 'Journal of Computing in Higher Education', year: '2025', href: 'https://doi.org/10.1007/s12528-025-09476-y', status: 'published' },
-      { title: 'ChatGPT-Supported Chinese Writing for Learners from Low-Income Families', venue: 'Languages', year: '2023', href: 'https://doi.org/10.3390/languages8040238', status: 'published' },
-      { title: 'Culturally and Linguistically Responsive Online Teacher Professional Development', venue: 'Online Learning', year: '2023', href: 'https://doi.org/10.24059/olj.v27i4.4003', status: 'published' },
-      { title: 'Understanding AI-Assisted Learning Acceptance among Vocational Students: An AIDUA Model Approach', venue: 'IJIET', year: '2026', href: 'https://doi.org/10.18178/ijiet.2026.16.4.2557', status: 'published' },
-      { title: 'Technology Review of Magic School AI', venue: 'Education Sciences', year: '2025', href: 'https://doi.org/10.3390/educsci15080963', status: 'published' }
-    ],
-    projects: [{ title: 'Dissertation: AI in Learning, Humans in Charge', href: '/projects/global-learners-genai/' }]
-  },
-  d: {
-    meta: 'Literacy & Design', title: 'AI Literacy & Learning Design', hl: 'AI Literacy',
-    meta_zh: 'AI素养与学习设计',
-    desc: 'I translate research on agency, authenticity, and equity into AI literacy concepts, design principles, and practical learning environments. This strand moves from explanation to action: how should courses, tutoring systems, and institutional supports be designed so AI strengthens reflection and participation rather than passive dependence?',
-    desc_zh: '我将关于能动性、真实性与公平性的研究成果转化为AI素养概念、设计原则与可操作的学习环境。这一方向从解释走向行动：课程、辅导系统与机构支持应如何设计，才能让AI强化反思与参与，而非助长被动依赖？',
-    papers: [
-      { title: 'AI-Generation Literacy', venue: 'Palgrave Encyclopedia', year: '2026', href: 'https://doi.org/10.1007/978-3-031-51447-0_260-1', status: 'published' },
-      { title: 'Beyond Individual AI Literacy: Family AI Literacy as Cooperative Accomplishment', venue: 'CSCW 2026 Workshop', year: '2026', href: 'https://extendedhorizon.com/cscw2026ws-family-ai/files/accepted-papers/01-beyond-individual-ai-literacy.pdf', status: 'accepted' },
-      { title: 'Two Years of Innovation: Systematic Review of GenAI in Language Learning', venue: 'Computers and Education: AI', year: '2025', href: 'https://doi.org/10.1016/j.caeai.2025.100445', status: 'published' },
-      { title: 'Language Educators × Generative AI: A Systematic Review', venue: 'Int. Journal of AI in Education', year: '2026', href: 'https://doi.org/10.1016/j.ijaied.2026.100010', status: 'published' },
-      { title: 'First-Year Research on ChatGPT and Language Education', venue: 'Computers and Education: AI', year: '2024', href: 'https://doi.org/10.1016/j.caeai.2024.100266', status: 'published' },
-      { title: 'Collaborative Problem Solving in Conversational AI-Mediated Learning', venue: 'Computers & Education: AI', year: '2025', href: 'https://doi.org/10.1016/j.caeai.2025.100393', status: 'published' },
-      { title: 'TicApp: A Language Learning Design Case', venue: 'Springer', year: '2024', href: 'https://doi.org/10.1007/978-3-031-76293-2_12', status: 'published' },
-      { title: 'Dynamic Learner State Modeling via MCP', venue: 'Education Sciences', year: '2025', href: 'https://doi.org/10.3390/educsci15081004', status: 'published' }
-    ],
-    projects: [
-      { title: 'PeteChat — Guardrailed AI Tutoring Assistant', href: '/projects/petechat/', thumb: '/assets/images/projects-petechat-interface-v2.png' },
-      { title: 'TicApp — Mobile Learning App for Diverse Learners', href: '/projects/ticapp/', thumb: '/assets/images/publications/ticapp.gif' }
-    ]
-  },
-  ab: {
-    meta: 'SDL × Authenticity', title: 'Agency in Authentic Practice',
-    meta_zh: '自主学习 × 真实性',
-    desc: 'Work at the intersection of self-directed agency and authentic learning — examining how learners navigate judgment, boundary-setting, and meaningful ownership when AI enters their personal learning workflows.',
-    desc_zh: '自主能动性与真实学习的交汇处——探究当AI进入个人学习流程时，学习者如何应对判断、边界设定与有意义的主体性构建。',
-    papers: [
-      { title: 'Learning in the Loop: Moments, Mindsets, and Meaning with Generative AI', venue: 'Journal of Computer-Assisted Learning', year: '', href: null, status: 'review' },
-      { title: 'Choosing the Future of Learning: Assessing Preferences for Educational GPTs', venue: 'International Journal of Human-Computer Interaction', year: '', href: null, status: 'review' },
-      { title: 'Prompt Literacy as AI-Mediated Feedback Literacy', venue: 'International Journal of Educational Technology in Higher Education', year: '', href: null, status: 'review' }
-    ], projects: []
-  },
-  ac: {
-    meta: 'SDL × Equity', title: 'Agency Across Learner Populations',
-    meta_zh: '自主学习 × 公平性',
-    desc: 'Work connecting self-directed AI-learning profiles to population-level variation — examining how PA-SDA attributes cluster and evolve across global and multilingual learner groups.',
-    desc_zh: '将自主AI学习画像与群体层面的差异相连接——研究PA-SDA特质如何在全球及多语言学习者中聚类与演变。',
-    papers: [{ title: 'Pathways to Proficiency: Mapping Personal Attributes in AI-Integrated SDL', venue: 'Language Learning & Technology', year: '', href: null, status: 'review' }],
-    projects: [{ title: 'Dissertation: AI in Learning, Humans in Charge', href: '/projects/global-learners-genai/', thumb: '/assets/images/dissertation/wave1-profile-structure-2026.png' }]
-  },
-  bd: {
-    meta: 'Authenticity × Design', title: 'Designing for Authentic Learning',
-    meta_zh: '真实性 × 学习设计',
-    desc: 'Work translating findings about authentic learning and judgment into concrete system design — how to build AI-powered tools that preserve student ownership and critical thinking.',
-    desc_zh: '将真实学习与判断的研究发现转化为具体系统设计——构建能保护学生主体性与批判性思维的AI工具。',
-    papers: [
-      { title: 'Tutor, Not Solver: Designing a Guardrailed AI Assistant for Learning', venue: 'IEEE Transactions on Learning Technologies', year: '', href: null, status: 'review' },
-      { title: 'What Makes Student-AI Collaborative Writing Authentic?', venue: 'International Journal for Educational Integrity', year: '', href: null, status: 'review' },
-      { title: 'Design Precedents to Design Innovation: AI Monitoring System for Writing Assessment', venue: 'Journal of Computing in Higher Education', year: '', href: null, status: 'accepted' }
-    ], projects: [{ title: 'PeteChat — Guardrailed AI Tutoring Assistant', href: '/projects/petechat/', thumb: '/assets/images/projects-petechat-interface-v2.png' }]
-  },
-  cd: {
-    meta: 'Equity × Design', title: 'Equitable Learning Design',
-    meta_zh: '公平性 × 学习设计',
-    desc: 'Work connecting learner heterogeneity research to design decisions — how to build AI-supported environments that work equitably across diverse learner populations.',
-    desc_zh: '将学习者异质性研究与设计决策相连接，构建在多元学习者群体中实现公平效果的AI辅助学习环境。',
-    papers: [
-      { title: 'Understanding AI-Assisted Learning Acceptance among Vocational Students: An AIDUA Model Approach', venue: 'International Journal of Information and Education Technology', year: '2026', href: 'https://doi.org/10.18178/ijiet.2026.16.4.2557', status: 'published' },
-      { title: 'Technology Review of Magic School AI', venue: 'Education Sciences', year: '2025', href: 'https://doi.org/10.3390/educsci15080963', status: 'published' }
-    ],
-    projects: []
-  }
-};
-
-var STATUS_LABELS = {
-  published: 'Published', review: 'Under Review', revision: 'In Revision',
-  'in-press': 'In Press', accepted: 'Accepted', progress: 'In Progress'
-};
-var STATUS_LABELS_ZH = {
-  published: '已发表', review: '审稿中', revision: '修改中',
-  'in-press': '即将出版', accepted: '已接受', progress: '进行中'
-};
-
-var currentZone = 'a';
-
-function escapeText(v) {
-  return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-var PUB_META = {
-"https://doi.org/10.1016/j.system.2025.103793": {
-"authors": "<strong>Li, B.</strong>, Zhang, Z., Lowell, V., Wang, C., &amp; Bonk, C. J.",
-"thumb": "/assets/images/publications/PA-SDA Scale.png"
-},
-"https://doi.org/10.1109/TLT.2024.3386098": {
-"authors": "<strong>Li, B.</strong>, Bonk, C. J., Wang, C., &amp; Kou, X.",
-"thumb": "/assets/images/publications/IEEE TLT 2024.png"
-},
-"https://doi.org/10.1007/s11528-024-00960-3": {
-"authors": "<strong>Li, B.</strong>, Wang, C., Bonk, C. J., &amp; Kou, X.",
-"thumb": "/assets/images/publications/techtrends-2024-youtube-sdl.jpg"
-},
-"https://doi.org/10.4018/IJCALLT.326135": {
-"authors": "<strong>Li, B.</strong>, Bonk, C. J., &amp; Kou, X.",
-"thumb": "/assets/images/publications/ijcallt-2023-multilingual-chatgpt.png"
-},
-"t:pathways to proficiency mapping personal attributes in ai integrated sdl": {
-"authors": "<strong>Li, B.</strong>, Zhang, Z., &amp; Lowell, V.",
-"thumb": "/assets/images/publications/review-pathways-sem-model.jpg"
-},
-"https://doi.org/10.1111/bjet.13588": {
-"authors": "Yang, M., Jiang, S., <strong>Li, B.</strong>, Herman, K., Luo, T., Moots, S. C., &amp; Lovett, N.",
-"thumb": "/assets/images/publications/BJET 2025_1.png"
-},
-"https://doi.org/10.1007/s12528-025-09476-y": {
-"authors": "Yang, M., Luo, T., Herman, K., <strong>Li, B.</strong>, Jiang, S., &amp; Kim, J.",
-"thumb": "/assets/images/publications/Non-tradition_JCHE.png"
-},
-"t:tutor not solver designing a guardrailed ai assistant for learning": {
-"authors": "<strong>Li, B.</strong>, Tan, L., Zakharov, W., Qiu, Q., &amp; Acton, C. B.",
-"thumb": "/assets/images/projects-petechat-interface-v2.png"
-},
-"t:what makes student ai collaborative writing authentic": {
-"authors": "<strong>Li, B.</strong>, Wang, J., &amp; Wang, C.",
-"thumb": "/assets/images/publications/review-authenticity-qsort-interface.jpg"
-},
-"t:prompt literacy as ai mediated feedback literacy": {
-"authors": "<strong>Li, B.</strong>, Phan, T., Tang, G., &amp; Bonk, C. J."
-},
-"t:the emotional equation affective factors shaping ai assisted esl writing": {
-"authors": "Li, X., Zhang, Y., &amp; <strong>Li, B.</strong>"
-},
-"t:design precedents to design innovation ai monitoring system for writing assessment": {
-"authors": "<strong>Li, B.</strong>, Lowell, V., &amp; Hou, Z."
-},
-"https://doi.org/10.1108/ET-08-2025-0597": {
-"authors": "Yang, M., Harbor, J., <strong>Li, B.</strong>, &amp; Nikiema, J.",
-"thumb": "/assets/images/publications/et-2026-service-learning-journey.jpg"
-},
-"https://doi.org/10.3390/languages8040238": {
-"authors": "Li, X., <strong>Li, B.</strong>, &amp; Cho, S.",
-"thumb": "/assets/images/publications/languages-2023-low-income-writing.png"
-},
-"https://doi.org/10.24059/olj.v27i4.4003": {
-"authors": "Pawan, F., <strong>Li, B.</strong>, Nijiati, S., Dopwell, B. M., Harris, A., &amp; Iruoje, T.",
-"thumb": "/assets/images/publications/olj-2023-online-media.jpg"
-},
-"https://doi.org/10.18178/ijiet.2026.16.4.2557": {
-"authors": "Ye, J.-H., Yang, X., <strong>Li, B.</strong>, Nong, W., Hong, J.-C., &amp; Wang, L.",
-"thumb": "/assets/images/publications/ijiet-2026-aidua-model.jpg"
-},
-"https://doi.org/10.3390/educsci15080963": {
-"authors": "Li, X., <strong>Li, B.</strong>, Li, J., &amp; Cho, S.-J.",
-"thumb": "/assets/images/publications/educsci-2025-magic-school.jpg"
-},
-"https://doi.org/10.1007/978-3-031-51447-0_260-1": {
-"authors": "<strong>Li, B.</strong>, &amp; Lowell, V.",
-"thumb": "/assets/images/publications/AI-generation Literacy.png"
-},
-"https://extendedhorizon.com/cscw2026ws-family-ai/files/accepted-papers/01-beyond-individual-ai-literacy.pdf": {
-"authors": "<strong>Li, B.</strong>, &amp; Yang, M."
-},
-"https://doi.org/10.1016/j.caeai.2025.100445": {
-"authors": "<strong>Li, B.</strong>, Tan, L. Y., Wang, C., &amp; Lowell, V.",
-"thumb": "/assets/images/publications/CAEAI 2025_1.png"
-},
-"https://doi.org/10.1016/j.ijaied.2026.100010": {
-"authors": "<strong>Li, B.</strong>, Exter, M., Feng, W., Tang, G., &amp; Xu, K.",
-"thumb": "/assets/images/publications/ijaied-2026-language-educators-prisma.jpg"
-},
-"https://doi.org/10.1016/j.caeai.2024.100266": {
-"authors": "<strong>Li, B.</strong>, Lowell, V., Watson, C., &amp; Wang, C.",
-"thumb": "/assets/images/publications/caeai-2024-chatgpt-first-year.jpg"
-},
-"https://doi.org/10.1016/j.caeai.2025.100393": {
-"authors": "Aslan, S., Alyuz, N., <strong>Li, B.</strong>, Durham, L. M., Shi, M., Sharma, S., &amp; Nachman, L.",
-"thumb": "/assets/images/publications/cps-intel_1.jpg"
-},
-"https://doi.org/10.1007/978-3-031-76293-2_12": {
-"authors": "<strong>Li, B.</strong>, &amp; Lowell, V. L.",
-"thumb": "/assets/images/publications/ticapp.gif"
-},
-"https://doi.org/10.3390/educsci15081004": {
-"authors": "Yang, M., Lovett, N., <strong>Li, B.</strong>, &amp; Hou, Z.",
-"thumb": "/assets/images/publications/educsci-2025-learner-state-portal.jpg"
-},
-"t:learning in the loop moments mindsets and meaning with generative ai": {
-"authors": "<strong>Li, B.</strong>",
-"thumb": "/assets/images/publications/review-learning-in-the-loop-framework.jpg"
-},
-"t:choosing the future of learning assessing preferences for educational gpts": {
-"authors": "Mao, Y., &amp; <strong>Li, B.</strong>"
-},
-"https://doi.org/10.24059/olj.v30iSI2.5691": {
-"authors": "Zhang, Z., <strong>Li, B.</strong>, Xu, Q., Cheng, Z., &amp; West, R. E.",
-"thumb": "/assets/images/publications/olj-2026-srl-meta-funnel.jpg"
-}
-};
-
-function pubMeta(p) {
-  return PUB_META[p.href || ('t:' + String(p.title).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim())] || {};
-}
-
-var VENUE_SHORT = {
-  'System (Elsevier)': 'System',
-  'IEEE Transactions on Learning Technologies': 'IEEE TLT',
-  'TechTrends': 'TechTrends',
-  'International Journal of Computer-Assisted Language Learning and Teaching': 'IJCALLT',
-  'Language Learning & Technology': 'LLT',
-  'Online Learning': 'OLJ',
-  'British Journal of Educational Technology': 'BJET',
-  'Journal of Computing in Higher Education': 'JCHE',
-  'International Journal for Educational Integrity': 'IJEI',
-  'International Journal of Educational Technology in Higher Education': 'IJETHE',
-  'Education and Information Technologies': 'EAIT',
-  'Education + Training': 'E+T',
-  'Languages': 'Languages',
-  'International Journal of Information and Education Technology': 'IJIET',
-  'Education Sciences': 'Educ. Sci.',
-  'Palgrave Encyclopedia': 'Palgrave',
-  'CSCW 2026 Workshop': 'CSCW WS',
-  'Computers and Education: Artificial Intelligence': 'CAEAI',
-  'International Journal of AI in Education': 'IJAIEd',
-  'Springer': 'Springer',
-  'Journal of Computer-Assisted Learning': 'JCAL',
-  'International Journal of Human-Computer Interaction': 'IJHCI'
-};
-
-function showPanel(zone, shouldScroll) {
-  var data = STRANDS[zone];
-  if (!data) return;
-  currentZone = zone;
-  var col = COLORS[zone] || COLORS.a;
-  var isZh = window.blLang && window.blLang.get() === 'zh';
-  var sl = isZh ? STATUS_LABELS_ZH : STATUS_LABELS;
-
-  document.querySelectorAll('.rp-map-hit').forEach(function (el) {
-    el.classList.toggle('rp-map-hit--active', el.getAttribute('data-zone') === zone);
-  });
-
-  var mainZone = zone.length === 1 ? zone : null;
-  document.querySelectorAll('.rp-tab').forEach(function (tab) {
-    tab.className = 'rp-tab';
-    if (mainZone && tab.getAttribute('data-zone') === mainZone) {
-      tab.classList.add('rp-tab--active-' + mainZone);
-    }
-  });
-
-  // Set accent + badge bg colors
-  var panel = document.getElementById('strand-panel');
-  panel.style.setProperty('--sp-accent', col.accent);
-  panel.style.setProperty('--sp-badge-bg', col.bg);
-  panel.style.setProperty('--sp-dot', col.bg.replace(/0\.13\)$/, '1)'));
-
-  // Update header: eyebrow dot + label, description
-  var meta = (isZh && data.meta_zh) ? data.meta_zh : data.meta;
-  var desc = (isZh && data.desc_zh) ? data.desc_zh : data.desc;
-  document.getElementById('sp-eyebrow').innerHTML =
-    '<span class="sp-head__dot"></span>' + (isZh ? '研究方向' : meta);
-  var titleText = isZh ? meta : (data.title || meta);
-  var titleHtml = escapeText(titleText);
-  if (!isZh && data.hl) titleHtml = titleHtml.replace(escapeText(data.hl), '<span class="hl">' + escapeText(data.hl) + '</span>');
-  document.getElementById('sp-title').innerHTML = titleHtml;
-  document.getElementById('sp-desc').textContent = desc;
-
-  // Paper cards grid
-  var html = '';
-  var papersLabel = isZh ? '论文' : 'Selected papers';
-  var projectsLabel = isZh ? '相关项目' : 'Related projects';
-  var viewLabel = isZh ? '查看项目 →' : 'View project →';
-  var readLabel = isZh ? '→ 阅读论文' : '→ Read paper';
-  var learnLabel = isZh ? '→ 了解更多' : '→ Learn more';
-
-  if (data.papers && data.papers.length) {
-    html += '<p class="sp-section-label">' + papersLabel + '</p><ul class="sp-papers">';
-    var papers = data.papers.slice().sort(function (x, y) {
-      return (Number(y.year) || 0) - (Number(x.year) || 0);
-    });
-    papers.forEach(function (p) {
-      var shortV = VENUE_SHORT[p.venue] || p.venue || '';
-      var pending = p.status && p.status !== 'published';
-      var pm = pubMeta(p);
-      html += '<li class="sp-paper">';
-      html += pm.thumb
-        ? '<div class="sp-paper__fig"><img src="' + encodeURI(pm.thumb) + '" alt="" loading="lazy"></div>'
-        : '<div class="sp-paper__fig sp-paper__fig--empty" aria-hidden="true"></div>';
-      html += '<div class="sp-paper__body">';
-      html += p.href
-        ? '<a class="sp-paper__title" href="' + p.href + '" target="_blank" rel="noopener">' + p.title + '</a>'
-        : '<span class="sp-paper__title">' + p.title + '</span>';
-      if (pm.authors) html += '<span class="sp-paper__authors">' + pm.authors + '</span>';
-      html += '<div class="sp-paper__line">';
-      html += '<span class="sp-venue-badge' + (pending ? ' sp-venue-badge--pending' : '') + '">' + escapeText(shortV) + (p.year ? ' ' + p.year : '') + '</span>';
-      if (p.venue && shortV !== p.venue) html += '<span class="sp-paper__venue">' + p.venue + '</span>';
-      if (p.href) html += '<a class="sp-tag" href="' + p.href + '" target="_blank" rel="noopener">' + (p.href.indexOf('https://doi.org/') === 0 ? 'DOI ↗' : 'Paper ↗') + '</a>';
-      if (pending) html += '<span class="sp-tag sp-tag--status">' + (sl[p.status] || p.status) + '</span>';
-      html += '</div></div></li>';
-    });
-    html += '</ul>';
-  }
-
-  if (data.projects && data.projects.length) {
-    html += '<p class="sp-section-label">' + projectsLabel + '</p><div class="sp-projects">';
-    data.projects.forEach(function (p) {
-      html += '<a class="sp-project" href="' + p.href + '">';
-      if (p.thumb) {
-        html += '<div class="sp-project__thumb"><img src="' + p.thumb + '" alt="' + p.title + '" loading="lazy"></div>';
-      } else {
-        html += '<div class="sp-project__thumb sp-project__thumb--empty"></div>';
-      }
-      html += '<div class="sp-project__body">';
-      html += '<span class="sp-project__kind">' + (/^Dissertation/.test(p.title) ? (isZh ? '博士论文' : 'Dissertation') : (isZh ? '设计项目' : 'Design project')) + '</span>';
-      html += '<span class="sp-project__title">' + p.title.replace(/^Dissertation:\s*/, '').replace(/\s+—\s+/, ': ') + '</span>';
-      html += '<span class="sp-project__arrow">' + viewLabel + '</span>';
-      html += '</div></a>';
-    });
-    html += '</div>';
-  }
-
-  // A — fade transition
-  var contentEl = document.getElementById('sp-content');
-  contentEl.classList.add('sp-fading');
-  setTimeout(function () {
-    contentEl.innerHTML = html;
-    contentEl.classList.remove('sp-fading');
-  }, 160);
-
-  if (shouldScroll) {
-    setTimeout(function () {
-      document.getElementById('strand-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 90);
-  }
-}
-
-document.addEventListener('bl-lang-change', function () {
-  showPanel(currentZone);
-});
-
-window.showPanel = showPanel;
-
-// Wire rail nav links to also call showPanel
-var NAV_ZONE_MAP = { '#strand-a': 'a', '#strand-b': 'b', '#strand-c': 'c', '#strand-d': 'd' };
-document.addEventListener('DOMContentLoaded', function () {
-  // Read hash to activate the right strand (e.g. from homepage venn click)
-  var hash = window.location.hash; // e.g. '#strand-a'
-  var initialZone = (hash && NAV_ZONE_MAP[hash]) ? NAV_ZONE_MAP[hash] : 'a';
-  showPanel(initialZone);
-
-  document.querySelectorAll('.page-section-nav__link').forEach(function (link) {
-    var zone = NAV_ZONE_MAP[link.getAttribute('href')];
-    if (zone) link.addEventListener('click', function () { showPanel(zone); });
-  });
-});
-
+(function(){
+var d=JSON.parse(document.getElementById('citation-map-data').textContent||'null');if(!d||!d.countries||!d.countries.length){document.getElementById('citation-reach').hidden=true;return}
+var $=function(s){return document.querySelector(s)},NS='http://www.w3.org/2000/svg',zh=function(){return !!document.querySelector('.lang-zh:not([hidden])')},two=function(e,z){var h=zh();return '<span class="lang-en"'+(h?' hidden':'')+'>'+e+'</span><span class="lang-zh"'+(h?'':' hidden')+'>'+z+'</span>'};
+var dn;try{dn=new Intl.DisplayNames(['zh-Hans'],{type:'region',style:'short'})}catch(e){}
+var cn=function(c){try{return dn.of(c.code)}catch(e){return c.name}},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+/* Equal Earth projection, matching the outline above */
+var pr=function(lon,lat){var r=Math.PI/180,x=((lon-10+540)%360-180)*r,m=Math.sqrt(3)/2,t=Math.asin(m*Math.sin(lat*r)),q=t*t,k=q*q*q,A=1.340264,B=-.081106,C=.000893,D=.003796;return[500+182.514789*x*Math.cos(t)/(m*(A+3*B*q+k*(7*C+9*D*q))),453-182.514789*t*(A+B*q+k*(C+D*q))]};
+var home=pr(-86.9,40.4),P={};
+var PAP=[['10.1016/j.caeai.2024.100266','First year of ChatGPT','ChatGPT 第一年综述'],['10.1109/tlt.2024.3386098','Self-directed learning model','自主学习模型'],['10.1016/j.caeai.2025.100445','Two years of GenAI','GenAI 两年综述'],['10.1111/bjet.13588','Nontraditional students','非传统学生'],['10.1016/j.caeai.2025.100393','Children and an AI peer','儿童与 AI 同伴']].filter(function(p){return (d.papers||[]).some(function(x){return x.doi.toLowerCase()===p[0]&&x.top_countries.length})});
+$('#ra-me').innerHTML='<g fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" transform="translate('+home[0]+' '+home[1]+')"><path d="M-9 13V-10Q-9-23 0-23Q9-23 9-10V13Z"/><path d="M-4 13V22M4 13V22M9-6L15-11" fill="none"/><circle cx="4" cy="-13" r="1.2" fill="#111"/><text y="42" text-anchor="middle" font-size="'+($('#ra-mapsvg').clientWidth<620?30:20)+'" fill="#111" stroke="none">Purdue</text></g>';
+var list=d.countries.slice().sort(function(a,b){return b.count-a.count}),nar=$('#ra-mapsvg').clientWidth<620,Z=nar?1.35:.95,top=list.slice(0,nar?3:6).map(function(c){return c.code}),mx=list[0].count;
+list.forEach(function(c){var p=pr(c.longitude,c.latitude),q=document.createElementNS(NS,'path'),dx=p[0]-home[0],lift=Math.min(130,Math.abs(dx)*.2+16),hx=home[0]+15,hy=home[1]-11;q.setAttribute('class','ra-cord');q.setAttribute('d','M'+hx+' '+hy+'Q'+(hx+p[0])/2+' '+(Math.min(hy,p[1])-lift)+' '+p[0]+' '+p[1]);$('#ra-cords').appendChild(q);
+var g=document.createElementNS(NS,'g');g.setAttribute('class','ra-kt');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',c.name);g.setAttribute('transform','translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')');$('#ra-kts').appendChild(g);
+c.g=g;c.q=q;P[c.code]=c;var on=function(){hot(c)},no=function(){hot(null)};g.addEventListener('mouseenter',on);g.addEventListener('mouseleave',no);g.addEventListener('focus',on);g.addEventListener('blur',no);g.addEventListener('click',on)});
+var size=function(c,n,m,lab){var h=Math.max(4.8,27*Math.sqrt(n/m))*Z,w=h*.68,t=h>11?'<path d="M0 '+h+'q'+-h*.3+' '+h*.34+' '+h*.05+' '+h*.7+'q'+h*.32+' '+h*.34+' 0 '+h*.62+'" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round"/>':'';
+c.g.innerHTML='<circle r="'+Math.max(11,h)+'" fill="transparent"/><g class="s">'+t+'<path d="M0 '+-h+'L'+w+' 0L0 '+h+'L'+-w+' 0Z" fill="#fff" stroke="#111" stroke-width="'+(h<10?.9:1.4)+'" stroke-linejoin="round"/><path d="M0 '+-h+'L'+w+' 0H0Z" fill="#f97316"/>'+(h>9?'<path d="M0 '+-h+'V'+h+'M'+-w+' 0H'+w+'" stroke="#111" stroke-width="1"/>':'')+'</g>'+(lab?'<text x="'+(c.code==='HK'?w+4:0)+'" y="'+(c.code==='HK'?6:c.code==='ID'?h*1.9+20*Z:-h-6)+'" text-anchor="'+(c.code==='HK'?'start':'middle')+'" font-size="'+(nar?32:21)+'">'+esc(zh()?cn(c):c.name)+'</text>':'')};
+var cur='',vals={};
+var base=function(){var names=function(f){return Object.keys(vals).slice(0,3).map(function(k){return f(P[k]||{name:k})})},e=names(function(c){return c.name=== 'United States'||c.name==='United Kingdom'?'the '+c.name:c.name}),z=names(cn);
+return cur?two('This paper is cited most in '+e[0]+', '+e[1]+', and '+e[2]+'. The map shows its top places.','这篇论文在'+z.join('、')+'被引用得最多。地图显示引用最多的几个地方。'):two('So far it has traveled most to '+e[0]+', '+e[1]+', and '+e[2]+'.','到目前为止，去得最多的是'+z.join('、')+'。')};
+var hot=function(c){var s=$('#ra-mapsvg');s.classList.toggle('hot',!!c);list.forEach(function(x){x.g.classList.toggle('on',x===c);x.q.classList.toggle('on',x===c)});if(!c){$('#ra-tell').innerHTML=base();return}var n=vals[c.code]||0;$('#ra-kts').contains(c.g);$('#ra-tell').innerHTML=two(esc(c.name)+': '+n+' citing '+(n===1?'work':'works'),esc(cn(c))+'：'+n+' 篇引用')};
+var draw=function(k){cur=k;vals={};var src=k?(d.papers.filter(function(p){return p.doi.toLowerCase()===k})[0].top_countries):list;src.slice().sort(function(a,b){return b.count-a.count}).forEach(function(c){vals[c.code]=c.count});var m=Math.max.apply(null,src.map(function(c){return c.count}));list.forEach(function(c){var n=vals[c.code],o=!n;c.g.classList.toggle('off',o);c.q.classList.toggle('off',o);c.g.setAttribute('tabindex',o?-1:0);if(n)size(c,n,m,k?true:top.indexOf(c.code)>=0)});document.querySelectorAll('#ra-mf button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===k)});hot(null)};
+$('#ra-mf').innerHTML=[['','All the work','全部研究']].concat(PAP).map(function(p){return '<button type="button" data-p="'+p[0]+'">'+two(p[1],p[2])+'</button>'}).join('');
+document.querySelectorAll('#ra-mf button').forEach(function(b){b.onclick=function(){draw(b.dataset.p)}});
+$('#ra-places').innerHTML=two(list.map(function(c){return esc(c.name)+' '+c.count}).join(' · '),list.map(function(c){return esc(cn(c))+' '+c.count}).join(' · '));
+var dt=new Date(d.generated_at),mo={year:'numeric',month:'long',timeZone:'America/Indiana/Indianapolis'};
+$('#ra-src').innerHTML=two(d.citation_count+' citing works in OpenAlex, '+dt.toLocaleDateString('en-US',mo)+'. Places come from the citing authors’ institutions, so one work can count in more than one. Up to '+d.max_citing_per_source+' citing works are sampled per paper. This is not a Google Scholar count.','OpenAlex 收录的 '+d.citation_count+' 篇引用文献，'+dt.toLocaleDateString('zh-CN',mo)+'。地点依据引用作者所在机构，同一篇可能计入多个地方。每篇论文最多抽取 '+d.max_citing_per_source+' 篇引用。与 Google Scholar 的总数不同。');
+draw('');
+new MutationObserver(function(){draw(cur)}).observe(document.querySelector('#citation-reach .lang-zh'),{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
-
-<script>
-(function () {
-  var root = document.querySelector('[data-citation-map]');
-  if (!root) return;
-
-  function escapeHtml(value) {
-    return String(value == null ? '' : value)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
-  }
-
-  function project(lon, lat) {
-    return {
-      x: ((Number(lon) + 180) / 360) * 920,
-      y: ((75 - Number(lat)) / 130) * 290 + 20
-    };
-  }
-
-  // Land mask: 2.4-degree grid sampled from Natural Earth 50m land (world-atlas).
-  var LAND = {"step":2.4,"lat0":72,"lon0":-169.2,"cols":146,"rows":["00001fe63f00fff80000000c08fffff878000","1ff84bf399c0bff80000f000dbffffffffd78","1ffffffff8787f800007ff5ffbffffffffffc","3ffffffffbf07c07800f7effffffffffffff4","3fffffff08203800003cffffffffffffffefc","5ecfffff01c00800007e0ffffffffffffe200","0500ffff01f80000040c7fffffffffff80e00","1001fffff1fc00000410ffffffffffff00c00","00003ffffbff0000177fffffffffffffe0800","00003ffffffc000004ffffffffffffffe0000","00001fffffe3800007ffffffffffffff80000","00001ffffffc000001f7e5e7ffffffff00000","00001fffffc000001f5be0effffffffe70000","00001fffff8000001e259ff3ffffffb840000","00000fffff0000001e00bfe7ffffff1840000","00000ffffe00000001e003ffffffff88c0000","000003fffc0000000fe003ffffffff8700000","000000fff80000001ffdd7ffffffffc400000","000001fe000000003ffffbefffffffc000000","000000fc040000007ffffbf1ffffff8000000","0000003c00000000fffffdfe1fffff4000000","0000001c0a000000fffffdff0fe7fc0000000","0000001e60400000fffffefe07c3e80000000","00000007c0000000fffffe780382f04000000","0000000070000000ffffff600300f04000000","0000000010000000ffffff800300b00000000","0000000009f800007ffffff00180000000000","0000000001fe00003ffffff00080801000000","0000000001ff8000105fffe00001410000000","0000000003ffc000001fffc00000c70800000","0000000003ffc000001fff800000470000000","0000000007fff000001fff000000675080000","0000000007fffe00000ffe0000002000f0000","0000000003ffff00000ffe0000001c0070800","0000000003ffff000007ff000000000008000","0000000001fffe000007ff000000000220000","0000000001fffe00000fff100000000720000","00000000007ffe00000ffe700000001fb0004","00000000003ffc00000ffc600000003ff0000","00000000003ffc000007fc60000001fff8000","00000000003ff0000007fc60000003fffc000","00000000003fe0000007f800000003fffe000","00000000007fe0000003f000000001fffe000","00000000007f80000003f000000001fffe000","00000000007f80000001c000000001e1fc000","00000000007e000000000000000000007c010","0000000000fe0000000000000000000020008","0000000000f80000000000000000000010000","0000000000700000000000000000000000020","0000000000e00000000000000000000000040","0000000000f00000000000000000000000000","0000000000c00000000000000000000000000","0000000000800000000000000000000000000","0000000000200000000000000000000000000"]};
-
-  function renderLandDots() {
-    var dots = [];
-    LAND.rows.forEach(function (hex, r) {
-      var lat = LAND.lat0 - r * LAND.step;
-      for (var c = 0; c < LAND.cols; c++) {
-        var nibble = parseInt(hex.charAt(c >> 2), 16);
-        if (!(nibble & (8 >> (c & 3)))) continue;
-        var point = project(LAND.lon0 + c * LAND.step, lat);
-        dots.push('<circle class="citation-land-dot" cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="1.45"/>');
-      }
-    });
-    return dots.join('');
-  }
-
-  function dotClass() {
-    return 'citation-dot';
-  }
-
-  function renderMap(data) {
-    var canvas = root.querySelector('[data-citation-map-canvas]');
-    var countries = Array.isArray(data.countries) ? data.countries : [];
-    if (!countries.length) {
-      canvas.innerHTML = '<div class="citation-map__empty">Citation geography data will appear here after the OpenAlex update script runs.</div>';
-      return;
-    }
-
-    var maxCount = countries.reduce(function (max, country) {
-      return Math.max(max, Number(country.count) || 0);
-    }, 1);
-
-    var dots = countries.slice().reverse().map(function (country) {
-      var point = project(country.longitude, country.latitude);
-      var radius = 3 + Math.sqrt((Number(country.count) || 1) / maxCount) * 19;
-      return '<g><circle class="citation-dot" cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="' + radius.toFixed(1) + '">' +
-        '<title>' + escapeHtml(country.name + ': ' + country.count) + '</title></circle>' +
-        '<circle class="citation-dot-core" cx="' + point.x.toFixed(1) + '" cy="' + point.y.toFixed(1) + '" r="1.8"/></g>';
-    }).join('');
-    var labels = countries.slice(0, 6).map(function (country) {
-      var point = project(country.longitude, country.latitude);
-      var radius = 3 + Math.sqrt((Number(country.count) || 1) / maxCount) * 19;
-      var right = point.x > 800;
-      var x = right ? point.x - radius - 6 : point.x + radius + 6;
-      return '<text class="citation-country-label" x="' + x.toFixed(1) + '" y="' + (point.y + 4).toFixed(1) + '" text-anchor="' + (right ? 'end' : 'start') + '">' +
-        escapeHtml(country.code) + ' <tspan class="citation-country-count">' + escapeHtml(country.count) + '</tspan></text>';
-    }).join('');
-
-    canvas.innerHTML =
-      '<svg viewBox="0 0 920 330" role="img" aria-label="Citation geography map">' +
-      '<rect width="920" height="330" fill="transparent"/>' +
-      '<g>' + renderLandDots() + '</g>' +
-      '<g>' + dots + labels + '</g></svg>';
-  }
-
-  function renderList(selector, items, formatter, emptyText) {
-    var el = root.querySelector(selector);
-    if (!el) return;
-    if (!items || !items.length) {
-      el.innerHTML = '<li>' + escapeHtml(emptyText) + '</li>';
-      return;
-    }
-    el.innerHTML = items.map(function (item) {
-      return '<li>' + formatter(item) + '</li>';
-    }).join('');
-  }
-
-  function formatDate(value) {
-    var date = new Date(value);
-    if (Number.isNaN(date.getTime())) return value;
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  }
-
-  function render(data) {
-    root.querySelector('[data-citation-count]').textContent = data.citation_count || 0;
-    renderMap(data);
-
-    var topCountries = (data.countries || []).slice(0, 8);
-    var topMax = topCountries.reduce(function (m, c) { return Math.max(m, Number(c.count) || 0); }, 1);
-    var countryCountEl = root.querySelector('[data-citation-country-count]');
-    if (countryCountEl) countryCountEl.textContent = (data.countries || []).length;
-    var rank = 0;
-    renderList('[data-citation-countries]', topCountries, function (country) {
-      rank += 1;
-      var pct = Math.max(4, Math.round((Number(country.count) || 0) / topMax * 100));
-      return '<span class="citation-rank">' + (rank < 10 ? '0' : '') + rank + '</span>' +
-        '<span>' + escapeHtml(country.name) + '</span>' +
-        '<span class="citation-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
-        '<span class="citation-count">' + escapeHtml(country.count) + '</span>';
-    }, 'Waiting for citation data.');
-
-    var caption = root.querySelector('[data-citation-caption]');
-    if (caption && data.generated_at) {
-      caption.innerHTML = '<b>Figure 2.</b> Citing works by the country of citing authors\' institutions. Circle area is proportional to the number of citing works. Source: OpenAlex DOI-linked records as of ' +
-        escapeHtml(formatDate(data.generated_at)) + '; not equivalent to Google Scholar counts, and works without usable country metadata are excluded.';
-    }
-    var generated = root.querySelector('[data-citation-generated]');
-    if (generated && data.generated_at) {
-      var sampleLimit = Number(data.max_citing_per_source);
-      var sampleNote = sampleLimit > 0 ? ' Up to ' + sampleLimit + ' citing works are sampled per source publication.' : '';
-      generated.textContent = 'Source: OpenAlex. Last updated ' + formatDate(data.generated_at) +
-        '. This map is based on DOI-linked records and does not represent total Google Scholar citations.' + sampleNote + ' Country counts use citing author institutional country metadata and exclude works without usable country information.';
-    }
-  }
-
-  function inlineData() {
-    var el = document.getElementById('citation-map-data');
-    if (!el || !el.textContent.trim()) return null;
-    try {
-      return JSON.parse(el.textContent);
-    } catch (error) {
-      return null;
-    }
-  }
-
-  var embedded = inlineData();
-  if (embedded && embedded.countries && embedded.countries.length) {
-    render(embedded);
-    return;
-  }
-
-  fetch('/assets/data/citation-map.json', { cache: 'no-store' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('Citation data not available');
-      return response.json();
-    })
-    .then(render)
-    .catch(function () {
-      render({ source_count: 0, citation_count: 0, countries: [], papers: [], selected_citing_works: [] });
-    });
-})();
-</script>
+{:/nomarkdown}
