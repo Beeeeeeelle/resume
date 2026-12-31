@@ -1,7 +1,4 @@
 ---
-# You don’t need to edit this file, it’s empty on purpose.
-# Edit theme’s home layout instead if you wanna make some changes
-# See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
 layout: home
 author_profile: true
 classes: wide
@@ -9,802 +6,167 @@ custom_js:
   - /assets/js/lightbox.js
   - /assets/js/mobile-nav.js
 ---
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=LXGW+WenKai+TC:wght@700&family=Lora:wght@400..700&display=swap">
 <style>
-.bio-kw {
-  background: rgba(42, 122, 226, 0.11);
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-weight: 500;
-  color: #1a3a6e;
-}
-.bio-em {
-  padding: 0 2px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, transparent 58%, rgba(224, 90, 43, 0.16) 58%);
-  font-weight: 600;
-  color: #5b4432;
-  font-style: normal;
-}
-.home-initiative {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px;
-  gap: 24px;
-  align-items: stretch;
-  margin: 22px 0 26px;
-  padding: 17px 0 15px;
-  border-top: 1px solid rgba(17, 24, 39, 0.82);
-  border-bottom: 1px solid rgba(17, 24, 39, 0.3);
-  background: #fff;
-}
-.home-initiative::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 92px;
-  height: 2px;
-  background: #e05a2b;
-}
-.home-initiative[hidden] {
-  display: none;
-}
-.home-initiative__content {
-  position: relative;
-  z-index: 2;
-  align-self: center;
-  min-width: 0;
-  padding-left: 2px;
-}
-.home-initiative__heading {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 7px 11px;
-  margin: 0 0 7px;
-  color: #181818;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-.home-initiative__title {
-  padding: 0 2px;
-  background: linear-gradient(180deg, transparent 68%, rgba(224, 90, 43, 0.2) 68%);
-}
-.home-initiative__status {
-  color: #376cba;
-  font-family: "Segoe Print", "Bradley Hand", cursive;
-  font-size: 10.5px;
-  font-weight: 600;
-  font-style: italic;
-  line-height: 1.45;
-  transform: rotate(-1deg);
-}
-.home-initiative__copy {
-  margin: 0 0 9px;
-  max-width: 68ch;
-  color: #4e5865;
-  font-size: 13px;
-  line-height: 1.62;
-}
-.home-initiative__footer {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 7px 16px;
-}
-.home-initiative__action {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 1px 1px 2px;
-  color: #1f2937;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.35;
-  text-decoration: underline;
-  text-decoration-color: rgba(224, 90, 43, 0.78);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  white-space: nowrap;
-  transition: color 0.18s ease, text-decoration-color 0.18s ease;
-}
-.home-initiative__action::after {
-  content: "→";
-  color: #e05a2b;
-  font-size: 15px;
-  font-weight: 500;
-  transition: transform 0.18s ease;
-}
-.home-initiative__action:hover,
-.home-initiative__action:focus-visible {
-  color: #274f84;
-  text-decoration-color: #e05a2b;
-}
-.home-initiative__action:hover::after,
-.home-initiative__action:focus-visible::after {
-  transform: translateX(3px);
-}
-.home-initiative__note {
-  color: #376cba;
-  font-family: "Segoe Print", "Bradley Hand", cursive;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.4;
-  transform: rotate(-1deg);
-}
-.home-initiative__media {
-  position: relative;
-  z-index: 2;
-  overflow: hidden;
-  min-height: 116px;
-  background: #f3f1ed;
-}
-.home-initiative__media img {
-  width: 100%;
-  height: 100%;
-  min-height: 116px;
-  object-fit: cover;
-  object-position: 58% center;
-  display: block;
-  filter: saturate(0.9) contrast(1.02);
-  transition: filter 600ms cubic-bezier(.16,1,.3,1), transform 600ms cubic-bezier(.16,1,.3,1);
-}
-.home-initiative__media:hover img,
-.home-initiative__media:focus-visible img {
-  filter: saturate(1) contrast(1.02);
-  transform: scale(1.025);
-}
-@media (max-width: 620px) {
-  .home-initiative {
-    grid-template-columns: 1fr;
-    gap: 15px;
-    padding: 15px 0 14px;
-  }
-  .home-initiative__heading {
-    gap: 5px 8px;
-  }
-  .home-initiative__copy {
-    font-size: 12.5px;
-  }
-  .home-initiative__footer {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .home-initiative__media,
-  .home-initiative__media img {
-    min-height: 150px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-initiative__media img {
-    transition: none;
-  }
-}
-.home-hero {
-  position: relative;
-  display: inline-block;
-  max-width: max-content;
-  padding: 4px 0 16px;
-}
-.home-intro {
-  position: relative;
-}
-.home-hero__headline {
-  margin: 0;
-  position: relative;
-  z-index: 2;
-  white-space: nowrap;
-}
-.home-hero__proof {
-  position: absolute;
-  left: calc(100% + 18px);
-  top: -26px;
-  width: 430px;
-  height: 112px;
-  pointer-events: none;
-  z-index: 1;
-}
-.home-hero__tag {
-  --proof-accent: #7b9cc8;
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border: 1px solid rgba(220, 227, 237, 0.95);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
-  color: #172033;
-  font-family: "Segoe Print", "Bradley Hand", "Kaiti SC", "STKaiti", cursive;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0;
-  text-decoration: none;
-  white-space: nowrap;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate3d(0, 12px, 0) scale(0.96) rotate(var(--r, 0deg));
-  transition:
-    opacity 0.22s ease,
-    transform 0.28s ease,
-    border-color 0.18s ease,
-    box-shadow 0.18s ease,
-    background 0.18s ease;
-  transition-delay: var(--delay, 0ms);
-}
-.home-hero__tag::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--proof-accent);
-  flex-shrink: 0;
-}
-.home-hero__tag:hover,
-.home-hero__tag:focus-visible {
-  border-color: rgba(197, 208, 223, 0.95);
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.1);
-}
-.home-hero__tag--blue { --proof-accent: #7b9cc8; }
-.home-hero__tag--gold { --proof-accent: #d1a760; }
-.home-hero__tag--rose { --proof-accent: #c8868e; }
-.home-hero__tag--green { --proof-accent: #82b896; }
-.home-intro:hover .home-hero__tag,
-.home-intro:focus-within .home-hero__tag {
-  pointer-events: auto;
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1) rotate(var(--r, 0deg));
-}
-@media (max-width: 1180px) {
-  .home-hero__proof {
-    left: calc(100% + 12px);
-    width: 360px;
-  }
-}
-@media (max-width: 860px), (hover: none), (pointer: coarse) {
-  .home-hero {
-    display: block;
-    max-width: 100%;
-    padding-bottom: 10px;
-  }
-  .home-hero__headline {
-    font-size: clamp(15px, 4.9vw, 28px);
-  }
-  .home-hero__proof {
-    display: none;
-  }
-}
-.home-mobile-map {
-  display: none;
-}
-.home-desktop-venn {
-  display: block;
-}
-@media (max-width: 860px), (hover: none), (pointer: coarse) {
-  .home-desktop-venn {
-    display: none;
-  }
-  .home-mobile-map {
-    display: block;
-    margin: 22px 0 30px;
-  }
-  .home-mobile-map__link {
-    display: block;
-    text-decoration: none;
-  }
-  .home-mobile-map img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .home-mobile-map figcaption {
-    margin-top: 8px;
-    color: #7a8592;
-    font-size: 12px;
-    line-height: 1.45;
-  }
-}
-.home-methods {
-  margin: 24px 0 42px;
-  padding: 18px 20px 20px;
-  border: 1px solid #e8edf5;
-  border-radius: 18px;
-  background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
-}
-.home-methods__eyebrow {
-  margin: 0 0 6px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8b95a7;
-}
-.home-methods__intro {
-  margin: 0 0 16px;
-  max-width: 760px;
-  font-size: 13.5px;
-  line-height: 1.75;
-  color: #5f6b7c;
-}
-.home-methods__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-@media (max-width: 560px) {
-  .home-methods__grid { grid-template-columns: 1fr; }
-}
-.home-methods__card {
-  padding: 14px 16px 14px 14px;
-  border-radius: 14px;
-  border: 1px solid #e7ecf3;
-  background: #fff;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.home-methods__card:hover {
-  border-color: #d0d8ea;
-  box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-}
-.home-methods__card-main { flex: 1; min-width: 0; }
-.home-methods__card-title {
-  margin: 0 0 5px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #172033;
-}
-.home-methods__card-copy {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: #607084;
-}
-@keyframes mth-badge-bounce {
-  0%   { transform: scale(1); }
-  38%  { transform: scale(1.32); }
-  65%  { transform: scale(0.88); }
-  82%  { transform: scale(1.1); }
-  100% { transform: scale(1); }
-}
-.home-methods__badge {
-  flex-shrink: 0;
-  margin-top: 1px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #f0f4fc;
-  border: 1.5px solid #d4ddf5;
-  color: #4a6db5;
-  font-size: 11.5px;
-  font-weight: 700;
-  font-family: system-ui,-apple-system,'Segoe UI',sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.18s, border-color 0.18s, transform 0.18s, box-shadow 0.18s;
-  user-select: none;
-}
-/* Plan 1: bounce once on scroll-in */
-.home-methods__card.is-visible .home-methods__badge {
-  animation: mth-badge-bounce 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-  animation-delay: 0.28s;
-}
-.home-methods__card.is-visible:nth-child(2) .home-methods__badge { animation-delay: 0.40s; }
-.home-methods__card.is-visible:nth-child(3) .home-methods__badge { animation-delay: 0.52s; }
-.home-methods__card.is-visible:nth-child(4) .home-methods__badge { animation-delay: 0.64s; }
-@media (prefers-reduced-motion: reduce) {
-  .home-methods__card.is-visible .home-methods__badge { animation: none; }
-}
-/* Plan 2: card hover lifts the badge */
-.home-methods__card:hover .home-methods__badge {
-  background: #dce6f8;
-  border-color: #7b9cc8;
-  transform: translateY(-2px) scale(1.18);
-  box-shadow: 0 3px 8px rgba(123,156,200,0.28);
-}
-.home-methods__badge:hover {
-  background: #dce6f8;
-  border-color: #7b9cc8;
-  transform: translateY(-2px) scale(1.22);
-  box-shadow: 0 3px 8px rgba(123,156,200,0.28);
-}
-/* Method papers popover */
-#mth-popover {
-  position: fixed;
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 10px;
-  padding: 10px 14px 12px;
-  width: 310px;
-  font-size: 13px;
-  line-height: 1.5;
-  pointer-events: auto;
-  display: none;
-  box-shadow: 0 6px 24px rgba(0,0,0,0.11);
-  z-index: 998;
-  font-family: system-ui,-apple-system,'Segoe UI',sans-serif;
-}
-.mth-pop-head {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #8b95a7;
-  margin-bottom: 8px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid #f0f0f0;
-}
-.mth-pop-item {
-  padding: 7px 0;
-  border-bottom: 1px solid #f5f5f5;
-}
-.mth-pop-item:last-child { border-bottom: none; padding-bottom: 0; }
-.mth-pop-title { font-weight: 600; font-size: 12px; color: #1a1a1a; line-height: 1.4; margin-bottom: 3px; }
-.mth-pop-venue { font-style: italic; color: #888; font-size: 11px; }
-.mth-pop-meta { margin-top: 4px; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-.mth-pop-badge { font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 10px; }
-.mth-pop-year { background: #f0f0f0; color: #555; }
-.mth-pop-s-published { background: #e8f5e9; color: #2e7d32; }
-.mth-pop-s-accepted  { background: #e3f2fd; color: #1565c0; }
-.mth-pop-s-in-press  { background: #e0f7fa; color: #006064; }
-.mth-pop-s-review    { background: #fff3e0; color: #e65100; }
-.mth-pop-s-progress  { background: #f3e5f5; color: #6a1b9a; }
-.mth-pop-link { font-size: 11px; color: #5a7fc0; font-weight: 600; text-decoration: none; margin-left: auto; white-space: nowrap; }
-.mth-pop-link:hover { text-decoration: underline; }
-.home-typewriter {
-  position: relative;
-  display: inline;
-}
-.home-typewriter--typing::after,
-.home-typewriter--done::after {
-  content: "";
-  display: inline-block;
-  width: 0.09em;
-  height: 0.88em;
-  margin-left: 0.12em;
-  border-radius: 999px;
-  background: rgba(224, 90, 43, 0.92);
-  vertical-align: -0.08em;
-}
-.home-typewriter--typing::after {
-  animation: home-caret-blink 0.82s steps(1, end) infinite;
-}
-.home-typewriter--done::after {
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-@keyframes home-caret-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-</style>
-<div class="home-intro" data-reveal>
-<div class="home-hero">
-  <h1 class="home-hero__headline">
-   <span class="home-typewriter" data-text="AI in Learning, Humans in Charge.">AI in Learning, Humans in Charge.</span>
-  </h1>
-  <div class="home-hero__proof" aria-label="Selected research themes, affiliations, and recognition">
-    <a class="home-hero__tag home-hero__tag--green" href="/research/" style="--x: 0%; --y: 0px; --r: 3deg; --delay: 0ms;">
-      <span class="lang-en">Generative AI</span><span class="lang-zh" hidden>生成式 AI</span>
-    </a>
-    <a class="home-hero__tag home-hero__tag--rose" href="/projects/cps-ai-environments/" style="--x: 58%; --y: 4px; --r: 7deg; --delay: 35ms;">
-      <span class="lang-en">Intel Labs</span><span class="lang-zh" hidden>英特尔实验室</span>
-    </a>
-    <a class="home-hero__tag home-hero__tag--blue" href="/research/" style="--x: 8%; --y: 34px; --r: -6deg; --delay: 70ms;">
-      <span class="lang-en">Learner Agency</span><span class="lang-zh" hidden>学习者能动性</span>
-    </a>
-    <a class="home-hero__tag home-hero__tag--green" href="/publications/" style="--x: 58%; --y: 36px; --r: -3deg; --delay: 105ms;">
-      <span class="lang-en">AECT Award</span><span class="lang-zh" hidden>AECT 奖项</span>
-    </a>
-    <a class="home-hero__tag home-hero__tag--rose" href="/publications/" style="--x: 0%; --y: 68px; --r: 4deg; --delay: 140ms;">
-      <span class="lang-en">PA-SDA Scale</span><span class="lang-zh" hidden>PA-SDA 量表</span>
-    </a>
-    <a class="home-hero__tag home-hero__tag--blue" href="/projects/petechat/" style="--x: 46%; --y: 68px; --r: -4deg; --delay: 175ms;">
-      <span class="lang-en">PeteGPT / WDEA</span><span class="lang-zh" hidden>PeteGPT / WDEA</span>
-    </a>
-  </div>
-</div>
-<p class="lang-en">
- I earned my Ph.D. in
- <a href="https://education.purdue.edu/graduate-students/prospective-students/graduate-programs/learning-design-technology/">
-  Learning Design and Technology
- </a>
- from Purdue University, where I was co-advised by
- <a href="https://scholar.google.com/citations?user=xSX2cwkAAAAJ&amp;hl=en&amp;oi=ao">
-  Dr. Victoria Lynn Lowell (Walker)
- </a>
- and
- <a href="https://scholar.google.com/citations?hl=en&amp;user=f8J04qAAAAAJ">
-  Dr. Marisa Exter
- </a>. I earned my master’s degree in Instructional Systems Technology at
- <a href="https://education.indiana.edu/programs/instructional-systems-technology.html">
-  Indiana University Bloomington
- </a>, where I was advised by
- <a href="https://scholar.google.com/citations?user=dsdG3ewAAAAJ&amp;hl=en">
-  Dr. Curtis J. Bonk
- </a>.
-</p>
-<p class="lang-en">
-My research focuses on how people learn with, through, and about artificial intelligence. I examine how learners decide which tasks to delegate to generative AI, how AI use influences <span class="bio-kw">reflection and self-regulation</span>, and how AI-enhanced learning environments can preserve <span class="bio-kw">meaningful human agency</span>. My work combines <span class="bio-em">empirical research with design practice</span>: I develop educational tools, translate theory into usable learning designs, and draw on seven years of teaching and program experience at Indiana University Bloomington and Purdue University. Recent work has been recognized with the Global Smart Education Innovation Prize for the PA-SDA Scale (2025), the AECT Outstanding Journal Article Award for <a href="https://community.intel.com/t5/Blogs/Tech-Innovation/Artificial-Intelligence-AI/Intel-Labs-Kid-Space-Conversational-AI-Facilitates-Collaborative/post/1697865" target="_blank" rel="noopener">a collaborative study with Intel Labs</a> on AI-mediated learning (2025), and the AECT Outstanding Research &amp; Theory Division Accepted Proposal Award for my sole-authored <em>Learning in the Loop</em> proposal (2026).
-</p>
-<aside class="home-initiative lang-en" aria-labelledby="ai-in-practice-title">
-  <div class="home-initiative__content">
-    <h2 class="home-initiative__heading" id="ai-in-practice-title"><span class="home-initiative__title">AI in Practice</span> <span class="home-initiative__status">new field notes</span></h2>
-    <p class="home-initiative__copy">I design and lead programs that help educators move from talking about AI to making, testing, and judging it in practice. Current work includes Purdue AI Lunch &amp; Learn, the AI P-12 Conference, and institutional AI resources.</p>
-    <div class="home-initiative__footer">
-      <a class="home-initiative__action" href="/ai-in-practice/">Explore the initiatives</a>
-      <span class="home-initiative__note">workshops &middot; conferences &middot; web strategy</span>
-    </div>
-  </div>
-  <a class="home-initiative__media" href="/ai-in-practice/" aria-label="Explore AI in Practice">
-    <img src="/assets/images/ai-in-practice/lunch-learn/session-01/facilitating-groups.webp" alt="Belle Li facilitating a Purdue AI Lunch and Learn workshop" loading="lazy" data-no-lightbox="true">
-  </a>
-</aside>
-<p class="lang-zh" hidden>
-我于<a href="https://education.purdue.edu/graduate-students/prospective-students/graduate-programs/learning-design-technology/">普渡大学</a>获得学习设计与技术方向博士学位，师从<a href="https://scholar.google.com/citations?user=xSX2cwkAAAAJ&amp;hl=en&amp;oi=ao">Victoria L. Lowell博士</a>和<a href="https://scholar.google.com/citations?hl=en&amp;user=f8J04qAAAAAJ">Marisa Exter博士</a>；此前于<a href="https://education.indiana.edu/programs/instructional-systems-technology.html">印第安纳大学伯明顿分校</a>获得教学系统技术硕士学位，师从<a href="https://scholar.google.com/citations?user=dsdG3ewAAAAJ&amp;hl=en">Curtis J. Bonk博士</a>。
-</p>
-<p class="lang-zh" hidden>
-我的研究聚焦于人们如何与人工智能共同学习、通过人工智能学习，以及学习关于人工智能的知识。我关注学习者如何决定将哪些任务交由生成式人工智能完成，人工智能的使用如何影响<span class="bio-kw">反思与自我调节</span>，以及如何设计能够保留<span class="bio-kw">有意义的人类能动性</span>的人工智能增强学习环境。我的工作连接<span class="bio-em">实证研究与设计实践</span>：我开发教育工具，将理论转化为可实施的学习设计，并将自己在印第安纳大学伯明顿分校和普渡大学七年的教学与项目经验融入研究与设计之中。近期，我的研究成果获得多项认可：PA-SDA量表荣获全球智慧教育创新奖（2025）；与英特尔实验室合作开展的<a href="https://community.intel.com/t5/Blogs/Tech-Innovation/Artificial-Intelligence-AI/Intel-Labs-Kid-Space-Conversational-AI-Facilitates-Collaborative/post/1697865" target="_blank" rel="noopener">AI辅助协作学习研究</a>获得AECT杰出期刊论文奖（2025）；我的独作提案<em>Learning in the Loop</em>获得AECT Outstanding Research &amp; Theory Division Accepted Proposal Award（2026）。
-</p>
-<aside class="home-initiative lang-zh" aria-labelledby="ai-in-practice-title-zh" hidden>
-  <div class="home-initiative__content">
-    <h2 class="home-initiative__heading" id="ai-in-practice-title-zh"><span class="home-initiative__title">AI in Practice</span> <span class="home-initiative__status">新增实践记录</span></h2>
-    <p class="home-initiative__copy">我通过项目、工作坊和数字资源，帮助教育工作者从讨论人工智能走向实际制作、测试与判断。目前的工作包括普渡大学 AI Lunch &amp; Learn、AI P-12 Conference 以及校内人工智能资源建设。</p>
-    <div class="home-initiative__footer">
-      <a class="home-initiative__action" href="/ai-in-practice/">查看实践项目</a>
-      <span class="home-initiative__note">工作坊 &middot; 会议 &middot; 网站建设</span>
-    </div>
-  </div>
-  <a class="home-initiative__media" href="/ai-in-practice/" aria-label="查看 AI in Practice">
-    <img src="/assets/images/ai-in-practice/lunch-learn/session-01/facilitating-groups.webp" alt="Belle Li 在普渡大学 AI Lunch and Learn 活动中指导参与者" loading="lazy" data-no-lightbox="true">
-  </a>
-</aside>
-</div>
+/* Home: the research map is the butterfly in the logo. One string runs from the compass under Belle's feet, down through her work, to the visitor. */
+.ra{--o:#ea580c;--om:#fdba74;--b:#2563eb;--k:#111;--s:#4f5964;--hand:Caveat,"LXGW WenKai","Kaiti SC",KaiTi,cursive;position:relative;color:#172033;font-size:17px;line-height:1.65}
+.ra *{box-sizing:border-box}.ra [hidden]{display:none!important}.ra p{margin:0;font-size:1em;text-wrap:pretty}
+.ra h1,.ra h2,.ra h3{font-family:Lora,Georgia,"Songti SC",serif;margin:0!important;padding:0!important;border:0!important;color:#172033!important;line-height:1.16;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.ra h1{font-size:clamp(34px,4.5vw,56px)}.ra h2{font-size:clamp(29px,3.5vw,44px)}.ra h3{font-size:clamp(25px,2.6vw,34px)}
+.ra .ra-hand{font:700 28px/1.12 var(--hand);color:#c2410c}
+.ra a{color:#1d4ed8;text-underline-offset:.18em}.ra :focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.ra .ra-btn{display:inline-flex;align-items:center;font:600 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:44px;padding:.5em 1.15em;border:1.8px solid var(--k);border-radius:99px;background:#fff;color:var(--k);cursor:pointer;text-decoration:none}
+.ra .ra-btn:hover{background:#f1f5f9}.ra .ra-btn[aria-pressed=true],.ra .ra-btn.main{background:var(--k);color:#fff}.ra .ra-btn.main:hover{background:#334155}
+body.layout--home #page-title:empty{display:none}
+@media(min-width:1024px){body.layout--home .archive{padding-inline-end:0}}
 
-<p class="rq-block lang-en" data-reveal>A question runs through all of it: how can AI-mediated learning environments <span class="rq-block__highlight">preserve and even amplify</span> <span class="rq-block__tag">human agency</span>, <span class="rq-block__tag">authentic learning</span>, and <span class="rq-block__tag">instructional quality</span>? My work addresses this across four connected strands:</p>
-<p class="rq-block lang-zh" data-reveal hidden>贯穿这些工作的核心问题是：在AI介入的学习环境中，如何<span class="rq-block__highlight">保护并进一步强化</span><span class="rq-block__tag">学习者的主体能动性</span>、<span class="rq-block__tag">真实学习体验</span>与<span class="rq-block__tag">学习质量</span>？围绕这一问题，我的研究主要从以下四个相互关联的方向展开：</p>
-<style>
-.rq-block {
-  margin: 36px 0 28px;
-  font-size: 1em;
-  font-weight: 400;
-  color: #666;
-  line-height: 1.65;
-}
-.rq-block__highlight {
-  color: #d1a760;
-}
-.rq-block__tag {
-  display: inline;
-  padding: 0 2px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, transparent 58%, rgba(209, 167, 96, 0.22) 58%);
-  font-weight: 600;
-  font-style: normal;
-  color: inherit;
-}
+.hm-in{display:grid;gap:16px;padding-top:6px}.hm-in p{max-width:62ch;font-size:19px;line-height:1.6;color:#334155}
+.hm-mark{font-weight:600;color:#172033;background:linear-gradient(180deg,transparent 58%,rgba(209,167,96,.38) 58%);padding:0 2px}
+
+/* the map, kept as it was: heavier ink, larger words */
+.hm-path{position:relative}.hm-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.hm-map{position:relative;z-index:1}.hm .rv-section{margin:0}.hm .rv-svg{margin:-4.5% 0 -2%}
+.hm .rv-wing{stroke:none}.hm .rv-wing-a,.hm .rv-wing-b,.hm .rv-wing-c,.hm .rv-wing-d{fill-opacity:.2}
+.hm [data-hover] .rv-wing{fill-opacity:.09}.hm [data-hover=a] .rv-wing-a,.hm [data-hover=b] .rv-wing-b,.hm [data-hover=c] .rv-wing-c,.hm [data-hover=d] .rv-wing-d{fill-opacity:.34;stroke:none}
+.hm .rv-wing-sketch{stroke:#111;stroke-width:2.4;stroke-opacity:1;filter:url(#hm-w)}.hm [data-hover] .rv-wing-sketch{stroke-opacity:.3}
+.hm [data-hover=a] .rv-wing-sketch-a,.hm [data-hover=b] .rv-wing-sketch-b,.hm [data-hover=c] .rv-wing-sketch-c,.hm [data-hover=d] .rv-wing-sketch-d{stroke-opacity:1;stroke-width:3}
+.hm .rv-label{font-size:18px}.hm .rv-label-d{font-size:16.5px}.hm .rv-core-title,.hm .rv-core-cta{paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}.hm .rv-core-title{font-size:16px}.hm .rv-core-cta{font:700 19px var(--hand);fill:#2563eb}
+.hm .zone-rq{font:700 19px var(--hand);opacity:1!important;fill:#334155}.hm .rv-note{font:700 25px var(--hand)}.hm [data-hover] .zone-rq{opacity:.25!important}.hm [data-hover=a] .zone-rq-a,.hm [data-hover=b] .zone-rq-b,.hm [data-hover=c] .zone-rq-c,.hm [data-hover=d] .zone-rq-d{opacity:1!important;fill:#111}.hm .rv-footer{position:relative;margin-top:14px;background:#fff0}.hm .rv-hint,.hm .rv-legend-item{font-size:14px;font-style:normal;color:var(--s)}
+.hm-wings{display:none}
+
+/* stops along the string */
+.hm-stop{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:center;padding:clamp(34px,4.3vw,56px) 0}
+.hm-stop>.t{display:grid;gap:14px;grid-column:1;grid-row:1}.hm-stop>.f{grid-column:3;grid-row:1}.hm-stop.r>.t{grid-column:3}.hm-stop.r>.f{grid-column:1}
+.hm-pin{grid-column:2;grid-row:1;justify-self:center;width:14px;height:14px;border-radius:50%;border:2px solid #111;background:#f97316;transform:translateX(-9px)}.hm-stop.r .hm-pin{transform:translateX(9px)}
+.hm-fly{position:absolute;left:0;top:0;width:60px;height:52px;margin:-26px 0 0 -30px;z-index:3;pointer-events:none;display:flex;perspective:220px;will-change:transform}
+.hm-fly i{flex:1;background:url(/assets/images/logo-option-3-handdrawn-butterfly.svg) left center/200% 100% no-repeat;transform-origin:right center;animation:hm-flap .5s ease-in-out infinite alternate paused}.hm-fly i+i{background-position:right center;transform-origin:left center;animation-name:hm-flap2}.hm-fly.go i{animation-play-state:running}
+@keyframes hm-flap{to{transform:rotateY(62deg)}}@keyframes hm-flap2{to{transform:rotateY(-62deg)}}
+.hm-photo{margin:0!important;transform:rotate(-1.4deg);display:block!important}.hm-stop.r .hm-photo{transform:rotate(1.2deg)}
+.hm-photo img{width:100%;height:auto;margin:0;border-radius:6px;border:9px solid #fff;box-shadow:0 5px 22px rgba(15,23,42,.18);display:block}
+.hm-photo figcaption{font:700 23px/1.15 var(--hand)!important;color:var(--k);text-align:center;margin:10px 0 0!important}
+.hm-list{list-style:none;margin:0!important;padding:0!important;display:grid;gap:7px;font-size:15.5px;line-height:1.42}.hm-list li{margin:0!important;font-size:1em}.hm-list span{color:var(--s)}
+.hm-sk{margin-bottom:18px}.hm-sk svg{display:block;width:100%;max-width:400px;height:auto;overflow:visible}.hm-m{display:flex;flex-wrap:wrap;gap:8px}.hm-mp{display:grid;gap:12px;min-height:206px;align-content:start;margin-top:16px}
+.hm-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px;align-items:center;justify-items:center}.hm-logos img{display:block;max-width:100%;height:auto;max-height:44px;margin:0}
+.hm-end{position:relative;z-index:1;display:grid;gap:16px;justify-items:center;text-align:center;padding:12px 0 8px}.hm-end p{max-width:56ch}.hm-end svg{width:210px;height:auto;display:block;overflow:visible}.hm-end svg text{font:700 34px var(--hand);fill:#c2410c}
+.hm-end svg .fly{transform-origin:120px 96px;transition:transform .5s}.hm-end:hover svg .fly{transform:translateY(-6px) rotate(-4deg)}
+.hm-end .wings path{fill:#fff;transition:fill 1s}.hm-end.near .wings path{fill:var(--c)}
+.hm-go{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+/* news and gallery includes */
+.hm .news-section{margin:clamp(64px,8vw,104px) 0 0}
+.hm .news-section__heading{font-size:clamp(25px,2.6vw,34px)!important;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px!important;min-height:64px}
+.hm .news-filters{gap:8px;margin-bottom:22px}
+.hm .news-filter,.hm .news-more__btn{font-size:15px;font-weight:600;line-height:1.3;font-family:inherit;letter-spacing:0;min-height:40px;padding:.45em 1.05em;border:1.8px solid var(--k);border-radius:99px;background:#fff;color:var(--k);box-shadow:none;transform:none}
+.hm .news-filter:hover,.hm .news-more__btn:hover{background:#f1f5f9;color:var(--k);border-color:var(--k);box-shadow:none;transform:none}
+.hm .news-filter.is-active{background:var(--k);color:#fff;box-shadow:none}
+.hm .news-item{gap:22px;padding:18px 0;margin:0!important;border:0;border-top:1px solid #e2e8f0;border-radius:0}
+.hm .news-item--linked:hover{background:none}.hm .news-item__icon{display:none}.hm .news-item__left{width:82px;align-items:flex-start}
+.hm .news-item__date{font-size:15px;font-weight:400;line-height:1.55;color:var(--s)}
+.hm .news-item__text{font-size:16px;line-height:1.55;color:#172033;max-width:66ch}.hm .news-item__text a{color:#1d4ed8;text-decoration:underline}
+.hm .news-item__action{margin-top:8px;padding:0;border:0;border-radius:0;background:none;color:#1d4ed8;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:.18em}
+.hm .news-item__img,.hm .news-item__img--wide{width:112px;height:84px;margin:0;border-radius:8px;border:1px solid #e2e8f0}.hm .news-item__gallery{margin:0;gap:8px}
+.hm .news-more{border-top:1px solid #e2e8f0;padding-top:18px;margin:0}.hm .news-more__count{font-size:15px;color:var(--s)}
+.hm .bcv{margin:clamp(56px,7vw,88px) 0 0}.hm .bcv__heading{font:600 clamp(25px,2.6vw,34px)/1.16 Lora,Georgia,"Songti SC",serif;color:#172033;text-transform:none;letter-spacing:-.01em}
+.hm .bcv__wrap::before,.hm .bcv__wrap::after{display:none}.hm .bcv__viewport{gap:20px;padding:12px 6px 16px}
+.hm .bcv__item{flex:0 0 auto;height:auto;overflow:visible;border-radius:0;display:block!important}.hm .bcv__item:nth-child(odd){transform:rotate(-1.1deg)}.hm .bcv__item:nth-child(even){transform:rotate(.9deg)}
+.hm .bcv__item img{width:auto;height:230px;margin:0;border:8px solid #fff;border-radius:6px;box-shadow:0 4px 16px rgba(15,23,42,.17)}.hm .bcv__item:hover img{transform:none}
+.hm .bcv__cap{position:static;opacity:1;background:none;padding:10px 0 0;font:700 22px/1.1 var(--hand)!important;color:var(--k);text-align:center;margin:0!important}
+.hm .bcv__btn{width:44px;height:44px;border:1.8px solid var(--k);color:var(--k);box-shadow:none;background:#fff}
+
+@media(max-width:860px){.hm .rv-footer,.hm .rv-label,.hm .rv-label-line,.hm .zone-rq,.hm .rv-note,.hm .rv-core-title,.hm .rv-core-cta,.hm .rv-core-underline{display:none}
+.hm-wings{display:grid;gap:12px;list-style:none;margin:20px 0 0!important;padding:0 0 0 34px!important}.hm-wings li{margin:0!important;font-size:16px;line-height:1.45;display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}.hm-wings i{width:18px;height:18px;margin-top:3px;border-radius:50%;border:1.8px solid #111}.hm-wings a{font:600 18px/1.3 Lora,Georgia,"Songti SC",serif;color:#172033}.hm-wings span span{color:var(--s)}}
+@media(max-width:760px){
+.hm-stop{grid-template-columns:34px minmax(0,1fr);row-gap:24px;padding:38px 0;align-items:start}.hm-stop>.t,.hm-stop.r>.t{grid-column:2;grid-row:1}.hm-stop>.f,.hm-stop.r>.f{grid-column:2;grid-row:2}
+.hm-pin,.hm-stop.r .hm-pin{grid-column:1;transform:none;justify-self:start;margin:9px 0 0 7px}.hm-fly{width:38px;height:33px;margin:-17px 0 0 -19px}
+.hm .news-item,.hm .news-item--gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.hm .news-item.is-hidden{display:none}
+.hm .news-item .news-item__left,.hm .news-item .news-item__body,.hm .news-item .news-item__gallery{grid-column:1;grid-row:auto;margin:0}.hm .bcv__item img{height:190px}}
+@media(prefers-reduced-motion:reduce){.hm *{transition:none!important;animation:none!important}}
 </style>
-<figure class="home-mobile-map" data-reveal>
-  <a class="home-mobile-map__link" href="/research/" aria-label="Open Research page">
-    <img src="/assets/images/research/human-centered-ai-learning-strands.png?v=20260824" alt="Illustrated map of four human-centered AI learning research strands" data-no-lightbox="true">
-  </a>
-  <figcaption><span class="lang-en">A visual map of my four research strands.</span><span class="lang-zh" hidden>我的四个研究方向图谱。</span></figcaption>
-</figure>
-<div class="home-desktop-venn">
-  {% include research-venn.html %}
-</div>
-<section class="home-methods" data-reveal>
-  <p class="home-methods__eyebrow" data-reveal><span class="lang-en">Methodology</span><span class="lang-zh" hidden>研究方法</span></p>
-  <p class="home-methods__intro" data-reveal><span class="lang-en">I build this agenda through synthesis, measurement, empirical inquiry, and design translation, moving from field-level questions about AI-mediated learning to real educational settings where judgment, ownership, and fairness are at stake.</span><span class="lang-zh" hidden>我通过文献综合、测量研究、实证分析与设计转化推进这一研究议程：从AI辅助学习的宏观问题出发，进入真实教育场景，考察判断力、主体性与公平性如何在具体学习活动中被重新定义。</span></p>
-  <div class="home-methods__grid" data-reveal-group data-reveal-step="68">
-    <div class="home-methods__card" data-reveal>
-      <div class="home-methods__card-main">
-        <p class="home-methods__card-title"><span class="lang-en">Systematic Reviews</span><span class="lang-zh" hidden>系统综述</span></p>
-        <p class="home-methods__card-copy"><span class="lang-en">Map patterns, gaps, and conceptual shifts across large bodies of GenAI, assessment, and learning research.</span><span class="lang-zh" hidden>梳理生成式AI、学习评估与教育技术研究中的主要趋势、研究空白与概念变化。</span></p>
-      </div>
-      <div class="home-methods__badge" data-method="sr" tabindex="0" aria-label="3 papers using systematic review">3</div>
-    </div>
-    <div class="home-methods__card" data-reveal>
-      <div class="home-methods__card-main">
-        <p class="home-methods__card-title"><span class="lang-en">Design-Based Research</span><span class="lang-zh" hidden>设计研究</span></p>
-        <p class="home-methods__card-copy"><span class="lang-en">Build and iteratively refine learning tools in authentic educational settings, including apps, tutoring systems, and AI-supported environments.</span><span class="lang-zh" hidden>在真实教学场景中设计并迭代学习工具，包括应用程序、智能辅导系统和AI支持的学习环境。</span></p>
-      </div>
-      <div class="home-methods__badge" data-method="dbr" tabindex="0" aria-label="4 papers using design-based research">4</div>
-    </div>
-    <div class="home-methods__card" data-reveal>
-      <div class="home-methods__card-main">
-        <p class="home-methods__card-title"><span class="lang-en">Mixed-Methods Studies</span><span class="lang-zh" hidden>混合研究</span></p>
-        <p class="home-methods__card-copy"><span class="lang-en">Combine surveys, interviews, interaction traces, and performance data, applying learning analytics and person-centered profiling to understand how learners and instructors work with AI across contexts and over time.</span><span class="lang-zh" hidden>结合问卷、访谈、交互记录与学习表现数据，运用学习分析和个体中心方法理解不同学习者如何与AI协作。</span></p>
-      </div>
-      <div class="home-methods__badge" data-method="mm" tabindex="0" aria-label="6 papers using mixed methods">6</div>
-    </div>
-    <div class="home-methods__card" data-reveal>
-      <div class="home-methods__card-main">
-        <p class="home-methods__card-title"><span class="lang-en">Measurement &amp; Validation</span><span class="lang-zh" hidden>测量与验证</span></p>
-        <p class="home-methods__card-copy"><span class="lang-en">Develop and validate frameworks and instruments for studying agency, self-directed learning, and AI-mediated educational processes.</span><span class="lang-zh" hidden>开发并验证用于研究学习者能动性、自主学习和AI中介学习过程的理论框架与测量工具。</span></p>
-      </div>
-      <div class="home-methods__badge" data-method="mv" tabindex="0" aria-label="3 papers on measurement and validation">3</div>
-    </div>
-  </div>
+
+<div class="ra hm">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="hm-w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs></svg>
+<section class="hm-in">
+<h1><span class="lang-en">AI in Learning, Humans in Charge.</span><span class="lang-zh" hidden>AI 参与学习，人来做主。</span></h1>
+<p><span class="lang-en">I study how people learn with, through, and about artificial intelligence. One question runs through all of it: how can learning with AI preserve and even amplify <span class="hm-mark">human agency</span>, <span class="hm-mark">authentic learning</span>, and <span class="hm-mark">instructional quality</span>?</span><span class="lang-zh" hidden>我研究人们如何与 AI 共同学习、通过 AI 学习，以及学习关于 AI 的知识。贯穿其中的问题是：怎样让有 AI 参与的学习守住并进一步增强<span class="hm-mark">人的能动性</span>、<span class="hm-mark">真实的学习</span>与<span class="hm-mark">教学质量</span>？</span></p>
 </section>
-<div id="mth-popover" role="tooltip" aria-live="polite"></div>
-<script>
-(() => {
-  const headline = document.querySelector(".home-typewriter");
-  if (!headline) return;
 
-  const fullText = headline.dataset.text || headline.textContent.trim();
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+<div class="hm-path" id="hm-path"><svg class="hm-line" aria-hidden="true"><path id="hm-l0" fill="none" stroke="#fed7aa" stroke-width="2.6"/><path id="hm-l1" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round"/></svg>
+<span class="hm-fly" id="hm-fly" aria-hidden="true"><i></i><i></i></span>
+<div class="hm-map">
+{% include research-venn.html %}
+<ul class="hm-wings">
+<li><i style="background:#7b9cc8"></i><span><a href="/research/#loop"><span class="lang-en">AI-mediated self-directed learning</span><span class="lang-zh" hidden>AI 支持的自主学习</span></a><br><span><span class="lang-en">How do learners plan, prompt, verify, and make meaning with AI?</span><span class="lang-zh" hidden>学习者怎样与 AI 一起计划、提问、核对和建构意义？</span></span></span></li>
+<li><i style="background:#c8868e"></i><span><a href="/research/#judge"><span class="lang-en">Authenticity and assessment</span><span class="lang-zh" hidden>真实性与评估</span></a><br><span><span class="lang-en">How does AI change authenticity, authorship, and evaluative judgment?</span><span class="lang-zh" hidden>AI 怎样改变真实性、作者身份和评价判断？</span></span></span></li>
+<li><i style="background:#82b896"></i><span><a href="/research/#differ"><span class="lang-en">Heterogeneity and equity</span><span class="lang-zh" hidden>学习者差异与公平</span></a><br><span><span class="lang-en">For whom does AI support learning, and where does it reproduce inequity?</span><span class="lang-zh" hidden>AI 支持了谁的学习，又在哪里延续了不平等？</span></span></span></li>
+<li><i style="background:#d1a760"></i><span><a href="/research/#settings"><span class="lang-en">AI literacy and design translation</span><span class="lang-zh" hidden>AI 素养与设计转化</span></a><br><span><span class="lang-en">How should courses and tools build AI literacy, reflection, and transfer?</span><span class="lang-zh" hidden>课程和工具应该怎样培养 AI 素养、反思与迁移？</span></span></span></li>
+</ul>
+</div>
 
-  if (reduceMotion) {
-    headline.textContent = fullText;
-    return;
-  }
+<section class="hm-stop" id="about"><div class="t"><p class="ra-hand"><span class="lang-en">Who is holding the string?</span><span class="lang-zh" hidden>握着线的人是谁？</span></p><h3><span class="lang-en">I teach, I design, and I study what happens next</span><span class="lang-zh" hidden>我教学，做设计，也研究之后发生了什么</span></h3>
+<p><span class="lang-en">I am a Ross-Lynn postdoctoral scholar in AI in education at Purdue, where I work with <a href="https://education.purdue.edu/about/directory/william-r-watson/">Dr. Bill Watson</a> and <a href="https://education.purdue.edu/about/directory/wayne-e-wright/">Dr. Wayne Wright</a>. I bring seven years of teaching and program experience at Indiana University Bloomington and Purdue, and I turn theory into tools and courses that people can use.</span><span class="lang-zh" hidden>我是普渡大学教育人工智能方向的 Ross-Lynn 博士后，目前与 <a href="https://education.purdue.edu/about/directory/william-r-watson/">Bill Watson 博士</a>和 <a href="https://education.purdue.edu/about/directory/wayne-e-wright/">Wayne Wright 博士</a>一起工作。我在印第安纳大学伯明顿分校和普渡大学有七年教学与项目经验，并把理论变成人们用得上的工具和课程。</span></p>
+<p><span class="lang-en">My Ph.D. in <a href="https://education.purdue.edu/graduate-students/prospective-students/graduate-programs/learning-design-technology/">Learning Design and Technology</a> is from Purdue, co-advised by <a href="https://scholar.google.com/citations?user=xSX2cwkAAAAJ&amp;hl=en">Dr. Victoria Lowell</a> and <a href="https://scholar.google.com/citations?hl=en&amp;user=f8J04qAAAAAJ">Dr. Marisa Exter</a>. My master’s in <a href="https://education.indiana.edu/programs/instructional-systems-technology.html">Instructional Systems Technology</a> is from Indiana, advised by <a href="https://scholar.google.com/citations?user=dsdG3ewAAAAJ&amp;hl=en">Dr. Curtis Bonk</a>.</span><span class="lang-zh" hidden>我在普渡获得<a href="https://education.purdue.edu/graduate-students/prospective-students/graduate-programs/learning-design-technology/">学习设计与技术</a>博士学位，导师是 <a href="https://scholar.google.com/citations?user=xSX2cwkAAAAJ&amp;hl=en">Victoria Lowell 博士</a> 和 <a href="https://scholar.google.com/citations?hl=en&amp;user=f8J04qAAAAAJ">Marisa Exter 博士</a>；在印第安纳大学获得<a href="https://education.indiana.edu/programs/instructional-systems-technology.html">教学系统技术</a>硕士学位，导师是 <a href="https://scholar.google.com/citations?user=dsdG3ewAAAAJ&amp;hl=en">Curtis Bonk 博士</a>。</span></p></div><span class="hm-pin"></span>
+<div class="f"><figure class="hm-photo"><img src="/assets/images/home/belle-teaching.webp" width="900" height="738" alt="Belle Li speaking beside a laptop at AI Lunch and Learn"><figcaption><span class="lang-en">At AI Lunch &amp; Learn, Purdue</span><span class="lang-zh" hidden>普渡 AI Lunch &amp; Learn</span></figcaption></figure></div></section>
 
-  headline.textContent = "";
-  headline.classList.add("home-typewriter--typing");
+<section class="hm-stop r" id="methods"><div class="t"><p class="ra-hand"><span class="lang-en">How do I find out?</span><span class="lang-zh" hidden>我怎样寻找答案？</span></p><h3><span class="lang-en">I let the question choose the method</span><span class="lang-zh" hidden>让问题来选择方法</span></h3>
+<p><span class="lang-en">I move between synthesis, measurement, empirical inquiry, and design, from field-level questions to real classrooms where judgment, ownership, and fairness are at stake.</span><span class="lang-zh" hidden>我在文献综合、测量、实证研究和设计之间往返，从整个领域的问题，走进真实课堂，那里关系到判断力、自主权和公平。</span></p></div><span class="hm-pin"></span>
+<div class="f"><div class="hm-sk" id="hm-sk"></div><div class="hm-m" id="hm-m"></div><div class="hm-mp" id="hm-mp" aria-live="polite"></div></div></section>
 
-  let index = 0;
+<section class="hm-stop" id="practice"><div class="t"><p class="ra-hand"><span class="lang-en">Does it hold up outside a paper?</span><span class="lang-zh" hidden>走出论文，它还站得住吗？</span></p><h3><span class="lang-en">AI in Practice</span><span class="lang-zh" hidden>AI 实践</span></h3>
+<p><span class="lang-en">I design and lead programs that help educators move from talking about AI to making, testing, and judging it.</span><span class="lang-zh" hidden>我设计并带领项目，帮助教育工作者从谈论 AI 走向亲手制作、测试和判断 AI。</span></p>
+<ul class="hm-list"><li><a href="/lunch-and-learn/">Purdue AI Lunch &amp; Learn</a> <span><span class="lang-en">Workshop series</span><span class="lang-zh" hidden>系列工作坊</span></span></li><li><a href="/ai-in-practice/#p12-conference">Purdue AI in P-12 Education Conference</a> <span><span class="lang-en">Co-organizer</span><span class="lang-zh" hidden>联合组织者</span></span></li><li><a href="/projects/petechat/">PeteChat</a> <span><span class="lang-en">A tutor that gives hints, not answers</span><span class="lang-zh" hidden>给提示、不给答案的 AI 导师</span></span></li></ul>
+<p><a class="ra-btn" href="/ai-in-practice/"><span class="lang-en">Explore the initiatives</span><span class="lang-zh" hidden>查看实践项目</span></a></p></div><span class="hm-pin"></span>
+<div class="f"><figure class="hm-photo"><img src="/assets/images/home/practice.webp" width="1000" height="750" alt="Belle Li helping participants around a table of laptops at AI Lunch and Learn" loading="lazy"><figcaption><span class="lang-en">Building something of their own</span><span class="lang-zh" hidden>大家在做自己的东西</span></figcaption></figure></div></section>
 
-  const typeNext = () => {
-    index += 1;
-    headline.textContent = fullText.slice(0, index);
+<section class="hm-stop r" id="partners"><div class="t"><p class="ra-hand"><span class="lang-en">Who else is on the line?</span><span class="lang-zh" hidden>线上还有谁？</span></p><h3><span class="lang-en">I do my best work with other people</span><span class="lang-zh" hidden>和别人合作，我做得最好</span></h3>
+<p><span class="lang-en">I work with researchers in universities and industry. Some of what we made has been recognized:</span><span class="lang-zh" hidden>我与高校和企业的研究者合作。我们的一些成果获得了认可：</span></p>
+<ul class="hm-list"><li><a href="https://doi.org/10.1016/j.system.2025.103793">PA-SDA Scale</a> <span>Global Smart Education Innovation Prize, 2025</span></li><li><a href="https://community.intel.com/t5/Blogs/Tech-Innovation/Artificial-Intelligence-AI/Intel-Labs-Kid-Space-Conversational-AI-Facilitates-Collaborative/post/1697865"><span class="lang-en" style="color:inherit">Study with Intel Labs</span><span class="lang-zh" style="color:inherit" hidden>与英特尔实验室的研究</span></a> <span>AECT Outstanding Journal Article Award, 2025</span></li><li><em>Learning in the Loop</em> <span>AECT Outstanding Research &amp; Theory Division Accepted Proposal Award, 2026 <span class="lang-en">(sole author)</span><span class="lang-zh" hidden>（独作）</span></span></li></ul></div><span class="hm-pin"></span>
+<div class="f hm-logos"><img src="/lab/assets/logos/intel.webp" width="113" height="44" alt="Intel Labs"><img src="/lab/assets/logos/cmu.webp" width="220" height="20" alt="Carnegie Mellon University"><img src="/lab/assets/logos/iu.webp" width="220" height="33" alt="Indiana University Bloomington"><img src="/lab/assets/logos/tamu.webp" width="54" height="44" alt="Texas A&amp;M University"><img src="/lab/assets/logos/arizona.webp" width="181" height="44" alt="University of Arizona"><img src="/lab/assets/logos/maastricht.webp" width="139" height="44" alt="Maastricht University"><img src="/lab/assets/logos/bnu.webp" width="175" height="44" alt="Beijing Normal University"><img src="/lab/assets/logos/calgary.webp" width="58" height="44" alt="University of Calgary"><img src="/lab/assets/logos/odu.webp" width="106" height="44" alt="Old Dominion University"><img src="/lab/assets/logos/uno.webp" width="110" height="44" alt="University of Nebraska Omaha"></div></section>
 
-    if (index < fullText.length) {
-      const nextDelay = fullText[index - 1] === " " ? 34 : 56;
-      window.setTimeout(typeNext, nextDelay);
-      return;
-    }
-
-    window.setTimeout(() => {
-      headline.classList.remove("home-typewriter--typing");
-      headline.classList.add("home-typewriter--done");
-    }, 420);
-  };
-
-  window.setTimeout(typeNext, 180);
-})();
-</script>
-<script>
-(function () {
-  var MTH_PAPERS = {
-    sr: {
-      label: 'Systematic Reviews',
-      papers: [
-        { title: 'Two Years of Innovation: Systematic Review of GenAI in Language Learning', venue: 'Computers and Education: AI', year: '2025', status: 'published', href: 'https://doi.org/10.1016/j.caeai.2025.100445' },
-        { title: 'Language Educators × Generative AI: A Systematic Review', venue: 'Int. Journal of AI in Education', year: '2026', status: 'published', href: 'https://doi.org/10.1016/j.ijaied.2026.100010' },
-        { title: 'The First Year of ChatGPT in Education: A Comprehensive Review', venue: 'Computers and Education: AI', year: '2024', status: 'published', href: 'https://doi.org/10.1016/j.caeai.2024.100266' },
-        { title: 'Beyond Scores: Digital Game-Based Language Learning Outcomes', venue: 'Innovation in Language Learning and Teaching', year: '2025', status: 'published', href: 'https://doi.org/10.1080/17501229.2025.2598587' },
-        { title: 'Cognitive and Metacognitive Support in Technology-Assisted Language Learning', venue: 'Review of Education', year: '', status: 'revision', href: null },
-        { title: 'A Meta-Analysis of AI-Assisted Self-Regulated Learning', venue: 'Online Learning', year: '', status: 'review', href: null }
-      ]
-    },
-    dbr: {
-      label: 'Design-Based Research',
-      papers: [
-        { title: 'Collaborative Problem Solving with Generative AI', venue: 'Computers & Education: AI', year: '2025', status: 'published', href: 'https://doi.org/10.1016/j.caeai.2025.100393' },
-        { title: 'TicApp: A Language Learning Design Case', venue: 'Springer', year: '2024', status: 'published', href: 'https://doi.org/10.1007/978-3-031-76293-2_12' },
-        { title: 'Tutor, Not Solver: Designing a Guardrailed AI Assistant', venue: 'IEEE TLT', year: '', status: 'review', href: null },
-        { title: 'PeteChat: A Guardrailed AI Tutoring Assistant', venue: 'Innovation Hub', year: '', status: 'progress', href: '/projects/petechat/' },
-        { title: 'Design Precedents Informing an AI Monitoring System for Writing Assessment', venue: 'Journal of Computing in Higher Education', year: '', status: 'accepted', href: null }
-      ]
-    },
-    mm: {
-      label: 'Mixed-Methods Studies',
-      papers: [
-        { title: 'Reconceptualizing Self-Directed Learning in the Era of Generative AI', venue: 'IEEE Transactions on Learning Technologies', year: '2024', status: 'published', href: 'https://doi.org/10.1109/TLT.2024.3386098' },
-        { title: 'SDL with GenAI: Insights from YouTube Creators', venue: 'TechTrends', year: '2024', status: 'published', href: 'https://doi.org/10.1007/s11528-024-00960-3' },
-        { title: "Analysing Nontraditional Students' ChatGPT Interaction, Engagement, Self-Efficacy and Performance", venue: 'British Journal of Educational Technology', year: '2025', status: 'published', href: 'https://doi.org/10.1111/bjet.13588' },
-        { title: "Nontraditional Learners' Ownership and Agency with AI Writing Tools", venue: 'Journal of Computing in Higher Education', year: '2025', status: 'published', href: 'https://doi.org/10.1007/s12528-025-09476-y' },
-        { title: 'Empowering Students from Low-Income Families to Improve Writing with ChatGPT', venue: 'Languages', year: '2023', status: 'published', href: 'https://doi.org/10.3390/languages8040238' },
-        { title: 'Culturally and Linguistically Responsive Professional Development for AI Integration', venue: 'Online Learning', year: '2023', status: 'published', href: 'https://doi.org/10.24059/olj.v27i4.4003' },
-        { title: 'Prompt Literacy as AI-Mediated Feedback Literacy', venue: 'IJETHE', year: '', status: 'review', href: null },
-        { title: 'What Makes Student-AI Collaborative Writing Authentic?', venue: 'International Journal for Educational Integrity', year: '', status: 'review', href: null }
-      ]
-    },
-    mv: {
-      label: 'Measurement & Validation',
-      papers: [
-        { title: 'Development and Validation of the PA-SDA Scale', venue: 'System', year: '2025', status: 'published', href: 'https://doi.org/10.1016/j.system.2025.103793' },
-        { title: 'Dynamic Learner State Modeling via MCP', venue: 'Education Sciences', year: '2025', status: 'published', href: 'https://doi.org/10.3390/educsci15081004' },
-        { title: 'Pathways to Proficiency: Global Validation of the PA-SDA Scale', venue: 'Language Learning & Technology', year: '', status: 'review', href: null },
-        { title: 'Choosing the Future of Learning: Preferences for Educational GPTs', venue: 'International Journal of Human-Computer Interaction', year: '', status: 'review', href: null },
-        { title: 'Coding Their Choices: Student Preferences for Statistical Software', venue: 'Journal of Educational Computing Research', year: '', status: 'review', href: null }
-      ]
-    }
-  };
-
-  var STATUS_LABELS = {
-    'published': 'Published', 'accepted': 'Accepted', 'in-press': 'In Press',
-    'review': 'Under Review', 'revision': 'In Revision', 'progress': 'In Progress'
-  };
-
-  var pop = document.getElementById('mth-popover');
-  if (!pop) return;
-
-  var popTimer = null;
-  var activeBadge = null;
-
-  function buildPopover(key) {
-    var data = MTH_PAPERS[key];
-    if (!data) return '';
-    var html = '<div class="mth-pop-head">' + data.label + ' &middot; ' + data.papers.length + ' papers</div>';
-    data.papers.forEach(function (p) {
-      var scls = 'mth-pop-s-' + p.status;
-      var slbl = STATUS_LABELS[p.status] || p.status;
-      html += '<div class="mth-pop-item">';
-      html += '<div class="mth-pop-title">' + p.title + '</div>';
-      html += '<div style="display:flex;align-items:center;gap:6px;margin-top:3px;">';
-      html += '<span class="mth-pop-venue">' + p.venue + '</span>';
-      html += '</div>';
-      html += '<div class="mth-pop-meta">';
-      if (p.year) html += '<span class="mth-pop-badge mth-pop-year">' + p.year + '</span>';
-      html += '<span class="mth-pop-badge ' + scls + '">' + slbl + '</span>';
-      if (p.href) {
-        var ext = p.href.indexOf('http') === 0;
-        var isPublished = p.status === 'published' || p.status === 'accepted' || p.status === 'in-press';
-        var lbl = isPublished ? '→ Read paper' : '→ Learn more';
-        var tgt = ext ? ' target="_blank" rel="noopener"' : '';
-        html += '<a class="mth-pop-link" href="' + p.href + '"' + tgt + '>' + lbl + '</a>';
-      }
-      html += '</div></div>';
-    });
-    return html;
-  }
-
-  function showPop(badge, e) {
-    clearTimeout(popTimer);
-    var key = badge.getAttribute('data-method');
-    pop.innerHTML = buildPopover(key);
-    pop.style.display = 'block';
-    // Position: above the badge, within viewport
-    var rect = badge.getBoundingClientRect();
-    var pw = 310, ph = pop.offsetHeight || 280;
-    var x = rect.left + rect.width / 2 - pw / 2;
-    var y = rect.top - ph - 10;
-    if (x + pw > window.innerWidth - 10) x = window.innerWidth - pw - 10;
-    if (x < 10) x = 10;
-    if (y < 10) y = rect.bottom + 10;
-    pop.style.left = x + 'px';
-    pop.style.top  = y + 'px';
-  }
-
-  function schedulePopHide() {
-    clearTimeout(popTimer);
-    popTimer = setTimeout(function () {
-      pop.style.display = 'none';
-      activeBadge = null;
-    }, 180);
-  }
-
-  document.querySelectorAll('.home-methods__badge').forEach(function (badge) {
-    badge.addEventListener('mouseenter', function (e) {
-      activeBadge = badge;
-      showPop(badge, e);
-    });
-    badge.addEventListener('mouseleave', schedulePopHide);
-    badge.addEventListener('focus', function (e) { activeBadge = badge; showPop(badge, e); });
-    badge.addEventListener('blur', schedulePopHide);
-  });
-
-  pop.addEventListener('mouseenter', function () { clearTimeout(popTimer); });
-  pop.addEventListener('mouseleave', schedulePopHide);
-}());
-</script>
+<section class="hm-end" id="hello"><svg viewBox="0 0 240 176" role="img" aria-label="A dashed, empty butterfly at the end of the string, waiting for you"><g class="fly" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="wings" stroke-dasharray="7 7" filter="url(#hm-w)"><path style="--c:#d3deee" d="M116 88C106 74 104 58 101 42C97 18 76 8 52 15C25 23 10 44 12 68C14 92 36 104 62 100C86 96 102 91 116 88Z"/><path style="--c:#ecd2d5" d="M124 88C134 74 136 58 139 42C143 18 164 8 188 15C215 23 230 44 228 68C226 92 204 104 178 100C154 96 138 91 124 88Z"/><path style="--c:#d2e6d9" d="M116 96C100 93 82 92 66 95C45 98 29 106 23 119C16 132 20 146 31 152C43 158 58 154 72 144C86 133 97 112 116 96Z"/><path style="--c:#f0dfbf" d="M124 96C140 93 158 92 174 95C195 98 211 106 217 119C224 132 220 146 209 152C197 158 182 154 168 144C154 133 143 112 124 96Z"/></g><path d="M120 66Q115 92 120 124Q125 92 120 66ZM118 66Q112 50 102 44M122 66Q128 50 138 44" fill="none"/></g><circle id="hm-knot" cx="120" cy="66" r="4.5" fill="#f97316" stroke="#111" stroke-width="1.6"/><text x="57" y="68" text-anchor="middle">you?</text></svg>
+<h2><span class="lang-en">There is room on this string for you</span><span class="lang-zh" hidden>这根线上，也有你的位置</span></h2>
+<p><span class="lang-en">If you teach, build, or study learning with AI, I would like to hear what you are working on. A classroom, a data set, a tool, or a half-formed question is a good place to start.</span><span class="lang-zh" hidden>如果你在教学、开发或研究与 AI 有关的学习，我很想听听你在做什么。一间教室、一份数据、一个工具，或者一个还没成形的问题，都可以是起点。</span></p>
+<div class="hm-go"><a class="ra-btn main" href="mailto:li4808@purdue.edu"><span class="lang-en">Write to me</span><span class="lang-zh" hidden>写信给我</span></a><a class="ra-btn" href="/research/"><span class="lang-en">Follow my research</span><span class="lang-zh" hidden>看我的研究</span></a><a class="ra-btn" href="/lab/">KITE Lab</a></div>
+<p style="font-size:15px;color:var(--s)">li4808@purdue.edu</p></section>
+</div>
 
 {% include news-feed.html %}
 {% include beyond-cv.html %}
+</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var two=function(e,z){var h=document.querySelector('.hm .lang-zh:not([hidden])');return '<span class="lang-en"'+(h?' hidden':'')+'>'+e+'</span><span class="lang-zh"'+(h?'':' hidden')+'>'+z+'</span>'};
+/* the string: compass, butterflies, visitor */
+var P=$('#hm-path'),L0=$('#hm-l0'),L1=$('#hm-l1'),len=0;
+function draw(){var b=P.getBoundingClientRect(),n=innerWidth<=760,m=$('#rv-svg').getScreenCTM(),y0=n?346:340,pts=[[450*m.a+m.e-b.left,y0*m.d+m.f-b.top]];
+if(n)pts.push([14,$('.hm-wings').offsetTop+$('.hm-map').offsetTop+6]);
+document.querySelectorAll('.hm-pin').forEach(function(p){var r=p.getBoundingClientRect();pts.push([r.left-b.left+r.width/2,r.top-b.top+r.height/2])});
+if(n)pts.push([14,$('#hello').offsetTop-20]);var e=$('#hm-knot').getBoundingClientRect();pts.push([e.left-b.left+e.width/2,e.top-b.top+e.height/2]);
+var d='M'+pts[0];for(var i=1;i<pts.length;i++){var a=pts[i-1],c=pts[i],h=(c[1]-a[1])*.42,w=n?(i===1||i===pts.length-1?0:4):16,s=i%2?1:-1;d+='C'+(a[0]+w*s)+' '+(a[1]+h)+' '+(c[0]-w*s)+' '+(c[1]-h)+' '+c[0]+' '+c[1]}
+L0.setAttribute('d',d);L1.setAttribute('d',d);len=L1.getTotalLength();L1.style.strokeDasharray=len;go()}
+/* the butterfly in her hair takes off when you scroll, rides the string, and lands beside yours */
+var F=$('#hm-fly'),cur=null,tg=null,raf=0;
+function go(){if(!len)return;var b=P.getBoundingClientRect(),t=L1.getPointAtLength(0).y,q=Math.max(0,Math.min(1,(innerHeight*.62-b.top-t)/(b.height-t)*1.12));
+L1.style.strokeDashoffset=still?0:len*(1-q);var hold=scrollY<40||q<.015;$('#hello').classList.toggle('near',still||q>.93);
+if(hold){var m=$('#rv-svg').getScreenCTM();tg=[431*m.a+m.e-b.left,183*m.d+m.f-b.top,.4,-12]}else{var l=len*Math.min(q,.955),p=L1.getPointAtLength(l),o=L1.getPointAtLength(Math.min(len,l+8));tg=[p.x,p.y,1,Math.max(-26,Math.min(26,(o.x-p.x)*-6))]}
+if(!cur||still)cur=tg.slice();if(!raf)raf=requestAnimationFrame(step)}
+function step(){raf=0;var far=0;for(var i=0;i<4;i++){var d=tg[i]-cur[i];cur[i]+=d*(still?1:.11);if(i<2)far=Math.max(far,Math.abs(d))}
+F.style.transform='translate('+cur[0].toFixed(1)+'px,'+cur[1].toFixed(1)+'px) scale('+cur[2].toFixed(3)+') rotate('+cur[3].toFixed(1)+'deg)';F.classList.toggle('go',!still&&far>1.5);if(far>.4)raf=requestAnimationFrame(step)}
+new ResizeObserver(draw).observe(P);addEventListener('scroll',go,{passive:true});addEventListener('load',draw);draw();
+/* methods */
+var S=function(l,x){return '<svg viewBox="0 0 340 132" role="img" aria-label="'+l+'"><g filter="url(#hm-w)" fill="#fff" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+x+'</g></svg>'},pg=function(x,y,r,f){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M-15-20H8L15-13V20H-15Z"'+(f?' fill="#fdba74"':'')+'/><path d="M-8-8H4M-8 0H8M-8 8H8" fill="none" stroke-width="1.7"/></g>'};
+var K=[
+S('Many papers pass through a funnel and one clear page comes out',pg(28,38,-14)+pg(64,30,8)+pg(48,80,-6)+pg(92,62,14)+pg(24,98,10)+pg(88,106,-9)+'<path d="M124 66H146M139 59L147 66L139 73" fill="none"/><path d="M160 26H244L214 70V104L190 114V70Z"/><path d="M256 82H278M271 75L279 82L271 89" fill="none"/>'+pg(312,80,3,1)),
+S('A tool is built, tried by a learner, and rebuilt in a loop','<path d="M52 34H128Q136 34 136 42V94Q136 102 128 102H52Q44 102 44 94V42Q44 34 52 34Z"/><path d="M58 52H92M58 64H82" fill="none" stroke-width="1.8"/><path d="M98 76H122V90H98Z" fill="#fdba74"/><path d="M146 40Q188 6 230 34M222 24L231 35L217 37" fill="none"/><path d="M230 104Q188 136 146 106M155 116L145 105L159 104" fill="none"/><path d="M244 110V72Q244 44 264 44Q284 44 284 72V110Z"/><path d="M256 110V126L250 127M272 110V126L278 127M258 44q2-9 7-3q4-9 7 0M244 80Q234 82 228 76" fill="none"/><circle cx="273" cy="64" r="1.6" fill="#111"/>'),
+S('What people say and what they do are read side by side','<path d="M20 20H132Q140 20 140 28V68Q140 76 132 76H66L46 96V76H20Q12 76 12 68V28Q12 20 20 20Z"/><path d="M30 38H120M30 54H96" fill="none" stroke-width="1.8"/><path d="M196 14V108H326" fill="none"/><path d="M208 92Q232 86 246 66T284 46T318 24" fill="none" stroke="#ea580c" stroke-width="2.6"/><circle cx="214" cy="80" r="5"/><circle cx="236" cy="86" r="5"/><circle cx="250" cy="54" r="5" fill="#fdba74"/><circle cx="276" cy="60" r="5"/><circle cx="294" cy="32" r="5" fill="#fdba74"/><circle cx="314" cy="40" r="5"/><path d="M150 50H182M174 42L183 50L174 58" fill="none"/>'),
+S('A learner stands beside a hand-drawn ruler','<path d="M20 78H320V110H20Z"/><path d="M44 78V92M70 78V88M96 78V92M122 78V88M148 78V92M174 78V88M200 78V92M226 78V88M252 78V92M278 78V88M304 78V92" fill="none" stroke-width="1.8"/><path d="M126 66V36Q126 12 143 12Q160 12 160 36V66Z"/><path d="M137 66V77M150 66V77M139 12q2-8 6-3q3-8 6 0" fill="none"/><path d="M252 74L242 56H262Z" fill="#f97316"/><path d="M166 42Q208 26 240 50" fill="none" stroke="#ea580c" stroke-dasharray="6 6"/>')+'']
+var D='https://doi.org/',M=[
+['Systematic reviews','系统综述','I map patterns, gaps, and shifts in ideas across large bodies of research on GenAI, assessment, and learning.','我梳理生成式 AI、评估与学习研究中的趋势、空白和观念变化。',[['Two years of innovation: GenAI in language learning','CAEAI, 2025','10.1016/j.caeai.2025.100445'],['Language educators and GenAI','IJAIED, 2026','10.1016/j.ijaied.2026.100010'],['A meta-analysis of AI-assisted self-regulated learning','Online Learning, 2026','10.24059/olj.v30iSI2.5691']]],
+['Design-based research','设计研究','I build learning tools and refine them where they are used: apps, tutoring systems, and AI-supported environments.','我制作学习工具，并在真实使用中不断改进：应用、辅导系统和 AI 支持的环境。',[['TicApp for heritage Chinese learners','Springer, 2024','10.1007/978-3-031-76293-2_12'],['Tutor, Not Solver: PeteChat','arXiv, 2026','https://arxiv.org/abs/2606.09845'],['Collaborative problem solving with an AI peer','CAEAI, 2025','10.1016/j.caeai.2025.100393']]],
+['Mixed methods','混合研究','I combine surveys, interviews, interaction traces, and performance data to see how people work with AI over time.','我结合问卷、访谈、交互记录和学习表现，观察人们长期怎样与 AI 协作。',[['Nontraditional students and ChatGPT','BJET, 2025','10.1111/bjet.13588'],['Online learners’ ownership of learning','JCHE, 2025','10.1007/s12528-025-09476-y'],['Reconceptualizing self-directed learning','IEEE TLT, 2024','10.1109/TLT.2024.3386098']]],
+['Measurement','测量与验证','I develop and validate frameworks and instruments for agency, self-directed learning, and choices about AI.','我开发并验证用于研究能动性、自主学习和 AI 选择的框架与工具。',[['Development and validation of the PA-SDA Scale','System, 2025','10.1016/j.system.2025.103793'],['Employee preferences for AI guidelines','IJHCI, 2026','10.1080/10447318.2026.2705085']]]];
+$('#hm-m').innerHTML=M.map(function(m){return '<button type="button" class="ra-btn">'+two(m[0],m[1])+'</button>'}).join('');
+var B=[].slice.call(document.querySelectorAll('#hm-m button')),show=function(i){B.forEach(function(b,j){b.setAttribute('aria-pressed',i===j)});var m=M[i];$('#hm-sk').innerHTML=K[i];$('#hm-mp').innerHTML='<p>'+two(m[2],m[3])+'</p><ul class="hm-list">'+m[4].map(function(p){return '<li><a href="'+(p[2].indexOf('http')?D+p[2]:p[2])+'">'+p[0]+'</a> <span>'+p[1]+'</span></li>'}).join('')+'</ul>'};
+B.forEach(function(b,i){b.onclick=function(){show(i)}});show(0);
+})();
+</script>

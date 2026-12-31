@@ -335,7 +335,7 @@ function initNewsFilters() {
   });
   const uniqueYears = [...new Set(items.map((item) => item.dataset.newsYear).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
 
-  const previewCount = 8;
+  const previewCount = Number(root.dataset.newsPreview) || 8;
   const state = { type: 'all', year: 'all', expanded: false };
 
   const buildButtons = (group, kind, values) => {
