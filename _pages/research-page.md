@@ -36,6 +36,13 @@ classes: wide
 .ra-all{padding-top:clamp(48px,6vw,80px);display:grid;gap:20px}.ra-fil{display:flex;flex-wrap:wrap;gap:8px}.ra-list{list-style:none;margin:0!important;padding:0!important}.ra-list li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 14px;padding:12px 0;margin:0!important;border-top:1px solid #e2e8f0;font-size:16px;line-height:1.42}.ra-list li>span:first-child{color:var(--s);font-size:14.5px;padding-top:1px}.ra-list em{color:var(--s);font-size:14.5px}
 @media(max-width:760px){.ra-stop{grid-template-columns:34px minmax(0,1fr);row-gap:24px;padding:38px 0;align-items:start}.ra-stop>.t,.ra-stop.r>.t{grid-column:2;grid-row:1}.ra-stop>.f,.ra-stop.r>.f{grid-column:2;grid-row:2}.ra-pin,.ra-stop.r .ra-pin{grid-column:1;transform:none;justify-self:start}#loop{padding-top:84px}.ra-end{height:74px}.ra-kites{grid-template-columns:minmax(0,1fr)}.ra-kites div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center}.ra-kites svg{width:56px;margin:0}.ra-list li{grid-template-columns:minmax(0,1fr)}.ra-sky svg text{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.ra *{animation:none!important;transition:none!important}}
+/* Site typeface: same system sans as the rest of beeelle.com. Handwriting stays only inside the drawings. */
+.ra h1,.ra h2,.ra h3,.ra h4{font-family:inherit;font-weight:700;letter-spacing:-.015em}
+.ra h1,.ra h2{font-size:clamp(27px,2.6vw,35px);line-height:1.22}.ra h3{font-size:clamp(21px,1.8vw,25px);line-height:1.28}.ra h4{font-size:18px;line-height:1.35}
+.ra .ra-hand{font-family:inherit;font-size:16px;font-weight:600;line-height:1.4}
+.ra button,.ra .ra-btn{font-family:inherit;font-size:15px;font-weight:600;line-height:1.3}
+.ra figure figcaption{font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1.45!important;color:var(--s)}
+.ra .ra-q{font-family:inherit;font-size:19px;font-weight:600;line-height:1.4}.ra-kites p{font-family:inherit;font-size:17px;font-weight:600;line-height:1.45}
 </style>
 <div class="ra">
 <section class="ra-hero">

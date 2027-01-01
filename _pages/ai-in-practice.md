@@ -38,6 +38,13 @@ permalink: /ai-in-practice/
 .ap-now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);text-align:left;margin-top:12px}.ap-now>div{display:grid;gap:8px;align-content:start}.ap-now svg{width:62px;margin-bottom:4px}.ra h4{font:600 21px/1.28 Lora,Georgia,"Songti SC",serif;margin:0!important;color:#172033;text-transform:none}
 .ap-b{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}.ra .ap-b a{display:inline-flex;align-items:center;min-height:46px;padding:.4em 1.3em;border:1.8px solid #111;border-radius:99px;background:#fff;color:#111;font-weight:600;font-size:16px;text-decoration:none}.ra .ap-b a.m{background:#111;color:#fff}
 @media(max-width:760px){.ap-now{grid-template-columns:minmax(0,1fr)}#lead-in{padding-top:84px}#ap-loop .s text{font-size:39px}}
+/* Site typeface: same system sans as the rest of beeelle.com. Handwriting stays only inside the drawings. */
+.ra h1,.ra h2,.ra h3,.ra h4{font-family:inherit;font-weight:700;letter-spacing:-.015em}
+.ra h1,.ra h2{font-size:clamp(27px,2.6vw,35px);line-height:1.22}.ra h3{font-size:clamp(21px,1.8vw,25px);line-height:1.28}.ra h4{font-size:18px;line-height:1.35}
+.ra .ra-hand{font-family:inherit;font-size:16px;font-weight:600;line-height:1.4}
+.ra button,.ra .ra-btn{font-family:inherit;font-size:15px;font-weight:600;line-height:1.3}
+.ra figure figcaption{font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1.45!important;color:var(--s)}
+.ra .ap-tabs button{font-size:14.5px}.ra #ap-loop .b text{font-family:inherit;font-size:38px;font-weight:700}
 </style>
 <div class="ra">
 <section class="ra-hero"><h2><span class="lang-en">I take my research to teachers, and I come back with better questions</span><span class="lang-zh" hidden>我把研究带到教师中间，再带着更好的问题回来</span></h2>

@@ -25,6 +25,13 @@ title: "Publications"
 .pb-aw{margin-top:8px;display:grid;gap:4px;background:#fff7ed;border-radius:12px;padding:12px 16px}.ra .pb-aw p{font-size:15px;line-height:1.5}.pb-ph{display:flex;gap:10px;margin-top:6px}.pb-ph img{height:104px;width:auto}
 #pb-d{border:0;border-radius:14px;padding:14px;max-width:min(94vw,1100px);max-height:92vh;background:#fff}#pb-d::backdrop{background:rgba(15,23,42,.72)}#pb-d img{display:block;max-width:100%;max-height:74vh;margin:0 auto}#pb-d .pb-row{justify-content:center;margin-top:12px}
 @media(max-width:760px){.pb-y{grid-template-columns:minmax(0,1fr)}.pb-y h3{position:static}.pb-e{flex-direction:column;gap:12px}.pb-fig{flex:none;width:200px}}@media(prefers-reduced-motion:reduce){.pb *{animation:none!important;transition:none!important}}
+/* Site typeface: same system sans as the rest of beeelle.com. Handwriting stays only inside the drawings. */
+.ra h1,.ra h2,.ra h3,.ra h4{font-family:inherit;font-weight:700;letter-spacing:-.015em}
+.ra h1,.ra h2{font-size:clamp(27px,2.6vw,35px);line-height:1.22}.ra h3{font-size:clamp(21px,1.8vw,25px);line-height:1.28}.ra h4{font-size:18px;line-height:1.35}
+.ra .ra-hand{font-family:inherit;font-size:16px;font-weight:600;line-height:1.4}
+.ra button,.ra .ra-btn{font-family:inherit;font-size:15px;font-weight:600;line-height:1.3}
+.ra figure figcaption{font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1.45!important;color:var(--s)}
+.pb>h2{font-size:clamp(21px,1.8vw,25px);line-height:1.28}
 </style>
 <div class="ra pb">
 <h2><span class="lang-en">What I have learned about learning with AI</span><span class="lang-zh" hidden>关于与 AI 一起学习，我学到了什么</span></h2>

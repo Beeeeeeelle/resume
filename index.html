@@ -12,15 +12,15 @@ custom_js:
 .ra{--o:#ea580c;--om:#fdba74;--b:#2563eb;--k:#111;--s:#4f5964;--hand:Caveat,"LXGW WenKai","Kaiti SC",KaiTi,cursive;position:relative;color:#172033;font-size:17px;line-height:1.65}
 .ra *{box-sizing:border-box}.ra [hidden]{display:none!important}.ra p{margin:0;font-size:1em;text-wrap:pretty}
 .ra h1,.ra h2,.ra h3{font-family:Lora,Georgia,"Songti SC",serif;margin:0!important;padding:0!important;border:0!important;color:#172033!important;line-height:1.16;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
-.ra h1{font-size:clamp(34px,4.5vw,56px)}.ra h2{font-size:clamp(29px,3.5vw,44px)}.ra h3{font-size:clamp(25px,2.6vw,34px)}
+.ra h1{font-size:clamp(30px,4.1vw,50px)}.ra h2{font-size:clamp(30px,4.1vw,50px)}.ra h3{font-size:clamp(25px,2.6vw,34px)}
 .ra .ra-hand{font:700 28px/1.12 var(--hand);color:#c2410c}
 .ra a{color:#1d4ed8;text-underline-offset:.18em}.ra :focus-visible{outline:3px solid var(--b);outline-offset:3px}
-.ra .ra-btn{display:inline-flex;align-items:center;font:600 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:44px;padding:.5em 1.15em;border:1.8px solid var(--k);border-radius:99px;background:#fff;color:var(--k);cursor:pointer;text-decoration:none}
+.ra .ra-btn{display:inline-flex;align-items:center;font-size:15px;font-weight:600;line-height:1.3;font-family:inherit;min-height:44px;padding:.5em 1.15em;border:1.8px solid var(--k);border-radius:99px;background:#fff;color:var(--k);cursor:pointer;text-decoration:none}
 .ra .ra-btn:hover{background:#f1f5f9}.ra .ra-btn[aria-pressed=true],.ra .ra-btn.main{background:var(--k);color:#fff}.ra .ra-btn.main:hover{background:#334155}
 body.layout--home #page-title:empty{display:none}
 @media(min-width:1024px){body.layout--home .archive{padding-inline-end:0}}
 
-.hm-in{display:grid;gap:16px;padding-top:6px}.hm-in p{max-width:62ch;font-size:19px;line-height:1.6;color:#334155}
+.hm-in{display:grid;gap:16px;padding-top:6px}.hm-in p{max-width:62ch;font-size:19px;color:var(--s)}
 .hm-mark{font-weight:600;color:#172033;background:linear-gradient(180deg,transparent 58%,rgba(209,167,96,.38) 58%);padding:0 2px}
 
 /* the map, kept as it was: heavier ink, larger words */
@@ -31,7 +31,7 @@ body.layout--home #page-title:empty{display:none}
 .hm .rv-wing-sketch{stroke:#111;stroke-width:2.4;stroke-opacity:1;filter:url(#hm-w)}.hm [data-hover] .rv-wing-sketch{stroke-opacity:.3}
 .hm [data-hover=a] .rv-wing-sketch-a,.hm [data-hover=b] .rv-wing-sketch-b,.hm [data-hover=c] .rv-wing-sketch-c,.hm [data-hover=d] .rv-wing-sketch-d{stroke-opacity:1;stroke-width:3}
 .hm .rv-label{font-size:18px}.hm .rv-label-d{font-size:16.5px}.hm .rv-core-title,.hm .rv-core-cta{paint-order:stroke;stroke:#fff;stroke-width:8px;stroke-linejoin:round}.hm .rv-core-title{font-size:16px}.hm .rv-core-cta{font:700 19px var(--hand);fill:#2563eb}
-.hm .zone-rq{font:700 19px var(--hand);opacity:1!important;fill:#334155}.hm .rv-note{font:700 25px var(--hand)}.hm [data-hover] .zone-rq{opacity:.25!important}.hm [data-hover=a] .zone-rq-a,.hm [data-hover=b] .zone-rq-b,.hm [data-hover=c] .zone-rq-c,.hm [data-hover=d] .zone-rq-d{opacity:1!important;fill:#111}.hm .rv-footer{position:relative;margin-top:14px;background:#fff0}.hm .rv-hint,.hm .rv-legend-item{font-size:14px;font-style:normal;color:var(--s)}
+.hm .zone-rq{font:700 19px var(--hand);fill:#334155}.hm .rv-note{font:700 25px var(--hand)}.hm [data-hover=a] .zone-rq-a,.hm [data-hover=b] .zone-rq-b,.hm [data-hover=c] .zone-rq-c,.hm [data-hover=d] .zone-rq-d{opacity:1;fill:#111}.hm .rv-footer{position:relative;margin-top:14px;background:#fff0}.hm .rv-hint,.hm .rv-legend-item{font-size:14px;font-style:normal;color:var(--s)}
 .hm-wings{display:none}
 
 /* stops along the string */
@@ -73,6 +73,11 @@ body.layout--home #page-title:empty{display:none}
 .hm .bcv__cap{position:static;opacity:1;background:none;padding:10px 0 0;font:700 22px/1.1 var(--hand)!important;color:var(--k);text-align:center;margin:0!important}
 .hm .bcv__btn{width:44px;height:44px;border:1.8px solid var(--k);color:var(--k);box-shadow:none;background:#fff}
 
+/* fewer things at once: type follows the Research page, decoration is kept to the map, the string and two photos */
+.hm .rv-label-line{display:none}.hm .rv-label{fill:#172033}
+.hm-logos img{filter:grayscale(1);opacity:.62;max-height:36px}
+.hm .news-filters [data-news-year-group],.hm .news-section__yay{display:none}.hm .news-section__heading{min-height:0}.hm .news-item__text strong{font-weight:inherit}
+.hm .bcv__item:nth-child(n){transform:none}.hm .bcv__item img{border:0;box-shadow:none;border-radius:8px}.hm .bcv__cap{font:inherit!important;font-size:14px!important;line-height:1.4!important;color:var(--s);text-align:left}
 @media(max-width:860px){.hm .rv-footer,.hm .rv-label,.hm .rv-label-line,.hm .zone-rq,.hm .rv-note,.hm .rv-core-title,.hm .rv-core-cta,.hm .rv-core-underline{display:none}
 .hm-wings{display:grid;gap:12px;list-style:none;margin:20px 0 0!important;padding:0 0 0 34px!important}.hm-wings li{margin:0!important;font-size:16px;line-height:1.45;display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}.hm-wings i{width:18px;height:18px;margin-top:3px;border-radius:50%;border:1.8px solid #111}.hm-wings a{font:600 18px/1.3 Lora,Georgia,"Songti SC",serif;color:#172033}.hm-wings span span{color:var(--s)}}
 @media(max-width:760px){
@@ -81,6 +86,14 @@ body.layout--home #page-title:empty{display:none}
 .hm .news-item,.hm .news-item--gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.hm .news-item.is-hidden{display:none}
 .hm .news-item .news-item__left,.hm .news-item .news-item__body,.hm .news-item .news-item__gallery{grid-column:1;grid-row:auto;margin:0}.hm .bcv__item img{height:190px}}
 @media(prefers-reduced-motion:reduce){.hm *{transition:none!important;animation:none!important}}
+/* Site typeface: same system sans as the rest of beeelle.com. Handwriting stays only inside the drawings. */
+.ra h1,.ra h2,.ra h3,.ra h4{font-family:inherit;font-weight:700;letter-spacing:-.015em}
+.ra h1,.ra h2{font-size:clamp(27px,2.6vw,35px);line-height:1.22}.ra h3{font-size:clamp(21px,1.8vw,25px);line-height:1.28}.ra h4{font-size:18px;line-height:1.35}
+.ra .ra-hand{font-family:inherit;font-size:16px;font-weight:600;line-height:1.4}
+.ra button,.ra .ra-btn{font-family:inherit;font-size:15px;font-weight:600;line-height:1.3}
+.ra figure figcaption{font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1.45!important;color:var(--s)}
+.hm .news-section__heading,.hm .bcv__heading{font-family:inherit!important;font-size:clamp(21px,1.8vw,25px)!important;font-weight:700!important;line-height:1.28;letter-spacing:-.015em}
+.hm .rv-core-cta{font-family:inherit;font-size:14px;font-weight:600}.hm-wings a{font-family:inherit;font-size:17px}
 </style>
 
 <div class="ra hm">
